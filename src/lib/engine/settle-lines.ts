@@ -7,6 +7,7 @@ import 'server-only';
 import { createAdminClient } from '../supabase/admin';
 import { fetchMatchResult } from '../data/football-data-org';
 import { settleGoalLine, type LineResult } from './settle-goals';
+import { pageAll } from '../supabase/page-all';
 
 export interface SettleReport {
   fixturesChecked: number;
@@ -27,13 +28,19 @@ export async function settleFinishedLines(opts: { maxFixtures?: number; log?: (m
   const cutoff = new Date(now - 2.5 * 3600 * 1000).toISOString(); // comfortably past full time
   const floor = new Date(now - 30 * 24 * 3600 * 1000).toISOString();
 
-  const { data: matches, error } = await db.from('matches').select('id, external_fixture_id, created_at').gte('kickoff', floor).lte('kickoff', cutoff);
-  if (error) throw new Error(`could not list matches: ${error.message}`);
+  // Only real runs (GitHub Actions) are settled and published. Runs made while building are flagged
+  // is_test and would otherwise pollute the public record and spend football-data requests.
+  const { data: realRuns } = await db.from('runs').select('id').eq('status', 'completed').eq('is_test', false);
+  const realRunIds = (realRuns ?? []).map((r) => r.id as string);
+  if (realRunIds.length === 0) return report;
+  const matches = await pageAll((from, to) =>
+    db.from('matches').select('id, external_fixture_id, created_at').in('run_id', realRunIds).gte('kickoff', floor).lte('kickoff', cutoff).order('id').range(from, to),
+  );
 
   // the same fixture can sit in several runs (a manual run and a cron run): settle them together
   const byFixture = new Map<string, string[]>();
   const newestMatch = new Map<string, { id: string; at: string }>(); // the run whose BET counts for the public record
-  for (const m of matches ?? []) {
+  for (const m of matches) {
     const fid = m.external_fixture_id as string;
     byFixture.set(fid, [...(byFixture.get(fid) ?? []), m.id as string]);
     const seen = newestMatch.get(fid);
@@ -108,6 +115,7 @@ export async function settleFinishedLines(opts: { maxFixtures?: number; log?: (m
 // (unique on line_id). roi_pct is profit per 100 staked; null when no bookmaker price was recorded.
 async function publishBets(db: ReturnType<typeof createAdminClient>, matchId: string, settledAt: string, report: SettleReport) {
   const { data: match } = await db.from('matches').select('competition, home_team, away_team').eq('id', matchId).maybeSingle();
+  // matchId always comes from a real (non-test) run, see the runs filter in settleFinishedLines
   const { data: bets } = await db.from('lines').select('id, label, tier, odds, stake, result').eq('match_id', matchId).eq('verdict', 'BET').in('result', ['win', 'loss', 'push']);
   if (!match || !bets || bets.length === 0) return;
   const rows = bets.map((b) => {

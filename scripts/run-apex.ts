@@ -72,7 +72,8 @@ async function main() {
     ai: !flag('no-ai'),
     extraMarkets: !flag('no-extra'),
     log: (m) => {
-      const stage = m.match(/^[s*d+%]s*(.*)$/);
+      // log lines look like "[ 25%] S3 researching matches"
+      const stage = m.match(/^\[\s*\d+%\]\s*(.*)$/);
       if (stage) lastStage = stage[1];
       console.log(m);
     },

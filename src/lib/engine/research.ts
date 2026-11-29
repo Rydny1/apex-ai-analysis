@@ -123,6 +123,13 @@ export function parseSoftFactors(raw: unknown): SoftFactors | null {
   };
 }
 
+// Model-supplied links are rendered as hrefs: only plain http(s) is ever allowed through,
+// so a javascript: or data: URL cannot become a stored XSS in the admin session.
+export function isHttpUrl(value: string): boolean {
+  const v = value.trim().toLowerCase();
+  return v.startsWith('https://') || v.startsWith('http://');
+}
+
 // --- cleaning -----------------------------------------------------------------------
 
 // Hard ceilings per team per match. Anything above is a scrape error, not a record.
@@ -221,7 +228,8 @@ export function toResearchResult(raw: RawResearch, fixture: FixtureInfo, today: 
     derby: raw.derby,
     weather: raw.weather,
     publicBetting: raw.public_betting,
-    sources: raw.sources.slice(0, 12),
+    // model-supplied text: only plain http(s) links are kept (a javascript: URL must never reach an href)
+    sources: raw.sources.filter(isHttpUrl).slice(0, 12),
     droppedRows: home.dropped + away.dropped,
     soft: parseSoftFactors(raw.soft_factors),
   };
@@ -280,7 +288,7 @@ async function geminiOnce(model: string, prompt: string, maxOutputTokens: number
 
 // Model chain, best free model first. See the retry rules above. Throws only when every
 // model failed. `retry: false` (the smoke test) tries each model once without waiting.
-export async function geminiChain(prompt: string, maxOutputTokens: number, opts: { startAt?: string; retry?: boolean } = {}): Promise<GeminiReply & { model: string }> {
+export async function geminiChain(prompt: string, maxOutputTokens: number, opts: { startAt?: string; retry?: boolean; deadline?: number } = {}): Promise<GeminiReply & { model: string }> {
   const chain = config.gemini.models;
   const from = opts.startAt && chain.includes(opts.startAt) ? chain.indexOf(opts.startAt) : 0;
   const waits = opts.retry === false ? [] : OVERLOAD_WAITS_MS;
@@ -297,7 +305,8 @@ export async function geminiChain(prompt: string, maxOutputTokens: number, opts:
           quotaBlocked.add(model);
           break;
         }
-        if (status === 503 && attempt < waits.length) {
+        // a wait that would run past the research time budget is not taken: move on instead
+        if (status === 503 && attempt < waits.length && !(opts.deadline && Date.now() + waits[attempt] > opts.deadline)) {
           await sleep(waits[attempt]);
           continue;
         }
@@ -391,7 +400,7 @@ Reply with ONE JSON object and nothing else, exactly this shape:
 {"home_matches":[...],"away_matches":[...],"injuries":[{"team":"home","player":"","role":"","importance":2,"status":""}],"lineup_news":"","manager_situation":"","morale":"","motivation":"","fixture_congestion":"","travel":"","derby":false,"weather":null,"public_betting":null,"sources":["url"],"soft_factors":{"home":[{"factor":"motivation","score":1,"evidence":"","stats":["goals"]}],"away":[],"volatility":{"score":0,"evidence":""}}}`;
 }
 
-export async function researchMatch(fixture: FixtureInfo, today: Date, startModel?: string): Promise<{ result: ResearchResult; cost: GeminiCost }> {
+export async function researchMatch(fixture: FixtureInfo, today: Date, startModel?: string, deadline?: number): Promise<{ result: ResearchResult; cost: GeminiCost }> {
   const cost: GeminiCost = { inputTokens: 0, outputTokens: 0, tavilyCredits: 0, model: null };
   const fail = (message: string) => Object.assign(new Error(message), { cost });
 
@@ -404,7 +413,8 @@ export async function researchMatch(fixture: FixtureInfo, today: Date, startMode
   // bad JSON = retry once (the chain itself handles 429 and 503), then give up
   for (let attempt = 0; attempt < 2; attempt += 1) {
     try {
-      const reply = await geminiChain(prompt, 12_000, { startAt: startModel });
+      // the second try (bad JSON) does not repeat the 503 waits
+      const reply = await geminiChain(prompt, 12_000, { startAt: startModel, retry: attempt === 0, deadline });
       cost.inputTokens += reply.inputTokens;
       cost.outputTokens += reply.outputTokens;
       cost.model = reply.model;

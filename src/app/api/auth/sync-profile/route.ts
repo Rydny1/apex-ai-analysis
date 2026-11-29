@@ -1,10 +1,11 @@
 // Called once right after a successful sign-in or sign-up (see login/page.tsx).
-// Upserts the caller's own profiles row, setting role to 'admin' only if their
-// email matches ADMIN_EMAIL - every other account stays 'guest'. The RLS
-// policies on profiles only allow a user to write their own row, so this can
-// never be used to grant admin to a different account.
+// Creates the caller's profiles row, with role 'admin' only if their verified email matches
+// ADMIN_EMAIL, otherwise 'guest'. The write uses the service role: the browser-facing roles have
+// no INSERT or UPDATE on profiles (a user could otherwise grant themselves admin). An existing
+// row is never changed here, so a stored role can only be edited in the database by the owner.
 import { NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
+import { createAdminClient } from '@/lib/supabase/admin';
 import { config } from '@/lib/config';
 
 export async function POST() {
@@ -19,7 +20,7 @@ export async function POST() {
 
   const role = config.admin.email && user.email === config.admin.email ? 'admin' : 'guest';
 
-  await supabase.from('profiles').upsert({ id: user.id, role }, { onConflict: 'id' });
+  await createAdminClient().from('profiles').upsert({ id: user.id, role }, { onConflict: 'id', ignoreDuplicates: true });
 
   return NextResponse.json({ role });
 }

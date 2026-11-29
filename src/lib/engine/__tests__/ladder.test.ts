@@ -121,6 +121,12 @@ describe('blend, tiers and best line', () => {
     expect(best!.odds).not.toBeNull(); // only OU 2.5 over is priced here
     expect(best!.market).toBe('OU');
   });
+  it('a line with a price but no de-vigged bookie probability loses to a properly blended one', () => {
+    const base: LadderLine = { market: 'OU', line: 2.5, side: 'over', label: 'a', pApex: 0.9, pBookie: null, pFinal: 0.9, odds: 1.4, book: 'x', breakEven: 0.714, tier: 'T1', labels: [] };
+    const blendedLine: LadderLine = { ...base, market: 'BTTS', label: 'b', pApex: 0.82, pBookie: 0.78, pFinal: 0.8, odds: 1.3 };
+    expect(pickBest([base, blendedLine]).best?.label).toBe('b');
+    expect(pickBest([base]).best?.label).toBe('a'); // still used when nothing is blended
+  });
   it('pickBest falls back to unpriced lines when nothing is priced, with 2 alternatives from other markets', () => {
     const { best, alternatives, top } = pickBest(raw.map((l) => ({ ...l, pBookie: null, pFinal: l.pApex, odds: null, book: null, breakEven: null, tier: tierOf(l.pApex), labels: ['check odds'] })));
     expect(best).not.toBeNull();

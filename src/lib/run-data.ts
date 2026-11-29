@@ -3,6 +3,7 @@
 import 'server-only';
 import { createAdminClient } from './supabase/admin';
 import type { SettledLine } from './line-stats';
+import { pageAll } from './supabase/page-all';
 
 export interface LineView {
   id: string;
@@ -87,14 +88,14 @@ export async function getRunView(runId: string): Promise<RunView | null> {
   const db = createAdminClient();
   const { data: run } = await db.from('runs').select('*').eq('id', runId).maybeSingle();
   if (!run) return null;
-  const [{ data: matches }, { data: topLines }, { data: chosenLines }] = await Promise.all([
-    db.from('matches').select('*').eq('run_id', runId).order('kickoff', { ascending: true }),
-    db.from('lines').select(LINE_COLUMNS).eq('run_id', runId).lte('rank_in_match', 12).limit(5000),
-    db.from('lines').select(LINE_COLUMNS).eq('run_id', runId).not('reasons', 'is', null).limit(1000),
+  const [matches, topLines, chosenLines] = await Promise.all([
+    pageAll((from, to) => db.from('matches').select('*').eq('run_id', runId).order('kickoff', { ascending: true }).order('id').range(from, to)),
+    pageAll((from, to) => db.from('lines').select(LINE_COLUMNS).eq('run_id', runId).lte('rank_in_match', 12).order('id').range(from, to)),
+    pageAll((from, to) => db.from('lines').select(LINE_COLUMNS).eq('run_id', runId).not('reasons', 'is', null).order('id').range(from, to)),
   ]);
 
   const linesByMatch = new Map<string, Map<string, LineView>>();
-  for (const r of [...(topLines ?? []), ...(chosenLines ?? [])] as Row[]) {
+  for (const r of [...topLines, ...chosenLines] as Row[]) {
     const mid = r.match_id as string;
     const bucket = linesByMatch.get(mid) ?? new Map<string, LineView>();
     bucket.set(r.id as string, toLine(r));
@@ -110,7 +111,7 @@ export async function getRunView(runId: string): Promise<RunView | null> {
     costUsd: Number(run.cost_usd ?? 0),
     error: (run.error as string) ?? null,
     summary: (run.summary as RunView['summary']) ?? null,
-    matches: (matches ?? []).map((m: Row) => {
+    matches: (matches as Row[]).map((m: Row) => {
       const lines = [...(linesByMatch.get(m.id as string)?.values() ?? [])].sort((a, b) => b.pFinal - a.pFinal);
       return {
         id: m.id as string,
@@ -143,7 +144,7 @@ export async function getMatchLadder(runId: string, matchId: string): Promise<{ 
 // Every shown line of every run, for the track record. Paged because the API returns 1000 rows at most.
 export async function getSettledLines(): Promise<SettledLine[]> {
   const db = createAdminClient();
-  const { data: runs } = await db.from('runs').select('id, started_at').eq('status', 'completed');
+  const { data: runs } = await db.from('runs').select('id, started_at').eq('status', 'completed').eq('is_test', false);
   const startedAt = new Map((runs ?? []).map((r) => [r.id as string, r.started_at as string]));
   const out: SettledLine[] = [];
   for (let from = 0; ; from += 1000) {

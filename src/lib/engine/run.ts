@@ -27,6 +27,7 @@ import { STAT_KEYS } from './apex-types';
 import { computeWindow } from './window';
 import { autoVerdict } from './verdicts';
 import { replayData, replayOn } from './replay';
+import { pageAll } from '../supabase/page-all';
 
 export interface RunOptions {
   trigger: 'cron' | 'manual';
@@ -118,7 +119,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
   if (db) {
     const { data, error } = await db
       .from('runs')
-      .insert({ trigger: options.trigger, status: 'running', window_start: window.from.toISOString().slice(0, 10), window_end: window.to.toISOString().slice(0, 10), progress_pct: 0, progress_stage: 'Starting' })
+      .insert({ trigger: options.trigger, is_test: !process.env.GITHUB_ACTIONS, status: 'running', window_start: window.from.toISOString().slice(0, 10), window_end: window.to.toISOString().slice(0, 10), progress_pct: 0, progress_stage: 'Starting' })
       .select('id')
       .single();
     if (error || !data) throw new Error(`could not create the run row: ${error?.message ?? 'unknown'}`);
@@ -275,6 +276,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
         for (const p of prelim) researchTargets.add(p.fixture.fixtureId);
         log(`  researching the top ${prelim.length} of ${selected.length} matches (the rest run on API data, labelled no research)`);
         const today = new Date();
+        const researchDeadline = Date.now() + config.engine.researchBudgetMinutes * 60_000;
         let researchFailures = 0;
         await mapLimit(prelim, 3, async ({ fixture }) => {
           const cacheKey = `apex:research:${fixture.fixtureId}`;
@@ -283,10 +285,11 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
             researchByFixture.set(fixture.fixtureId, hit);
             return;
           }
+          if (Date.now() > researchDeadline) return;
           if (calls.gemini >= config.engine.caps.geminiCalls || tavilyCredits + 4 > config.engine.caps.tavilyCredits) return;
           calls.gemini += 1;
           try {
-            const { result, cost } = await researchMatch(fixture, today, smoke.model ?? undefined);
+            const { result, cost } = await researchMatch(fixture, today, smoke.model ?? undefined, researchDeadline);
             tavilyCredits += cost.tavilyCredits;
             geminiUsage.inputTokens += cost.inputTokens;
             geminiUsage.outputTokens += cost.outputTokens;
@@ -306,6 +309,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
           }
         });
         if (researchFailures > 0) notes.push(`${researchFailures} researched matches have no research (Tavily or Gemini failed)`);
+        if (Date.now() > researchDeadline) notes.push(`research time budget (${config.engine.researchBudgetMinutes} min) reached - the rest run without research`);
         if (calls.gemini >= config.engine.caps.geminiCalls) notes.push('Gemini call cap reached - the rest run without research');
         if (tavilyCredits + 4 > config.engine.caps.tavilyCredits) notes.push(`Tavily credit cap (${config.engine.caps.tavilyCredits}) reached - the rest run without research`);
         log(`  research done: ${researchByFixture.size} matches, ${tavilyCredits} Tavily credits, models ${[...geminiUsage.models].join(', ') || 'none'}`);
@@ -318,13 +322,15 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
     // ---- previous odds snapshots (line movement) ------------------------------------------------------
     const previousOdds = new Map<string, number>();
     if (db && selected.length > 0) {
-      const { data } = await db
-        .from('odds_snapshots')
-        .select('fixture_id, market, line, side, odds, taken_at')
-        .in('fixture_id', selected.map((f) => f.fixtureId))
-        .order('taken_at', { ascending: false })
-        .limit(20000);
-      for (const row of data ?? []) {
+      const data = await pageAll((from, to) =>
+        db
+          .from('odds_snapshots')
+          .select('fixture_id, market, line, side, odds, taken_at')
+          .in('fixture_id', selected.map((f) => f.fixtureId))
+          .order('taken_at', { ascending: false })
+          .range(from, to),
+      ).catch(() => []);
+      for (const row of data) {
         const key = `${row.fixture_id}|${lineKey(row.market as string, row.line === null ? null : Number(row.line), row.side as string)}`;
         if (!previousOdds.has(key)) previousOdds.set(key, Number(row.odds));
       }
@@ -441,7 +447,11 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
         const out = await getVerdict(verdictDataBlock({ fixture: r.fixture, softFactors: r.softFactors, research: r.research, top: r.top, labels: r.labels, dataConfidence: r.dataConfidence }), claudeCost);
         const bet = out.verdict === 'BET';
         const stake = bet ? Math.min(3, Math.max(0.5, Math.round(out.stake * 2) / 2)) : 0;
+        const picked = r.top[Math.min(out.line_index, r.top.length - 1)];
+        const belowBar = bet && (!picked || picked.tier === 'TRACKED');
         r.verdict = { verdict: out.verdict, stake, reasons: out.reasons, caseAgainst: out.case_against, confidence: out.confidence, skipReason: bet ? null : (out.skip_reason ?? null), lineIndex: Math.min(out.line_index, r.top.length - 1), source: 'claude' };
+        // a BET must sit on a shown tier: a line under 60% is tracked, never a pick
+        if (belowBar) r.verdict = { ...r.verdict, verdict: 'SKIP', stake: 0, skipReason: 'Claude backed a line below 60% (tracked tier). Not a pick.' };
       } catch (error) {
         log(`  verdict failed for ${r.fixture.home.name} vs ${r.fixture.away.name}: ${error instanceof Error ? error.message : error}`);
         r.verdict = code;

@@ -174,7 +174,17 @@ function expectedGroupSize(groupKey: string): number {
   return GROUP_SIZE[base] ?? 2;
 }
 
-export function buildConsensus(quotes: NormQuote[]): Map<string, Consensus> {
+export function buildConsensus(rawQuotes: NormQuote[]): Map<string, Consensus> {
+  // The same line can arrive twice (totals and alternate_totals both carry 2.5, and extra-market
+  // calls are merged onto the base quotes). One quote per book and line, or a two-sided market
+  // looks four-sided and is never de-vigged.
+  const seen = new Set<string>();
+  const quotes = rawQuotes.filter((q) => {
+    const key = `${q.book}||${lineKey(q.market, q.line, q.side)}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   // per book + group -> its quotes, so de-vigging uses one book's complete market
   const perBookGroup = new Map<string, NormQuote[]>();
   for (const q of quotes) {

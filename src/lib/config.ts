@@ -113,6 +113,7 @@ export const config = {
     tierT2: 0.6,
     lineMoveFlagPct: 5,
     verdictTopMatches: 10, // Claude verdict only for the top N matches by best-line probability; the rest get a code verdict
+    researchBudgetMinutes: 25, // wall-clock cap on the whole research stage, retries included
     researchTopMatches: 15, // Tavily + Gemini research only for the top N matches (ranked by the API-data-only model)
     researchCacheHours: 12,
     // Per-run cost guards (section 8 of the spec)

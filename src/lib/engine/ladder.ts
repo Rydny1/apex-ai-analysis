@@ -180,10 +180,11 @@ export function isEligibleBest(line: LadderLine): boolean {
 
 export function pickBest(lines: LadderLine[]): { best: LadderLine | null; alternatives: LadderLine[]; top: LadderLine[] } {
   const all = lines.filter(isEligibleBest);
-  // a line with a real bookmaker price always beats an unpriced one; unpriced lines
-  // ("check odds") are only the fallback when the book prices nothing eligible
+  // Preference order: a line with a price AND a de-vigged bookie probability (a real blend), then a
+  // line with a price only (APEX probability alone), then an unpriced one ("check odds").
+  const blended = all.filter((l) => l.odds !== null && l.pBookie !== null);
   const priced = all.filter((l) => l.odds !== null);
-  const eligible = (priced.length > 0 ? priced : all).sort((x, y) => y.pFinal - x.pFinal);
+  const eligible = (blended.length > 0 ? blended : priced.length > 0 ? priced : all).sort((x, y) => y.pFinal - x.pFinal);
   if (eligible.length === 0) return { best: null, alternatives: [], top: [] };
   const best = eligible[0];
   const alternatives: LadderLine[] = [];

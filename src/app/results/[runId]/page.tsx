@@ -8,6 +8,7 @@ import { TierBadge } from '@/components/TierBadge';
 import { requireAdmin } from '@/lib/require-admin';
 import { getRunView, sortBets, type MatchView } from '@/lib/run-data';
 import { pct, price, rigaDateTime, rigaTime } from '@/lib/format';
+import { isHttpUrl } from '@/lib/engine/research';
 
 export const dynamic = 'force-dynamic';
 
@@ -153,7 +154,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
                   {research?.sources?.length ? (
                     <div className="text-[12px] text-ink-muted">
                       Sources:{' '}
-                      {research.sources.slice(0, 4).map((s) => (
+                      {research.sources.filter(isHttpUrl).slice(0, 4).map((s) => (
                         <a key={s} href={s} className="mr-3 text-accent hover:underline" rel="noreferrer noopener" target="_blank">
                           {hostOf(s)}
                         </a>

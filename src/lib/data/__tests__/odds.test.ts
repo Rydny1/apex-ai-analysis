@@ -47,3 +47,24 @@ describe('odds normalisation and consensus', () => {
     expect(over.bestOdds).toBe(2.0);
   });
 });
+
+describe('duplicate quotes (totals + alternate_totals, merged extra-market calls)', () => {
+  const dupEvent = event([
+    book('A', [
+      { key: 'totals', outcomes: [{ name: 'Over', price: 1.9, point: 2.5 }, { name: 'Under', price: 1.9, point: 2.5 }] },
+      { key: 'alternate_totals', outcomes: [{ name: 'Over', price: 1.9, point: 2.5 }, { name: 'Under', price: 1.9, point: 2.5 }, { name: 'Over', price: 1.3, point: 1.5 }, { name: 'Under', price: 3.4, point: 1.5 }] },
+    ]),
+  ]);
+  it('the same 2.5 line from two markets still de-vigs (it is not seen as a four-sided market)', () => {
+    const c = buildConsensus(normaliseEventQuotes(dupEvent));
+    expect(c.get(lineKey('OU', 2.5, 'over'))!.pBookie).toBeCloseTo(0.5, 9);
+    expect(c.get(lineKey('OU', 1.5, 'over'))!.pBookie).not.toBeNull();
+  });
+  it('merging the same quotes twice changes nothing', () => {
+    const q = normaliseEventQuotes(dupEvent);
+    const once = buildConsensus(q);
+    const twice = buildConsensus([...q, ...q]);
+    expect(twice.get(lineKey('OU', 2.5, 'over'))!.pBookie).toBe(once.get(lineKey('OU', 2.5, 'over'))!.pBookie);
+    expect(twice.get(lineKey('OU', 2.5, 'over'))!.nBooks).toBe(1);
+  });
+});
