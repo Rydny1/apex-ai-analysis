@@ -30,7 +30,12 @@ something is done, run it for real and show the output.
    failure monitoring.
 7. **Tests:** `npm test` (vitest) must pass. Every maths function gets a test with a hand-checked
    number.
-8. **Commits:** small, one idea each, clear message.
+8. **No paid test runs while building.** Claude, the odds API (500 credits/month) and Tavily
+   (1,000/month) all cost money or limited credits. While building, test with saved responses:
+   record one real response per API into `tests/fixtures/` once, then replay them
+   (`--fixtures` flag on the run script). Only one real, paid run at the very end, after
+   everything is built. Need another real run before that? Ask Rydny first.
+9. **Commits:** small, one idea each, clear message.
 
 ## Talking to Rydny
 

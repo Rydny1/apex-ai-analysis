@@ -2,7 +2,8 @@
 //
 //   npx tsx scripts/run-apex.ts --dry
 //
-// --dry        real data and real AI calls, prints the table, saves to Supabase, sends no email
+// --fixtures   REPLAY saved responses from tests/fixtures/: no paid call, no save, no email
+// --dry        real data and real AI calls (PAID), prints the table, saves to Supabase, sends no email
 // --trigger=cron|manual   (default manual) picks the window rule
 // --days=N     override the window length
 // --limit=N    only the first N fixtures by kickoff (cheap test run)
@@ -48,6 +49,9 @@ let lastStage = 'start';
 
 async function main() {
   const { runApex } = await import('../src/lib/engine/run');
+  const { enableReplay } = await import('../src/lib/engine/replay');
+  // --fixtures: replay saved responses, spend nothing (CLAUDE.md rule 8). Saves nothing, emails nothing.
+  const replay = flag('fixtures') ? enableReplay() : null;
   const { formatReport } = await import('../src/lib/engine/report');
   const { renderRunEmail, sendEmail } = await import('../src/lib/engine/email');
 
@@ -62,7 +66,8 @@ async function main() {
     days,
     limit,
     leagues,
-    save: !flag('no-save'),
+    save: replay ? flag('save') : !flag('no-save'),
+    now: replay ? new Date(replay.capturedAt) : undefined,
     research: !flag('no-research'),
     ai: !flag('no-ai'),
     extraMarkets: !flag('no-extra'),
@@ -81,7 +86,7 @@ async function main() {
     if (error) console.log(`could not link manual run: ${error.message}`);
   }
 
-  if (flag('dry') || flag('no-email')) {
+  if (replay || flag('dry') || flag('no-email')) {
     console.log('Email skipped (--dry / --no-email).');
   } else {
     const sent = await sendEmail(renderRunEmail(report, { appUrl: process.env.APP_URL }));

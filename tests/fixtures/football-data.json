@@ -1,0 +1,6003 @@
+{
+ "capturedAt": "2026-11-29T03:15:00.000Z",
+ "matches": {
+  "PD": [
+   {
+    "id": 564761,
+    "area": {
+     "id": 2224,
+     "code": "ESP",
+     "flag": "https://crests.football-data.org/760.svg",
+     "name": "Spain"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2518,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-16",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T13:00:00Z",
+    "awayTeam": {
+     "id": 79,
+     "name": "CA Osasuna"
+    },
+    "homeTeam": {
+     "id": 95,
+     "name": "Valencia CF"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "PD",
+     "name": "Primera Division"
+    },
+    "lastUpdated": "2026-11-28T00:20:29Z"
+   },
+   {
+    "id": 564766,
+    "area": {
+     "id": 2224,
+     "code": "ESP",
+     "flag": "https://crests.football-data.org/760.svg",
+     "name": "Spain"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2518,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-16",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T15:15:00Z",
+    "awayTeam": {
+     "id": 81,
+     "name": "FC Barcelona"
+    },
+    "homeTeam": {
+     "id": 560,
+     "name": "RC Deportivo La Coruña"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "PD",
+     "name": "Primera Division"
+    },
+    "lastUpdated": "2026-11-28T00:20:29Z"
+   },
+   {
+    "id": 564758,
+    "area": {
+     "id": 2224,
+     "code": "ESP",
+     "flag": "https://crests.football-data.org/760.svg",
+     "name": "Spain"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2518,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-16",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T17:30:00Z",
+    "awayTeam": {
+     "id": 94,
+     "name": "Villarreal CF"
+    },
+    "homeTeam": {
+     "id": 558,
+     "name": "RC Celta de Vigo"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "PD",
+     "name": "Primera Division"
+    },
+    "lastUpdated": "2026-11-28T00:20:29Z"
+   },
+   {
+    "id": 564764,
+    "area": {
+     "id": 2224,
+     "code": "ESP",
+     "flag": "https://crests.football-data.org/760.svg",
+     "name": "Spain"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2518,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-16",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T20:00:00Z",
+    "awayTeam": {
+     "id": 559,
+     "name": "Sevilla FC"
+    },
+    "homeTeam": {
+     "id": 92,
+     "name": "Real Sociedad de Fútbol"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "PD",
+     "name": "Primera Division"
+    },
+    "lastUpdated": "2026-11-28T01:32:04Z"
+   },
+   {
+    "id": 564763,
+    "area": {
+     "id": 2224,
+     "code": "ESP",
+     "flag": "https://crests.football-data.org/760.svg",
+     "name": "Spain"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2518,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-16",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-30T20:00:00Z",
+    "awayTeam": {
+     "id": 82,
+     "name": "Getafe CF"
+    },
+    "homeTeam": {
+     "id": 80,
+     "name": "RCD Espanyol de Barcelona"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "PD",
+     "name": "Primera Division"
+    },
+    "lastUpdated": "2026-11-28T00:20:29Z"
+   },
+   {
+    "id": 564855,
+    "area": {
+     "id": 2224,
+     "code": "ESP",
+     "flag": "https://crests.football-data.org/760.svg",
+     "name": "Spain"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2518,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-16",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T18:00:00Z",
+    "awayTeam": {
+     "id": 86,
+     "name": "Real Madrid CF"
+    },
+    "homeTeam": {
+     "id": 92,
+     "name": "Real Sociedad de Fútbol"
+    },
+    "matchday": 23,
+    "referees": [],
+    "competition": {
+     "code": "PD",
+     "name": "Primera Division"
+    },
+    "lastUpdated": "2026-11-28T00:20:29Z"
+   },
+   {
+    "id": 564857,
+    "area": {
+     "id": 2224,
+     "code": "ESP",
+     "flag": "https://crests.football-data.org/760.svg",
+     "name": "Spain"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2518,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-16",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T20:30:00Z",
+    "awayTeam": {
+     "id": 78,
+     "name": "Club Atlético de Madrid"
+    },
+    "homeTeam": {
+     "id": 81,
+     "name": "FC Barcelona"
+    },
+    "matchday": 23,
+    "referees": [],
+    "competition": {
+     "code": "PD",
+     "name": "Primera Division"
+    },
+    "lastUpdated": "2026-11-28T00:20:29Z"
+   }
+  ],
+  "BL1": [
+   {
+    "id": 565873,
+    "area": {
+     "id": 2088,
+     "code": "DEU",
+     "flag": "https://crests.football-data.org/759.svg",
+     "name": "Germany"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2522,
+     "winner": null,
+     "endDate": "2027-05-22",
+     "startDate": "2026-08-28",
+     "currentMatchday": 11
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T14:30:00Z",
+    "awayTeam": {
+     "id": 721,
+     "name": "RB Leipzig"
+    },
+    "homeTeam": {
+     "id": 17,
+     "name": "SC Freiburg"
+    },
+    "matchday": 11,
+    "referees": [],
+    "competition": {
+     "code": "BL1",
+     "name": "Bundesliga"
+    },
+    "lastUpdated": "2026-11-29T00:20:25Z"
+   },
+   {
+    "id": 565871,
+    "area": {
+     "id": 2088,
+     "code": "DEU",
+     "flag": "https://crests.football-data.org/759.svg",
+     "name": "Germany"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2522,
+     "winner": null,
+     "endDate": "2027-05-22",
+     "startDate": "2026-08-28",
+     "currentMatchday": 11
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T16:30:00Z",
+    "awayTeam": {
+     "id": 16,
+     "name": "FC Augsburg"
+    },
+    "homeTeam": {
+     "id": 2,
+     "name": "TSG 1899 Hoffenheim"
+    },
+    "matchday": 11,
+    "referees": [],
+    "competition": {
+     "code": "BL1",
+     "name": "Bundesliga"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   },
+   {
+    "id": 565872,
+    "area": {
+     "id": 2088,
+     "code": "DEU",
+     "flag": "https://crests.football-data.org/759.svg",
+     "name": "Germany"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2522,
+     "winner": null,
+     "endDate": "2027-05-22",
+     "startDate": "2026-08-28",
+     "currentMatchday": 11
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T18:30:00Z",
+    "awayTeam": {
+     "id": 3,
+     "name": "Bayer 04 Leverkusen"
+    },
+    "homeTeam": {
+     "id": 4,
+     "name": "Borussia Dortmund"
+    },
+    "matchday": 11,
+    "referees": [],
+    "competition": {
+     "code": "BL1",
+     "name": "Bundesliga"
+    },
+    "lastUpdated": "2026-11-29T00:20:25Z"
+   }
+  ],
+  "CL": [],
+  "DED": [
+   {
+    "id": 558827,
+    "area": {
+     "id": 2163,
+     "code": "NLD",
+     "flag": "https://crests.football-data.org/8601.svg",
+     "name": "Netherlands"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2493,
+     "winner": null,
+     "endDate": "2027-05-23",
+     "startDate": "2026-08-07",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T11:15:00Z",
+    "awayTeam": {
+     "id": 676,
+     "name": "FC Utrecht"
+    },
+    "homeTeam": {
+     "id": 680,
+     "name": "ADO Den Haag"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "DED",
+     "name": "Eredivisie"
+    },
+    "lastUpdated": "2026-11-29T00:20:25Z"
+   },
+   {
+    "id": 558821,
+    "area": {
+     "id": 2163,
+     "code": "NLD",
+     "flag": "https://crests.football-data.org/8601.svg",
+     "name": "Netherlands"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2493,
+     "winner": null,
+     "endDate": "2027-05-23",
+     "startDate": "2026-08-07",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T13:30:00Z",
+    "awayTeam": {
+     "id": 673,
+     "name": "SC Heerenveen"
+    },
+    "homeTeam": {
+     "id": 1920,
+     "name": "Fortuna Sittard"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "DED",
+     "name": "Eredivisie"
+    },
+    "lastUpdated": "2026-11-29T00:20:25Z"
+   },
+   {
+    "id": 558824,
+    "area": {
+     "id": 2163,
+     "code": "NLD",
+     "flag": "https://crests.football-data.org/8601.svg",
+     "name": "Netherlands"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2493,
+     "winner": null,
+     "endDate": "2027-05-23",
+     "startDate": "2026-08-07",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T13:30:00Z",
+    "awayTeam": {
+     "id": 678,
+     "name": "AFC Ajax"
+    },
+    "homeTeam": {
+     "id": 675,
+     "name": "Feyenoord Rotterdam"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "DED",
+     "name": "Eredivisie"
+    },
+    "lastUpdated": "2026-11-29T00:20:25Z"
+   },
+   {
+    "id": 558823,
+    "area": {
+     "id": 2163,
+     "code": "NLD",
+     "flag": "https://crests.football-data.org/8601.svg",
+     "name": "Netherlands"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2493,
+     "winner": null,
+     "endDate": "2027-05-23",
+     "startDate": "2026-08-07",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T15:45:00Z",
+    "awayTeam": {
+     "id": 682,
+     "name": "AZ"
+    },
+    "homeTeam": {
+     "id": 684,
+     "name": "PEC Zwolle"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "DED",
+     "name": "Eredivisie"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   },
+   {
+    "id": 558822,
+    "area": {
+     "id": 2163,
+     "code": "NLD",
+     "flag": "https://crests.football-data.org/8601.svg",
+     "name": "Netherlands"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2493,
+     "winner": null,
+     "endDate": "2027-05-23",
+     "startDate": "2026-08-07",
+     "currentMatchday": 14
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T19:00:00Z",
+    "awayTeam": {
+     "id": 666,
+     "name": "FC Twente '65"
+    },
+    "homeTeam": {
+     "id": 1915,
+     "name": "NEC"
+    },
+    "matchday": 14,
+    "referees": [],
+    "competition": {
+     "code": "DED",
+     "name": "Eredivisie"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   }
+  ],
+  "ELC": [
+   {
+    "id": 561976,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2509,
+     "winner": null,
+     "endDate": "2027-05-01",
+     "startDate": "2026-08-14",
+     "currentMatchday": 18
+    },
+    "status": "SCHEDULED",
+    "utcDate": "2026-11-29T12:00:00Z",
+    "awayTeam": {
+     "id": 715,
+     "name": "Cardiff City FC"
+    },
+    "homeTeam": {
+     "id": 72,
+     "name": "Swansea City AFC"
+    },
+    "matchday": 18,
+    "referees": [],
+    "competition": {
+     "code": "ELC",
+     "name": "Championship"
+    },
+    "lastUpdated": "2026-11-23T01:32:04Z"
+   }
+  ],
+  "FL1": [
+   {
+    "id": 559619,
+    "area": {
+     "id": 2081,
+     "code": "FRA",
+     "flag": "https://crests.football-data.org/773.svg",
+     "name": "France"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2497,
+     "winner": null,
+     "endDate": "2027-05-29",
+     "startDate": "2026-08-22",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T14:00:00Z",
+    "awayTeam": {
+     "id": 516,
+     "name": "Olympique de Marseille"
+    },
+    "homeTeam": {
+     "id": 519,
+     "name": "AJ Auxerre"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "FL1",
+     "name": "Ligue 1"
+    },
+    "lastUpdated": "2026-11-29T01:32:00Z"
+   },
+   {
+    "id": 559618,
+    "area": {
+     "id": 2081,
+     "code": "FRA",
+     "flag": "https://crests.football-data.org/773.svg",
+     "name": "France"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2497,
+     "winner": null,
+     "endDate": "2027-05-29",
+     "startDate": "2026-08-22",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T16:15:00Z",
+    "awayTeam": {
+     "id": 529,
+     "name": "Stade Rennais FC 1901"
+    },
+    "homeTeam": {
+     "id": 511,
+     "name": "Toulouse FC"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "FL1",
+     "name": "Ligue 1"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   },
+   {
+    "id": 559615,
+    "area": {
+     "id": 2081,
+     "code": "FRA",
+     "flag": "https://crests.football-data.org/773.svg",
+     "name": "France"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2497,
+     "winner": null,
+     "endDate": "2027-05-29",
+     "startDate": "2026-08-22",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T19:45:00Z",
+    "awayTeam": {
+     "id": 548,
+     "name": "AS Monaco FC"
+    },
+    "homeTeam": {
+     "id": 523,
+     "name": "Olympique Lyonnais"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "FL1",
+     "name": "Ligue 1"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   }
+  ],
+  "PPL": [
+   {
+    "id": 567363,
+    "area": {
+     "id": 2187,
+     "code": "POR",
+     "flag": "https://crests.football-data.org/765.svg",
+     "name": "Portugal"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2526,
+     "winner": null,
+     "endDate": "2027-05-16",
+     "startDate": "2026-08-08",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T18:00:00Z",
+    "awayTeam": {
+     "id": 582,
+     "name": "GD Estoril Praia"
+    },
+    "homeTeam": {
+     "id": 5533,
+     "name": "Gil Vicente FC"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PPL",
+     "name": "Primeira Liga"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 567358,
+    "area": {
+     "id": 2187,
+     "code": "POR",
+     "flag": "https://crests.football-data.org/765.svg",
+     "name": "Portugal"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2526,
+     "winner": null,
+     "endDate": "2027-05-16",
+     "startDate": "2026-08-08",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T20:30:00Z",
+    "awayTeam": {
+     "id": 498,
+     "name": "Sporting Clube de Portugal"
+    },
+    "homeTeam": {
+     "id": 503,
+     "name": "FC Porto"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PPL",
+     "name": "Primeira Liga"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 567359,
+    "area": {
+     "id": 2187,
+     "code": "POR",
+     "flag": "https://crests.football-data.org/765.svg",
+     "name": "Portugal"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2526,
+     "winner": null,
+     "endDate": "2027-05-16",
+     "startDate": "2026-08-08",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-30T20:15:00Z",
+    "awayTeam": {
+     "id": 5613,
+     "name": "Sporting Clube de Braga"
+    },
+    "homeTeam": {
+     "id": 6618,
+     "name": "Casa Pia AC"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PPL",
+     "name": "Primeira Liga"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 567360,
+    "area": {
+     "id": 2187,
+     "code": "POR",
+     "flag": "https://crests.football-data.org/765.svg",
+     "name": "Portugal"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2526,
+     "winner": null,
+     "endDate": "2027-05-16",
+     "startDate": "2026-08-08",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-30T20:15:00Z",
+    "awayTeam": {
+     "id": 5531,
+     "name": "FC Famalicão"
+    },
+    "homeTeam": {
+     "id": 1903,
+     "name": "Sport Lisboa e Benfica"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PPL",
+     "name": "Primeira Liga"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   }
+  ],
+  "PL": [
+   {
+    "id": 560656,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T12:00:00Z",
+    "awayTeam": {
+     "id": 64,
+     "name": "Liverpool FC"
+    },
+    "homeTeam": {
+     "id": 62,
+     "name": "Everton FC"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 560657,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T14:05:00Z",
+    "awayTeam": {
+     "id": 1044,
+     "name": "AFC Bournemouth"
+    },
+    "homeTeam": {
+     "id": 63,
+     "name": "Fulham FC"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   },
+   {
+    "id": 560659,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T14:05:00Z",
+    "awayTeam": {
+     "id": 67,
+     "name": "Newcastle United FC"
+    },
+    "homeTeam": {
+     "id": 397,
+     "name": "Brighton & Hove Albion FC"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 560660,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T14:05:00Z",
+    "awayTeam": {
+     "id": 73,
+     "name": "Tottenham Hotspur FC"
+    },
+    "homeTeam": {
+     "id": 71,
+     "name": "Sunderland AFC"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 560661,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T14:05:00Z",
+    "awayTeam": {
+     "id": 322,
+     "name": "Hull City AFC"
+    },
+    "homeTeam": {
+     "id": 354,
+     "name": "Crystal Palace FC"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   },
+   {
+    "id": 560654,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T16:30:00Z",
+    "awayTeam": {
+     "id": 65,
+     "name": "Manchester City FC"
+    },
+    "homeTeam": {
+     "id": 57,
+     "name": "Arsenal FC"
+    },
+    "matchday": 12,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 560668,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-01T20:00:00Z",
+    "awayTeam": {
+     "id": 349,
+     "name": "Ipswich Town FC"
+    },
+    "homeTeam": {
+     "id": 1076,
+     "name": "Coventry City FC"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T01:32:02Z"
+   },
+   {
+    "id": 560663,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T19:30:00Z",
+    "awayTeam": {
+     "id": 71,
+     "name": "Sunderland AFC"
+    },
+    "homeTeam": {
+     "id": 64,
+     "name": "Liverpool FC"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 560664,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T19:30:00Z",
+    "awayTeam": {
+     "id": 351,
+     "name": "Nottingham Forest FC"
+    },
+    "homeTeam": {
+     "id": 322,
+     "name": "Hull City AFC"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T01:32:02Z"
+   },
+   {
+    "id": 560665,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T19:30:00Z",
+    "awayTeam": {
+     "id": 354,
+     "name": "Crystal Palace FC"
+    },
+    "homeTeam": {
+     "id": 61,
+     "name": "Chelsea FC"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 560669,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T19:30:00Z",
+    "awayTeam": {
+     "id": 341,
+     "name": "Leeds United FC"
+    },
+    "homeTeam": {
+     "id": 65,
+     "name": "Manchester City FC"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T01:32:02Z"
+   },
+   {
+    "id": 560666,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T20:15:00Z",
+    "awayTeam": {
+     "id": 62,
+     "name": "Everton FC"
+    },
+    "homeTeam": {
+     "id": 58,
+     "name": "Aston Villa FC"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T01:32:02Z"
+   },
+   {
+    "id": 560667,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T20:15:00Z",
+    "awayTeam": {
+     "id": 57,
+     "name": "Arsenal FC"
+    },
+    "homeTeam": {
+     "id": 402,
+     "name": "Brentford FC"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T01:32:02Z"
+   },
+   {
+    "id": 560670,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T20:15:00Z",
+    "awayTeam": {
+     "id": 66,
+     "name": "Manchester United FC"
+    },
+    "homeTeam": {
+     "id": 67,
+     "name": "Newcastle United FC"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 560671,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-02T20:15:00Z",
+    "awayTeam": {
+     "id": 397,
+     "name": "Brighton & Hove Albion FC"
+    },
+    "homeTeam": {
+     "id": 1044,
+     "name": "AFC Bournemouth"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T01:32:02Z"
+   },
+   {
+    "id": 560662,
+    "area": {
+     "id": 2072,
+     "code": "ENG",
+     "flag": "https://crests.football-data.org/770.svg",
+     "name": "England"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2502,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-21",
+     "currentMatchday": 12
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T20:00:00Z",
+    "awayTeam": {
+     "id": 63,
+     "name": "Fulham FC"
+    },
+    "homeTeam": {
+     "id": 73,
+     "name": "Tottenham Hotspur FC"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "PL",
+     "name": "Premier League"
+    },
+    "lastUpdated": "2026-11-29T01:32:02Z"
+   }
+  ],
+  "SA": [
+   {
+    "id": 558517,
+    "area": {
+     "id": 2114,
+     "code": "ITA",
+     "flag": "https://crests.football-data.org/784.svg",
+     "name": "Italy"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2494,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-23",
+     "currentMatchday": 13
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T11:30:00Z",
+    "awayTeam": {
+     "id": 99,
+     "name": "ACF Fiorentina"
+    },
+    "homeTeam": {
+     "id": 115,
+     "name": "Udinese Calcio"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "SA",
+     "name": "Serie A"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 558509,
+    "area": {
+     "id": 2114,
+     "code": "ITA",
+     "flag": "https://crests.football-data.org/784.svg",
+     "name": "Italy"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2494,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-23",
+     "currentMatchday": 13
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T14:00:00Z",
+    "awayTeam": {
+     "id": 113,
+     "name": "SSC Napoli"
+    },
+    "homeTeam": {
+     "id": 471,
+     "name": "US Sassuolo Calcio"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "SA",
+     "name": "Serie A"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   },
+   {
+    "id": 558512,
+    "area": {
+     "id": 2114,
+     "code": "ITA",
+     "flag": "https://crests.football-data.org/784.svg",
+     "name": "Italy"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2494,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-23",
+     "currentMatchday": 13
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T17:00:00Z",
+    "awayTeam": {
+     "id": 5911,
+     "name": "AC Monza"
+    },
+    "homeTeam": {
+     "id": 100,
+     "name": "AS Roma"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "SA",
+     "name": "Serie A"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   },
+   {
+    "id": 558511,
+    "area": {
+     "id": 2114,
+     "code": "ITA",
+     "flag": "https://crests.football-data.org/784.svg",
+     "name": "Italy"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2494,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-23",
+     "currentMatchday": 13
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T19:45:00Z",
+    "awayTeam": {
+     "id": 109,
+     "name": "Juventus FC"
+    },
+    "homeTeam": {
+     "id": 7397,
+     "name": "Como 1907"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "SA",
+     "name": "Serie A"
+    },
+    "lastUpdated": "2026-11-29T01:32:01Z"
+   },
+   {
+    "id": 558516,
+    "area": {
+     "id": 2114,
+     "code": "ITA",
+     "flag": "https://crests.football-data.org/784.svg",
+     "name": "Italy"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2494,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-23",
+     "currentMatchday": 13
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-30T17:30:00Z",
+    "awayTeam": {
+     "id": 102,
+     "name": "Atalanta BC"
+    },
+    "homeTeam": {
+     "id": 5890,
+     "name": "US Lecce"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "SA",
+     "name": "Serie A"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   },
+   {
+    "id": 558510,
+    "area": {
+     "id": 2114,
+     "code": "ITA",
+     "flag": "https://crests.football-data.org/784.svg",
+     "name": "Italy"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2494,
+     "winner": null,
+     "endDate": "2027-05-30",
+     "startDate": "2026-08-23",
+     "currentMatchday": 13
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-30T19:45:00Z",
+    "awayTeam": {
+     "id": 98,
+     "name": "AC Milan"
+    },
+    "homeTeam": {
+     "id": 104,
+     "name": "Cagliari Calcio"
+    },
+    "matchday": 13,
+    "referees": [],
+    "competition": {
+     "code": "SA",
+     "name": "Serie A"
+    },
+    "lastUpdated": "2026-11-29T00:20:26Z"
+   }
+  ],
+  "BSA": [
+   {
+    "id": 555101,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": "AWAY_TEAM",
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": 2,
+      "home": 1
+     },
+     "halfTime": {
+      "away": 1,
+      "home": 0
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "FINISHED",
+    "utcDate": "2026-11-29T00:00:00Z",
+    "awayTeam": {
+     "id": 1777,
+     "name": "EC Bahia"
+    },
+    "homeTeam": {
+     "id": 1770,
+     "name": "Botafogo FR"
+    },
+    "matchday": 37,
+    "referees": [
+     {
+      "id": 18754,
+      "name": "Ramon Abatti Abel",
+      "type": "REFEREE",
+      "nationality": "Brazil"
+     }
+    ],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-29T02:02:50Z"
+   },
+   {
+    "id": 555104,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T19:00:00Z",
+    "awayTeam": {
+     "id": 1783,
+     "name": "CR Flamengo"
+    },
+    "homeTeam": {
+     "id": 4241,
+     "name": "Coritiba FBC"
+    },
+    "matchday": 37,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555109,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T19:00:00Z",
+    "awayTeam": {
+     "id": 6685,
+     "name": "Santos FC"
+    },
+    "homeTeam": {
+     "id": 1782,
+     "name": "EC Vitória"
+    },
+    "matchday": 37,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555103,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T21:30:00Z",
+    "awayTeam": {
+     "id": 1767,
+     "name": "Grêmio FBPA"
+    },
+    "homeTeam": {
+     "id": 1779,
+     "name": "SC Corinthians Paulista"
+    },
+    "matchday": 37,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555106,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T21:30:00Z",
+    "awayTeam": {
+     "id": 4286,
+     "name": "RB Bragantino"
+    },
+    "homeTeam": {
+     "id": 6684,
+     "name": "SC Internacional"
+    },
+    "matchday": 37,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555107,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T21:30:00Z",
+    "awayTeam": {
+     "id": 1768,
+     "name": "CA Paranaense"
+    },
+    "homeTeam": {
+     "id": 4364,
+     "name": "Mirassol FC"
+    },
+    "matchday": 37,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555100,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-11-29T22:30:00Z",
+    "awayTeam": {
+     "id": 1780,
+     "name": "CR Vasco da Gama"
+    },
+    "homeTeam": {
+     "id": 1766,
+     "name": "CA Mineiro"
+    },
+    "matchday": 37,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555110,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 1776,
+     "name": "São Paulo FC"
+    },
+    "homeTeam": {
+     "id": 1768,
+     "name": "CA Paranaense"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555111,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 1766,
+     "name": "CA Mineiro"
+    },
+    "homeTeam": {
+     "id": 1777,
+     "name": "EC Bahia"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555112,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 1765,
+     "name": "Fluminense FC"
+    },
+    "homeTeam": {
+     "id": 4286,
+     "name": "RB Bragantino"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555113,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 6684,
+     "name": "SC Internacional"
+    },
+    "homeTeam": {
+     "id": 1771,
+     "name": "Cruzeiro EC"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555114,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 1772,
+     "name": "Chapecoense AF"
+    },
+    "homeTeam": {
+     "id": 1783,
+     "name": "CR Flamengo"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555115,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 4364,
+     "name": "Mirassol FC"
+    },
+    "homeTeam": {
+     "id": 1767,
+     "name": "Grêmio FBPA"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555116,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 4241,
+     "name": "Coritiba FBC"
+    },
+    "homeTeam": {
+     "id": 1769,
+     "name": "SE Palmeiras"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555117,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 1779,
+     "name": "SC Corinthians Paulista"
+    },
+    "homeTeam": {
+     "id": 4287,
+     "name": "Clube do Remo"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555118,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 1770,
+     "name": "Botafogo FR"
+    },
+    "homeTeam": {
+     "id": 6685,
+     "name": "Santos FC"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   },
+   {
+    "id": 555119,
+    "area": {
+     "id": 2032,
+     "code": "BRA",
+     "flag": "https://crests.football-data.org/764.svg",
+     "name": "Brazil"
+    },
+    "odds": {
+     "msg": "Activate Odds-Package in User-Panel to retrieve odds."
+    },
+    "group": null,
+    "score": {
+     "winner": null,
+     "duration": "REGULAR",
+     "fullTime": {
+      "away": null,
+      "home": null
+     },
+     "halfTime": {
+      "away": null,
+      "home": null
+     }
+    },
+    "stage": "REGULAR_SEASON",
+    "season": {
+     "id": 2474,
+     "winner": null,
+     "endDate": "2026-12-02",
+     "startDate": "2026-01-28",
+     "currentMatchday": 37
+    },
+    "status": "TIMED",
+    "utcDate": "2026-12-03T00:30:00Z",
+    "awayTeam": {
+     "id": 1782,
+     "name": "EC Vitória"
+    },
+    "homeTeam": {
+     "id": 1780,
+     "name": "CR Vasco da Gama"
+    },
+    "matchday": 38,
+    "referees": [],
+    "competition": {
+     "code": "BSA",
+     "name": "Campeonato Brasileiro Série A"
+    },
+    "lastUpdated": "2026-11-28T20:20:14Z"
+   }
+  ]
+ },
+ "tables": {
+  "DED": {
+   "away": [],
+   "home": [],
+   "total": [
+    {
+     "won": 10,
+     "draw": 2,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 674,
+      "name": "PSV"
+     },
+     "points": 32,
+     "goalsFor": 48,
+     "position": 1,
+     "playedGames": 14,
+     "goalsAgainst": 16,
+     "goalDifference": 32
+    },
+    {
+     "won": 8,
+     "draw": 4,
+     "form": null,
+     "lost": 1,
+     "team": {
+      "id": 678,
+      "name": "AFC Ajax"
+     },
+     "points": 28,
+     "goalsFor": 35,
+     "position": 2,
+     "playedGames": 13,
+     "goalsAgainst": 15,
+     "goalDifference": 20
+    },
+    {
+     "won": 8,
+     "draw": 3,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 666,
+      "name": "FC Twente '65"
+     },
+     "points": 27,
+     "goalsFor": 32,
+     "position": 3,
+     "playedGames": 13,
+     "goalsAgainst": 13,
+     "goalDifference": 19
+    },
+    {
+     "won": 8,
+     "draw": 2,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 682,
+      "name": "AZ"
+     },
+     "points": 26,
+     "goalsFor": 29,
+     "position": 4,
+     "playedGames": 13,
+     "goalsAgainst": 17,
+     "goalDifference": 12
+    },
+    {
+     "won": 7,
+     "draw": 4,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 675,
+      "name": "Feyenoord Rotterdam"
+     },
+     "points": 25,
+     "goalsFor": 38,
+     "position": 5,
+     "playedGames": 13,
+     "goalsAgainst": 20,
+     "goalDifference": 18
+    },
+    {
+     "won": 7,
+     "draw": 3,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 673,
+      "name": "SC Heerenveen"
+     },
+     "points": 24,
+     "goalsFor": 27,
+     "position": 6,
+     "playedGames": 13,
+     "goalsAgainst": 17,
+     "goalDifference": 10
+    },
+    {
+     "won": 6,
+     "draw": 5,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 1920,
+      "name": "Fortuna Sittard"
+     },
+     "points": 23,
+     "goalsFor": 21,
+     "position": 7,
+     "playedGames": 13,
+     "goalsAgainst": 20,
+     "goalDifference": 1
+    },
+    {
+     "won": 5,
+     "draw": 4,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 1909,
+      "name": "SC Cambuur-Leeuwarden"
+     },
+     "points": 19,
+     "goalsFor": 30,
+     "position": 8,
+     "playedGames": 14,
+     "goalsAgainst": 31,
+     "goalDifference": -1
+    },
+    {
+     "won": 4,
+     "draw": 5,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 718,
+      "name": "Go Ahead Eagles"
+     },
+     "points": 17,
+     "goalsFor": 24,
+     "position": 9,
+     "playedGames": 14,
+     "goalsAgainst": 32,
+     "goalDifference": -8
+    },
+    {
+     "won": 5,
+     "draw": 2,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 670,
+      "name": "SBV Excelsior"
+     },
+     "points": 17,
+     "goalsFor": 20,
+     "position": 10,
+     "playedGames": 14,
+     "goalsAgainst": 31,
+     "goalDifference": -11
+    },
+    {
+     "won": 4,
+     "draw": 4,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 677,
+      "name": "FC Groningen"
+     },
+     "points": 16,
+     "goalsFor": 31,
+     "position": 11,
+     "playedGames": 14,
+     "goalsAgainst": 32,
+     "goalDifference": -1
+    },
+    {
+     "won": 4,
+     "draw": 3,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 684,
+      "name": "PEC Zwolle"
+     },
+     "points": 15,
+     "goalsFor": 16,
+     "position": 12,
+     "playedGames": 13,
+     "goalsAgainst": 25,
+     "goalDifference": -9
+    },
+    {
+     "won": 3,
+     "draw": 5,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 1915,
+      "name": "NEC"
+     },
+     "points": 14,
+     "goalsFor": 21,
+     "position": 13,
+     "playedGames": 13,
+     "goalsAgainst": 25,
+     "goalDifference": -4
+    },
+    {
+     "won": 3,
+     "draw": 4,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 6806,
+      "name": "Sparta Rotterdam"
+     },
+     "points": 13,
+     "goalsFor": 24,
+     "position": 14,
+     "playedGames": 14,
+     "goalsAgainst": 36,
+     "goalDifference": -12
+    },
+    {
+     "won": 3,
+     "draw": 3,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 676,
+      "name": "FC Utrecht"
+     },
+     "points": 12,
+     "goalsFor": 23,
+     "position": 15,
+     "playedGames": 13,
+     "goalsAgainst": 37,
+     "goalDifference": -14
+    },
+    {
+     "won": 2,
+     "draw": 4,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 1912,
+      "name": "Telstar 1963"
+     },
+     "points": 10,
+     "goalsFor": 19,
+     "position": 16,
+     "playedGames": 14,
+     "goalsAgainst": 29,
+     "goalDifference": -10
+    },
+    {
+     "won": 2,
+     "draw": 3,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 680,
+      "name": "ADO Den Haag"
+     },
+     "points": 9,
+     "goalsFor": 16,
+     "position": 17,
+     "playedGames": 13,
+     "goalsAgainst": 28,
+     "goalDifference": -12
+    },
+    {
+     "won": 0,
+     "draw": 4,
+     "form": null,
+     "lost": 10,
+     "team": {
+      "id": 672,
+      "name": "Willem II Tilburg"
+     },
+     "points": 4,
+     "goalsFor": 13,
+     "position": 18,
+     "playedGames": 14,
+     "goalsAgainst": 43,
+     "goalDifference": -30
+    }
+   ]
+  },
+  "SA": {
+   "away": [],
+   "home": [],
+   "total": [
+    {
+     "won": 11,
+     "draw": 2,
+     "form": null,
+     "lost": 0,
+     "team": {
+      "id": 110,
+      "name": "SS Lazio"
+     },
+     "points": 35,
+     "goalsFor": 30,
+     "position": 1,
+     "playedGames": 13,
+     "goalsAgainst": 10,
+     "goalDifference": 20
+    },
+    {
+     "won": 10,
+     "draw": 2,
+     "form": null,
+     "lost": 1,
+     "team": {
+      "id": 108,
+      "name": "FC Internazionale Milano"
+     },
+     "points": 32,
+     "goalsFor": 36,
+     "position": 2,
+     "playedGames": 13,
+     "goalsAgainst": 17,
+     "goalDifference": 19
+    },
+    {
+     "won": 9,
+     "draw": 3,
+     "form": null,
+     "lost": 0,
+     "team": {
+      "id": 100,
+      "name": "AS Roma"
+     },
+     "points": 30,
+     "goalsFor": 36,
+     "position": 3,
+     "playedGames": 12,
+     "goalsAgainst": 11,
+     "goalDifference": 25
+    },
+    {
+     "won": 8,
+     "draw": 3,
+     "form": null,
+     "lost": 1,
+     "team": {
+      "id": 98,
+      "name": "AC Milan"
+     },
+     "points": 27,
+     "goalsFor": 28,
+     "position": 4,
+     "playedGames": 12,
+     "goalsAgainst": 14,
+     "goalDifference": 14
+    },
+    {
+     "won": 8,
+     "draw": 2,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 7397,
+      "name": "Como 1907"
+     },
+     "points": 26,
+     "goalsFor": 20,
+     "position": 5,
+     "playedGames": 12,
+     "goalsAgainst": 10,
+     "goalDifference": 10
+    },
+    {
+     "won": 7,
+     "draw": 2,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 470,
+      "name": "Frosinone Calcio"
+     },
+     "points": 23,
+     "goalsFor": 28,
+     "position": 6,
+     "playedGames": 13,
+     "goalsAgainst": 20,
+     "goalDifference": 8
+    },
+    {
+     "won": 6,
+     "draw": 3,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 109,
+      "name": "Juventus FC"
+     },
+     "points": 21,
+     "goalsFor": 19,
+     "position": 7,
+     "playedGames": 12,
+     "goalsAgainst": 12,
+     "goalDifference": 7
+    },
+    {
+     "won": 5,
+     "draw": 4,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 103,
+      "name": "Bologna FC 1909"
+     },
+     "points": 19,
+     "goalsFor": 17,
+     "position": 8,
+     "playedGames": 13,
+     "goalsAgainst": 15,
+     "goalDifference": 2
+    },
+    {
+     "won": 5,
+     "draw": 3,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 113,
+      "name": "SSC Napoli"
+     },
+     "points": 18,
+     "goalsFor": 19,
+     "position": 9,
+     "playedGames": 12,
+     "goalsAgainst": 14,
+     "goalDifference": 5
+    },
+    {
+     "won": 5,
+     "draw": 1,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 107,
+      "name": "Genoa CFC"
+     },
+     "points": 16,
+     "goalsFor": 13,
+     "position": 10,
+     "playedGames": 13,
+     "goalsAgainst": 20,
+     "goalDifference": -7
+    },
+    {
+     "won": 5,
+     "draw": 1,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 104,
+      "name": "Cagliari Calcio"
+     },
+     "points": 16,
+     "goalsFor": 10,
+     "position": 11,
+     "playedGames": 12,
+     "goalsAgainst": 17,
+     "goalDifference": -7
+    },
+    {
+     "won": 4,
+     "draw": 3,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 102,
+      "name": "Atalanta BC"
+     },
+     "points": 15,
+     "goalsFor": 21,
+     "position": 12,
+     "playedGames": 12,
+     "goalsAgainst": 24,
+     "goalDifference": -3
+    },
+    {
+     "won": 4,
+     "draw": 2,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 586,
+      "name": "Torino FC"
+     },
+     "points": 14,
+     "goalsFor": 16,
+     "position": 13,
+     "playedGames": 13,
+     "goalsAgainst": 20,
+     "goalDifference": -4
+    },
+    {
+     "won": 3,
+     "draw": 1,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 5911,
+      "name": "AC Monza"
+     },
+     "points": 10,
+     "goalsFor": 20,
+     "position": 14,
+     "playedGames": 12,
+     "goalsAgainst": 25,
+     "goalDifference": -5
+    },
+    {
+     "won": 3,
+     "draw": 1,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 5890,
+      "name": "US Lecce"
+     },
+     "points": 10,
+     "goalsFor": 12,
+     "position": 15,
+     "playedGames": 12,
+     "goalsAgainst": 25,
+     "goalDifference": -13
+    },
+    {
+     "won": 2,
+     "draw": 3,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 99,
+      "name": "ACF Fiorentina"
+     },
+     "points": 9,
+     "goalsFor": 17,
+     "position": 16,
+     "playedGames": 12,
+     "goalsAgainst": 28,
+     "goalDifference": -11
+    },
+    {
+     "won": 2,
+     "draw": 2,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 471,
+      "name": "US Sassuolo Calcio"
+     },
+     "points": 8,
+     "goalsFor": 16,
+     "position": 17,
+     "playedGames": 12,
+     "goalsAgainst": 31,
+     "goalDifference": -15
+    },
+    {
+     "won": 2,
+     "draw": 2,
+     "form": null,
+     "lost": 9,
+     "team": {
+      "id": 112,
+      "name": "Parma Calcio 1913"
+     },
+     "points": 8,
+     "goalsFor": 10,
+     "position": 18,
+     "playedGames": 13,
+     "goalsAgainst": 25,
+     "goalDifference": -15
+    },
+    {
+     "won": 2,
+     "draw": 1,
+     "form": null,
+     "lost": 10,
+     "team": {
+      "id": 454,
+      "name": "Venezia FC"
+     },
+     "points": 7,
+     "goalsFor": 8,
+     "position": 19,
+     "playedGames": 13,
+     "goalsAgainst": 25,
+     "goalDifference": -17
+    },
+    {
+     "won": 1,
+     "draw": 3,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 115,
+      "name": "Udinese Calcio"
+     },
+     "points": 6,
+     "goalsFor": 13,
+     "position": 20,
+     "playedGames": 12,
+     "goalsAgainst": 26,
+     "goalDifference": -13
+    }
+   ]
+  },
+  "PL": {
+   "away": [],
+   "home": [],
+   "total": [
+    {
+     "won": 9,
+     "draw": 1,
+     "form": null,
+     "lost": 1,
+     "team": {
+      "id": 57,
+      "name": "Arsenal FC"
+     },
+     "points": 28,
+     "goalsFor": 17,
+     "position": 1,
+     "playedGames": 11,
+     "goalsAgainst": 7,
+     "goalDifference": 10
+    },
+    {
+     "won": 7,
+     "draw": 1,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 397,
+      "name": "Brighton & Hove Albion FC"
+     },
+     "points": 22,
+     "goalsFor": 26,
+     "position": 2,
+     "playedGames": 11,
+     "goalsAgainst": 9,
+     "goalDifference": 17
+    },
+    {
+     "won": 7,
+     "draw": 1,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 65,
+      "name": "Manchester City FC"
+     },
+     "points": 22,
+     "goalsFor": 22,
+     "position": 3,
+     "playedGames": 11,
+     "goalsAgainst": 14,
+     "goalDifference": 8
+    },
+    {
+     "won": 6,
+     "draw": 3,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 64,
+      "name": "Liverpool FC"
+     },
+     "points": 21,
+     "goalsFor": 18,
+     "position": 4,
+     "playedGames": 11,
+     "goalsAgainst": 10,
+     "goalDifference": 8
+    },
+    {
+     "won": 5,
+     "draw": 5,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 402,
+      "name": "Brentford FC"
+     },
+     "points": 20,
+     "goalsFor": 24,
+     "position": 5,
+     "playedGames": 12,
+     "goalsAgainst": 11,
+     "goalDifference": 13
+    },
+    {
+     "won": 5,
+     "draw": 5,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 341,
+      "name": "Leeds United FC"
+     },
+     "points": 20,
+     "goalsFor": 17,
+     "position": 6,
+     "playedGames": 12,
+     "goalsAgainst": 9,
+     "goalDifference": 8
+    },
+    {
+     "won": 5,
+     "draw": 3,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 1044,
+      "name": "AFC Bournemouth"
+     },
+     "points": 18,
+     "goalsFor": 18,
+     "position": 7,
+     "playedGames": 11,
+     "goalsAgainst": 14,
+     "goalDifference": 4
+    },
+    {
+     "won": 5,
+     "draw": 1,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 61,
+      "name": "Chelsea FC"
+     },
+     "points": 16,
+     "goalsFor": 22,
+     "position": 8,
+     "playedGames": 12,
+     "goalsAgainst": 23,
+     "goalDifference": -1
+    },
+    {
+     "won": 4,
+     "draw": 4,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 62,
+      "name": "Everton FC"
+     },
+     "points": 16,
+     "goalsFor": 12,
+     "position": 9,
+     "playedGames": 11,
+     "goalsAgainst": 14,
+     "goalDifference": -2
+    },
+    {
+     "won": 4,
+     "draw": 3,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 73,
+      "name": "Tottenham Hotspur FC"
+     },
+     "points": 15,
+     "goalsFor": 12,
+     "position": 10,
+     "playedGames": 11,
+     "goalsAgainst": 11,
+     "goalDifference": 1
+    },
+    {
+     "won": 3,
+     "draw": 6,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 58,
+      "name": "Aston Villa FC"
+     },
+     "points": 15,
+     "goalsFor": 16,
+     "position": 11,
+     "playedGames": 12,
+     "goalsAgainst": 19,
+     "goalDifference": -3
+    },
+    {
+     "won": 3,
+     "draw": 5,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 322,
+      "name": "Hull City AFC"
+     },
+     "points": 14,
+     "goalsFor": 13,
+     "position": 12,
+     "playedGames": 11,
+     "goalsAgainst": 11,
+     "goalDifference": 2
+    },
+    {
+     "won": 3,
+     "draw": 4,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 67,
+      "name": "Newcastle United FC"
+     },
+     "points": 13,
+     "goalsFor": 15,
+     "position": 13,
+     "playedGames": 11,
+     "goalsAgainst": 18,
+     "goalDifference": -3
+    },
+    {
+     "won": 3,
+     "draw": 3,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 351,
+      "name": "Nottingham Forest FC"
+     },
+     "points": 12,
+     "goalsFor": 12,
+     "position": 14,
+     "playedGames": 12,
+     "goalsAgainst": 17,
+     "goalDifference": -5
+    },
+    {
+     "won": 3,
+     "draw": 3,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 349,
+      "name": "Ipswich Town FC"
+     },
+     "points": 12,
+     "goalsFor": 17,
+     "position": 15,
+     "playedGames": 12,
+     "goalsAgainst": 24,
+     "goalDifference": -7
+    },
+    {
+     "won": 4,
+     "draw": 0,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 1076,
+      "name": "Coventry City FC"
+     },
+     "points": 12,
+     "goalsFor": 13,
+     "position": 16,
+     "playedGames": 12,
+     "goalsAgainst": 24,
+     "goalDifference": -11
+    },
+    {
+     "won": 2,
+     "draw": 5,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 63,
+      "name": "Fulham FC"
+     },
+     "points": 11,
+     "goalsFor": 11,
+     "position": 17,
+     "playedGames": 11,
+     "goalsAgainst": 13,
+     "goalDifference": -2
+    },
+    {
+     "won": 2,
+     "draw": 3,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 71,
+      "name": "Sunderland AFC"
+     },
+     "points": 9,
+     "goalsFor": 8,
+     "position": 18,
+     "playedGames": 11,
+     "goalsAgainst": 17,
+     "goalDifference": -9
+    },
+    {
+     "won": 1,
+     "draw": 5,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 66,
+      "name": "Manchester United FC"
+     },
+     "points": 8,
+     "goalsFor": 14,
+     "position": 19,
+     "playedGames": 12,
+     "goalsAgainst": 27,
+     "goalDifference": -13
+    },
+    {
+     "won": 2,
+     "draw": 1,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 354,
+      "name": "Crystal Palace FC"
+     },
+     "points": 7,
+     "goalsFor": 12,
+     "position": 20,
+     "playedGames": 11,
+     "goalsAgainst": 27,
+     "goalDifference": -15
+    }
+   ]
+  },
+  "ELC": {
+   "away": [],
+   "home": [],
+   "total": [
+    {
+     "won": 10,
+     "draw": 5,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 343,
+      "name": "Middlesbrough FC"
+     },
+     "points": 35,
+     "goalsFor": 34,
+     "position": 1,
+     "playedGames": 18,
+     "goalsAgainst": 22,
+     "goalDifference": 12
+    },
+    {
+     "won": 10,
+     "draw": 5,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 76,
+      "name": "Wolverhampton Wanderers FC"
+     },
+     "points": 35,
+     "goalsFor": 31,
+     "position": 2,
+     "playedGames": 18,
+     "goalsAgainst": 19,
+     "goalDifference": 12
+    },
+    {
+     "won": 10,
+     "draw": 5,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 74,
+      "name": "West Bromwich Albion FC"
+     },
+     "points": 35,
+     "goalsFor": 29,
+     "position": 3,
+     "playedGames": 18,
+     "goalsAgainst": 18,
+     "goalDifference": 11
+    },
+    {
+     "won": 11,
+     "draw": 2,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 70,
+      "name": "Stoke City FC"
+     },
+     "points": 35,
+     "goalsFor": 27,
+     "position": 4,
+     "playedGames": 18,
+     "goalsAgainst": 20,
+     "goalDifference": 7
+    },
+    {
+     "won": 9,
+     "draw": 5,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 332,
+      "name": "Birmingham City FC"
+     },
+     "points": 32,
+     "goalsFor": 32,
+     "position": 5,
+     "playedGames": 18,
+     "goalsAgainst": 19,
+     "goalDifference": 13
+    },
+    {
+     "won": 10,
+     "draw": 5,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 340,
+      "name": "Southampton FC"
+     },
+     "points": 31,
+     "goalsFor": 34,
+     "position": 6,
+     "playedGames": 18,
+     "goalsAgainst": 16,
+     "goalDifference": 18
+    },
+    {
+     "won": 7,
+     "draw": 8,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 69,
+      "name": "Queens Park Rangers FC"
+     },
+     "points": 29,
+     "goalsFor": 27,
+     "position": 7,
+     "playedGames": 18,
+     "goalsAgainst": 20,
+     "goalDifference": 7
+    },
+    {
+     "won": 8,
+     "draw": 4,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 59,
+      "name": "Blackburn Rovers FC"
+     },
+     "points": 28,
+     "goalsFor": 26,
+     "position": 8,
+     "playedGames": 18,
+     "goalsAgainst": 25,
+     "goalDifference": 1
+    },
+    {
+     "won": 7,
+     "draw": 6,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 563,
+      "name": "West Ham United FC"
+     },
+     "points": 27,
+     "goalsFor": 39,
+     "position": 9,
+     "playedGames": 18,
+     "goalsAgainst": 25,
+     "goalDifference": 14
+    },
+    {
+     "won": 7,
+     "draw": 6,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 356,
+      "name": "Sheffield United FC"
+     },
+     "points": 27,
+     "goalsFor": 27,
+     "position": 10,
+     "playedGames": 18,
+     "goalsAgainst": 21,
+     "goalDifference": 6
+    },
+    {
+     "won": 8,
+     "draw": 3,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 72,
+      "name": "Swansea City AFC"
+     },
+     "points": 27,
+     "goalsFor": 25,
+     "position": 11,
+     "playedGames": 17,
+     "goalsAgainst": 22,
+     "goalDifference": 3
+    },
+    {
+     "won": 8,
+     "draw": 2,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 68,
+      "name": "Norwich City FC"
+     },
+     "points": 26,
+     "goalsFor": 36,
+     "position": 12,
+     "playedGames": 18,
+     "goalsAgainst": 27,
+     "goalDifference": 9
+    },
+    {
+     "won": 7,
+     "draw": 5,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 325,
+      "name": "Portsmouth FC"
+     },
+     "points": 26,
+     "goalsFor": 22,
+     "position": 13,
+     "playedGames": 18,
+     "goalsAgainst": 20,
+     "goalDifference": 2
+    },
+    {
+     "won": 6,
+     "draw": 7,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 404,
+      "name": "Wrexham AFC"
+     },
+     "points": 25,
+     "goalsFor": 21,
+     "position": 14,
+     "playedGames": 18,
+     "goalsAgainst": 21,
+     "goalDifference": 0
+    },
+    {
+     "won": 6,
+     "draw": 3,
+     "form": null,
+     "lost": 9,
+     "team": {
+      "id": 60,
+      "name": "Bolton Wanderers FC"
+     },
+     "points": 21,
+     "goalsFor": 26,
+     "position": 15,
+     "playedGames": 18,
+     "goalsAgainst": 35,
+     "goalDifference": -9
+    },
+    {
+     "won": 5,
+     "draw": 5,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 348,
+      "name": "Charlton Athletic FC"
+     },
+     "points": 20,
+     "goalsFor": 18,
+     "position": 16,
+     "playedGames": 18,
+     "goalsAgainst": 26,
+     "goalDifference": -8
+    },
+    {
+     "won": 5,
+     "draw": 4,
+     "form": null,
+     "lost": 9,
+     "team": {
+      "id": 387,
+      "name": "Bristol City FC"
+     },
+     "points": 19,
+     "goalsFor": 17,
+     "position": 17,
+     "playedGames": 18,
+     "goalsAgainst": 28,
+     "goalDifference": -11
+    },
+    {
+     "won": 4,
+     "draw": 6,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 715,
+      "name": "Cardiff City FC"
+     },
+     "points": 18,
+     "goalsFor": 28,
+     "position": 18,
+     "playedGames": 17,
+     "goalsAgainst": 33,
+     "goalDifference": -5
+    },
+    {
+     "won": 5,
+     "draw": 3,
+     "form": null,
+     "lost": 10,
+     "team": {
+      "id": 384,
+      "name": "Millwall FC"
+     },
+     "points": 18,
+     "goalsFor": 24,
+     "position": 19,
+     "playedGames": 18,
+     "goalsAgainst": 31,
+     "goalDifference": -7
+    },
+    {
+     "won": 4,
+     "draw": 4,
+     "form": null,
+     "lost": 10,
+     "team": {
+      "id": 346,
+      "name": "Watford FC"
+     },
+     "points": 16,
+     "goalsFor": 13,
+     "position": 20,
+     "playedGames": 18,
+     "goalsAgainst": 28,
+     "goalDifference": -15
+    },
+    {
+     "won": 4,
+     "draw": 4,
+     "form": null,
+     "lost": 10,
+     "team": {
+      "id": 1126,
+      "name": "Lincoln City FC"
+     },
+     "points": 16,
+     "goalsFor": 15,
+     "position": 21,
+     "playedGames": 18,
+     "goalsAgainst": 31,
+     "goalDifference": -16
+    },
+    {
+     "won": 2,
+     "draw": 8,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 328,
+      "name": "Burnley FC"
+     },
+     "points": 14,
+     "goalsFor": 25,
+     "position": 22,
+     "playedGames": 18,
+     "goalsAgainst": 35,
+     "goalDifference": -10
+    },
+    {
+     "won": 3,
+     "draw": 4,
+     "form": null,
+     "lost": 11,
+     "team": {
+      "id": 1081,
+      "name": "Preston North End FC"
+     },
+     "points": 13,
+     "goalsFor": 19,
+     "position": 23,
+     "playedGames": 18,
+     "goalsAgainst": 32,
+     "goalDifference": -13
+    },
+    {
+     "won": 2,
+     "draw": 5,
+     "form": null,
+     "lost": 11,
+     "team": {
+      "id": 342,
+      "name": "Derby County FC"
+     },
+     "points": 11,
+     "goalsFor": 14,
+     "position": 24,
+     "playedGames": 18,
+     "goalsAgainst": 35,
+     "goalDifference": -21
+    }
+   ]
+  },
+  "PD": {
+   "away": [],
+   "home": [],
+   "total": [
+    {
+     "won": 12,
+     "draw": 0,
+     "form": null,
+     "lost": 1,
+     "team": {
+      "id": 81,
+      "name": "FC Barcelona"
+     },
+     "points": 36,
+     "goalsFor": 51,
+     "position": 1,
+     "playedGames": 13,
+     "goalsAgainst": 15,
+     "goalDifference": 36
+    },
+    {
+     "won": 11,
+     "draw": 1,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 78,
+      "name": "Club Atlético de Madrid"
+     },
+     "points": 34,
+     "goalsFor": 29,
+     "position": 2,
+     "playedGames": 14,
+     "goalsAgainst": 12,
+     "goalDifference": 17
+    },
+    {
+     "won": 11,
+     "draw": 0,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 86,
+      "name": "Real Madrid CF"
+     },
+     "points": 33,
+     "goalsFor": 34,
+     "position": 3,
+     "playedGames": 14,
+     "goalsAgainst": 13,
+     "goalDifference": 21
+    },
+    {
+     "won": 8,
+     "draw": 3,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 90,
+      "name": "Real Betis Balompié"
+     },
+     "points": 27,
+     "goalsFor": 21,
+     "position": 4,
+     "playedGames": 14,
+     "goalsAgainst": 17,
+     "goalDifference": 4
+    },
+    {
+     "won": 7,
+     "draw": 1,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 92,
+      "name": "Real Sociedad de Fútbol"
+     },
+     "points": 22,
+     "goalsFor": 23,
+     "position": 5,
+     "playedGames": 13,
+     "goalsAgainst": 23,
+     "goalDifference": 0
+    },
+    {
+     "won": 6,
+     "draw": 2,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 5335,
+      "name": "Real Racing Club de Santander"
+     },
+     "points": 20,
+     "goalsFor": 23,
+     "position": 6,
+     "playedGames": 14,
+     "goalsAgainst": 33,
+     "goalDifference": -10
+    },
+    {
+     "won": 5,
+     "draw": 4,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 77,
+      "name": "Athletic Club"
+     },
+     "points": 19,
+     "goalsFor": 19,
+     "position": 7,
+     "playedGames": 13,
+     "goalsAgainst": 15,
+     "goalDifference": 4
+    },
+    {
+     "won": 5,
+     "draw": 4,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 263,
+      "name": "Deportivo Alavés"
+     },
+     "points": 19,
+     "goalsFor": 20,
+     "position": 8,
+     "playedGames": 14,
+     "goalsAgainst": 19,
+     "goalDifference": 1
+    },
+    {
+     "won": 5,
+     "draw": 4,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 559,
+      "name": "Sevilla FC"
+     },
+     "points": 19,
+     "goalsFor": 18,
+     "position": 9,
+     "playedGames": 13,
+     "goalsAgainst": 20,
+     "goalDifference": -2
+    },
+    {
+     "won": 4,
+     "draw": 3,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 94,
+      "name": "Villarreal CF"
+     },
+     "points": 15,
+     "goalsFor": 19,
+     "position": 10,
+     "playedGames": 13,
+     "goalsAgainst": 18,
+     "goalDifference": 1
+    },
+    {
+     "won": 4,
+     "draw": 3,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 80,
+      "name": "RCD Espanyol de Barcelona"
+     },
+     "points": 15,
+     "goalsFor": 14,
+     "position": 11,
+     "playedGames": 13,
+     "goalsAgainst": 14,
+     "goalDifference": 0
+    },
+    {
+     "won": 3,
+     "draw": 6,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 560,
+      "name": "RC Deportivo La Coruña"
+     },
+     "points": 15,
+     "goalsFor": 16,
+     "position": 12,
+     "playedGames": 13,
+     "goalsAgainst": 17,
+     "goalDifference": -1
+    },
+    {
+     "won": 4,
+     "draw": 3,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 87,
+      "name": "Rayo Vallecano de Madrid"
+     },
+     "points": 15,
+     "goalsFor": 16,
+     "position": 13,
+     "playedGames": 13,
+     "goalsAgainst": 22,
+     "goalDifference": -6
+    },
+    {
+     "won": 4,
+     "draw": 3,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 79,
+      "name": "CA Osasuna"
+     },
+     "points": 15,
+     "goalsFor": 13,
+     "position": 14,
+     "playedGames": 13,
+     "goalsAgainst": 23,
+     "goalDifference": -10
+    },
+    {
+     "won": 2,
+     "draw": 7,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 558,
+      "name": "RC Celta de Vigo"
+     },
+     "points": 13,
+     "goalsFor": 11,
+     "position": 15,
+     "playedGames": 13,
+     "goalsAgainst": 12,
+     "goalDifference": -1
+    },
+    {
+     "won": 2,
+     "draw": 6,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 88,
+      "name": "Levante UD"
+     },
+     "points": 12,
+     "goalsFor": 18,
+     "position": 16,
+     "playedGames": 14,
+     "goalsAgainst": 25,
+     "goalDifference": -7
+    },
+    {
+     "won": 3,
+     "draw": 3,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 95,
+      "name": "Valencia CF"
+     },
+     "points": 12,
+     "goalsFor": 9,
+     "position": 17,
+     "playedGames": 13,
+     "goalsAgainst": 20,
+     "goalDifference": -11
+    },
+    {
+     "won": 3,
+     "draw": 3,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 82,
+      "name": "Getafe CF"
+     },
+     "points": 12,
+     "goalsFor": 8,
+     "position": 18,
+     "playedGames": 13,
+     "goalsAgainst": 21,
+     "goalDifference": -13
+    },
+    {
+     "won": 2,
+     "draw": 5,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 285,
+      "name": "Elche CF"
+     },
+     "points": 11,
+     "goalsFor": 17,
+     "position": 19,
+     "playedGames": 14,
+     "goalsAgainst": 24,
+     "goalDifference": -7
+    },
+    {
+     "won": 0,
+     "draw": 5,
+     "form": null,
+     "lost": 9,
+     "team": {
+      "id": 84,
+      "name": "Málaga CF"
+     },
+     "points": 5,
+     "goalsFor": 12,
+     "position": 20,
+     "playedGames": 14,
+     "goalsAgainst": 28,
+     "goalDifference": -16
+    }
+   ]
+  },
+  "FL1": {
+   "away": [],
+   "home": [],
+   "total": [
+    {
+     "won": 9,
+     "draw": 2,
+     "form": null,
+     "lost": 1,
+     "team": {
+      "id": 524,
+      "name": "Paris Saint-Germain FC"
+     },
+     "points": 29,
+     "goalsFor": 27,
+     "position": 1,
+     "playedGames": 12,
+     "goalsAgainst": 12,
+     "goalDifference": 15
+    },
+    {
+     "won": 7,
+     "draw": 2,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 1045,
+      "name": "Paris FC"
+     },
+     "points": 23,
+     "goalsFor": 21,
+     "position": 2,
+     "playedGames": 12,
+     "goalsAgainst": 11,
+     "goalDifference": 10
+    },
+    {
+     "won": 6,
+     "draw": 3,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 512,
+      "name": "Stade Brestois 29"
+     },
+     "points": 21,
+     "goalsFor": 20,
+     "position": 3,
+     "playedGames": 12,
+     "goalsAgainst": 12,
+     "goalDifference": 8
+    },
+    {
+     "won": 6,
+     "draw": 3,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 521,
+      "name": "Lille OSC"
+     },
+     "points": 21,
+     "goalsFor": 15,
+     "position": 4,
+     "playedGames": 12,
+     "goalsAgainst": 10,
+     "goalDifference": 5
+    },
+    {
+     "won": 6,
+     "draw": 2,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 523,
+      "name": "Olympique Lyonnais"
+     },
+     "points": 20,
+     "goalsFor": 16,
+     "position": 5,
+     "playedGames": 11,
+     "goalsAgainst": 9,
+     "goalDifference": 7
+    },
+    {
+     "won": 6,
+     "draw": 2,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 522,
+      "name": "OGC Nice"
+     },
+     "points": 20,
+     "goalsFor": 21,
+     "position": 6,
+     "playedGames": 12,
+     "goalsAgainst": 16,
+     "goalDifference": 5
+    },
+    {
+     "won": 6,
+     "draw": 0,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 516,
+      "name": "Olympique de Marseille"
+     },
+     "points": 18,
+     "goalsFor": 24,
+     "position": 7,
+     "playedGames": 11,
+     "goalsAgainst": 17,
+     "goalDifference": 7
+    },
+    {
+     "won": 5,
+     "draw": 2,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 546,
+      "name": "Racing Club de Lens"
+     },
+     "points": 17,
+     "goalsFor": 23,
+     "position": 8,
+     "playedGames": 12,
+     "goalsAgainst": 18,
+     "goalDifference": 5
+    },
+    {
+     "won": 4,
+     "draw": 5,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 548,
+      "name": "AS Monaco FC"
+     },
+     "points": 17,
+     "goalsFor": 14,
+     "position": 9,
+     "playedGames": 11,
+     "goalsAgainst": 12,
+     "goalDifference": 2
+    },
+    {
+     "won": 5,
+     "draw": 2,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 529,
+      "name": "Stade Rennais FC 1901"
+     },
+     "points": 17,
+     "goalsFor": 22,
+     "position": 10,
+     "playedGames": 11,
+     "goalsAgainst": 22,
+     "goalDifference": 0
+    },
+    {
+     "won": 4,
+     "draw": 4,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 525,
+      "name": "FC Lorient"
+     },
+     "points": 16,
+     "goalsFor": 10,
+     "position": 11,
+     "playedGames": 12,
+     "goalsAgainst": 11,
+     "goalDifference": -1
+    },
+    {
+     "won": 3,
+     "draw": 5,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 511,
+      "name": "Toulouse FC"
+     },
+     "points": 14,
+     "goalsFor": 16,
+     "position": 12,
+     "playedGames": 11,
+     "goalsAgainst": 15,
+     "goalDifference": 1
+    },
+    {
+     "won": 3,
+     "draw": 5,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 535,
+      "name": "Le Mans FC"
+     },
+     "points": 14,
+     "goalsFor": 17,
+     "position": 13,
+     "playedGames": 12,
+     "goalsAgainst": 22,
+     "goalDifference": -5
+    },
+    {
+     "won": 4,
+     "draw": 1,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 576,
+      "name": "RC Strasbourg Alsace"
+     },
+     "points": 13,
+     "goalsFor": 21,
+     "position": 14,
+     "playedGames": 12,
+     "goalsAgainst": 24,
+     "goalDifference": -3
+    },
+    {
+     "won": 3,
+     "draw": 2,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 519,
+      "name": "AJ Auxerre"
+     },
+     "points": 11,
+     "goalsFor": 14,
+     "position": 15,
+     "playedGames": 11,
+     "goalsAgainst": 25,
+     "goalDifference": -11
+    },
+    {
+     "won": 3,
+     "draw": 2,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 531,
+      "name": "ES Troyes AC"
+     },
+     "points": 11,
+     "goalsFor": 11,
+     "position": 16,
+     "playedGames": 12,
+     "goalsAgainst": 22,
+     "goalDifference": -11
+    },
+    {
+     "won": 2,
+     "draw": 2,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 532,
+      "name": "Angers SCO"
+     },
+     "points": 8,
+     "goalsFor": 11,
+     "position": 17,
+     "playedGames": 12,
+     "goalsAgainst": 28,
+     "goalDifference": -17
+    },
+    {
+     "won": 0,
+     "draw": 2,
+     "form": null,
+     "lost": 10,
+     "team": {
+      "id": 533,
+      "name": "Le Havre AC"
+     },
+     "points": 2,
+     "goalsFor": 11,
+     "position": 18,
+     "playedGames": 12,
+     "goalsAgainst": 28,
+     "goalDifference": -17
+    }
+   ]
+  },
+  "BL1": {
+   "away": [],
+   "home": [],
+   "total": [
+    {
+     "won": 7,
+     "draw": 3,
+     "form": null,
+     "lost": 0,
+     "team": {
+      "id": 4,
+      "name": "Borussia Dortmund"
+     },
+     "points": 24,
+     "goalsFor": 17,
+     "position": 1,
+     "playedGames": 10,
+     "goalsAgainst": 7,
+     "goalDifference": 10
+    },
+    {
+     "won": 6,
+     "draw": 5,
+     "form": null,
+     "lost": 0,
+     "team": {
+      "id": 5,
+      "name": "FC Bayern München"
+     },
+     "points": 23,
+     "goalsFor": 30,
+     "position": 2,
+     "playedGames": 11,
+     "goalsAgainst": 10,
+     "goalDifference": 20
+    },
+    {
+     "won": 7,
+     "draw": 1,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 17,
+      "name": "SC Freiburg"
+     },
+     "points": 22,
+     "goalsFor": 21,
+     "position": 3,
+     "playedGames": 10,
+     "goalsAgainst": 10,
+     "goalDifference": 11
+    },
+    {
+     "won": 7,
+     "draw": 0,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 721,
+      "name": "RB Leipzig"
+     },
+     "points": 21,
+     "goalsFor": 32,
+     "position": 4,
+     "playedGames": 10,
+     "goalsAgainst": 14,
+     "goalDifference": 18
+    },
+    {
+     "won": 6,
+     "draw": 1,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 3,
+      "name": "Bayer 04 Leverkusen"
+     },
+     "points": 19,
+     "goalsFor": 24,
+     "position": 5,
+     "playedGames": 10,
+     "goalsAgainst": 17,
+     "goalDifference": 7
+    },
+    {
+     "won": 5,
+     "draw": 4,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 12,
+      "name": "SV Werder Bremen"
+     },
+     "points": 19,
+     "goalsFor": 24,
+     "position": 6,
+     "playedGames": 11,
+     "goalsAgainst": 18,
+     "goalDifference": 6
+    },
+    {
+     "won": 4,
+     "draw": 4,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 19,
+      "name": "Eintracht Frankfurt"
+     },
+     "points": 16,
+     "goalsFor": 18,
+     "position": 7,
+     "playedGames": 11,
+     "goalsAgainst": 22,
+     "goalDifference": -4
+    },
+    {
+     "won": 4,
+     "draw": 2,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 10,
+      "name": "VfB Stuttgart"
+     },
+     "points": 14,
+     "goalsFor": 17,
+     "position": 8,
+     "playedGames": 11,
+     "goalsAgainst": 17,
+     "goalDifference": 0
+    },
+    {
+     "won": 3,
+     "draw": 4,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 1,
+      "name": "1. FC Köln"
+     },
+     "points": 13,
+     "goalsFor": 16,
+     "position": 9,
+     "playedGames": 11,
+     "goalsAgainst": 15,
+     "goalDifference": 1
+    },
+    {
+     "won": 3,
+     "draw": 4,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 29,
+      "name": "SC Paderborn 07"
+     },
+     "points": 13,
+     "goalsFor": 16,
+     "position": 10,
+     "playedGames": 11,
+     "goalsAgainst": 16,
+     "goalDifference": 0
+    },
+    {
+     "won": 4,
+     "draw": 1,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 15,
+      "name": "1. FSV Mainz 05"
+     },
+     "points": 13,
+     "goalsFor": 21,
+     "position": 11,
+     "playedGames": 11,
+     "goalsAgainst": 23,
+     "goalDifference": -2
+    },
+    {
+     "won": 4,
+     "draw": 1,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 719,
+      "name": "SV 07 Elversberg"
+     },
+     "points": 13,
+     "goalsFor": 17,
+     "position": 12,
+     "playedGames": 11,
+     "goalsAgainst": 24,
+     "goalDifference": -7
+    },
+    {
+     "won": 4,
+     "draw": 1,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 7,
+      "name": "Hamburger SV"
+     },
+     "points": 13,
+     "goalsFor": 10,
+     "position": 13,
+     "playedGames": 11,
+     "goalsAgainst": 24,
+     "goalDifference": -14
+    },
+    {
+     "won": 3,
+     "draw": 3,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 16,
+      "name": "FC Augsburg"
+     },
+     "points": 12,
+     "goalsFor": 23,
+     "position": 14,
+     "playedGames": 10,
+     "goalsAgainst": 21,
+     "goalDifference": 2
+    },
+    {
+     "won": 4,
+     "draw": 0,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 2,
+      "name": "TSG 1899 Hoffenheim"
+     },
+     "points": 12,
+     "goalsFor": 16,
+     "position": 15,
+     "playedGames": 10,
+     "goalsAgainst": 18,
+     "goalDifference": -2
+    },
+    {
+     "won": 1,
+     "draw": 4,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 6,
+      "name": "FC Schalke 04"
+     },
+     "points": 7,
+     "goalsFor": 6,
+     "position": 16,
+     "playedGames": 11,
+     "goalsAgainst": 19,
+     "goalDifference": -13
+    },
+    {
+     "won": 1,
+     "draw": 4,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 28,
+      "name": "1. FC Union Berlin"
+     },
+     "points": 7,
+     "goalsFor": 9,
+     "position": 17,
+     "playedGames": 11,
+     "goalsAgainst": 28,
+     "goalDifference": -19
+    },
+    {
+     "won": 1,
+     "draw": 2,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 18,
+      "name": "Borussia Mönchengladbach"
+     },
+     "points": 5,
+     "goalsFor": 15,
+     "position": 18,
+     "playedGames": 11,
+     "goalsAgainst": 29,
+     "goalDifference": -14
+    }
+   ]
+  },
+  "PPL": {
+   "away": [],
+   "home": [],
+   "total": [
+    {
+     "won": 11,
+     "draw": 0,
+     "form": null,
+     "lost": 0,
+     "team": {
+      "id": 503,
+      "name": "FC Porto"
+     },
+     "points": 33,
+     "goalsFor": 27,
+     "position": 1,
+     "playedGames": 11,
+     "goalsAgainst": 5,
+     "goalDifference": 22
+    },
+    {
+     "won": 9,
+     "draw": 1,
+     "form": null,
+     "lost": 1,
+     "team": {
+      "id": 1903,
+      "name": "Sport Lisboa e Benfica"
+     },
+     "points": 28,
+     "goalsFor": 30,
+     "position": 2,
+     "playedGames": 11,
+     "goalsAgainst": 10,
+     "goalDifference": 20
+    },
+    {
+     "won": 7,
+     "draw": 3,
+     "form": null,
+     "lost": 1,
+     "team": {
+      "id": 498,
+      "name": "Sporting Clube de Portugal"
+     },
+     "points": 24,
+     "goalsFor": 24,
+     "position": 3,
+     "playedGames": 11,
+     "goalsAgainst": 11,
+     "goalDifference": 13
+    },
+    {
+     "won": 7,
+     "draw": 3,
+     "form": null,
+     "lost": 2,
+     "team": {
+      "id": 5530,
+      "name": "CD Santa Clara"
+     },
+     "points": 24,
+     "goalsFor": 18,
+     "position": 4,
+     "playedGames": 12,
+     "goalsAgainst": 8,
+     "goalDifference": 10
+    },
+    {
+     "won": 6,
+     "draw": 3,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 712,
+      "name": "FC Arouca"
+     },
+     "points": 21,
+     "goalsFor": 13,
+     "position": 5,
+     "playedGames": 12,
+     "goalsAgainst": 8,
+     "goalDifference": 5
+    },
+    {
+     "won": 6,
+     "draw": 2,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 5527,
+      "name": "Académico de Viseu FC"
+     },
+     "points": 20,
+     "goalsFor": 16,
+     "position": 6,
+     "playedGames": 12,
+     "goalsAgainst": 15,
+     "goalDifference": 1
+    },
+    {
+     "won": 5,
+     "draw": 3,
+     "form": null,
+     "lost": 3,
+     "team": {
+      "id": 5533,
+      "name": "Gil Vicente FC"
+     },
+     "points": 18,
+     "goalsFor": 10,
+     "position": 7,
+     "playedGames": 11,
+     "goalsAgainst": 8,
+     "goalDifference": 2
+    },
+    {
+     "won": 5,
+     "draw": 2,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 5613,
+      "name": "Sporting Clube de Braga"
+     },
+     "points": 17,
+     "goalsFor": 13,
+     "position": 8,
+     "playedGames": 11,
+     "goalsAgainst": 11,
+     "goalDifference": 2
+    },
+    {
+     "won": 4,
+     "draw": 3,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 7822,
+      "name": "FC Alverca"
+     },
+     "points": 15,
+     "goalsFor": 16,
+     "position": 9,
+     "playedGames": 12,
+     "goalsAgainst": 16,
+     "goalDifference": 0
+    },
+    {
+     "won": 4,
+     "draw": 2,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 583,
+      "name": "Moreirense FC"
+     },
+     "points": 14,
+     "goalsFor": 13,
+     "position": 10,
+     "playedGames": 12,
+     "goalsAgainst": 20,
+     "goalDifference": -7
+    },
+    {
+     "won": 3,
+     "draw": 4,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 5531,
+      "name": "FC Famalicão"
+     },
+     "points": 13,
+     "goalsFor": 15,
+     "position": 11,
+     "playedGames": 11,
+     "goalsAgainst": 14,
+     "goalDifference": 1
+    },
+    {
+     "won": 4,
+     "draw": 1,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 5529,
+      "name": "CD Nacional"
+     },
+     "points": 13,
+     "goalsFor": 13,
+     "position": 12,
+     "playedGames": 12,
+     "goalsAgainst": 20,
+     "goalDifference": -7
+    },
+    {
+     "won": 2,
+     "draw": 5,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 9136,
+      "name": "CF Estrela da Amadora"
+     },
+     "points": 11,
+     "goalsFor": 18,
+     "position": 13,
+     "playedGames": 12,
+     "goalsAgainst": 23,
+     "goalDifference": -5
+    },
+    {
+     "won": 2,
+     "draw": 4,
+     "form": null,
+     "lost": 6,
+     "team": {
+      "id": 5543,
+      "name": "Vitória SC"
+     },
+     "points": 10,
+     "goalsFor": 12,
+     "position": 14,
+     "playedGames": 12,
+     "goalsAgainst": 13,
+     "goalDifference": -1
+    },
+    {
+     "won": 2,
+     "draw": 2,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 5575,
+      "name": "CS Marítimo"
+     },
+     "points": 8,
+     "goalsFor": 10,
+     "position": 15,
+     "playedGames": 11,
+     "goalsAgainst": 23,
+     "goalDifference": -13
+    },
+    {
+     "won": 2,
+     "draw": 2,
+     "form": null,
+     "lost": 7,
+     "team": {
+      "id": 6618,
+      "name": "Casa Pia AC"
+     },
+     "points": 8,
+     "goalsFor": 6,
+     "position": 16,
+     "playedGames": 11,
+     "goalsAgainst": 20,
+     "goalDifference": -14
+    },
+    {
+     "won": 2,
+     "draw": 2,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 496,
+      "name": "Rio Ave FC"
+     },
+     "points": 8,
+     "goalsFor": 9,
+     "position": 17,
+     "playedGames": 12,
+     "goalsAgainst": 24,
+     "goalDifference": -15
+    },
+    {
+     "won": 0,
+     "draw": 2,
+     "form": null,
+     "lost": 8,
+     "team": {
+      "id": 582,
+      "name": "GD Estoril Praia"
+     },
+     "points": 2,
+     "goalsFor": 5,
+     "position": 18,
+     "playedGames": 10,
+     "goalsAgainst": 19,
+     "goalDifference": -14
+    }
+   ]
+  },
+  "BSA": {
+   "away": [],
+   "home": [],
+   "total": [
+    {
+     "won": 24,
+     "draw": 8,
+     "form": null,
+     "lost": 4,
+     "team": {
+      "id": 1783,
+      "name": "CR Flamengo"
+     },
+     "points": 80,
+     "goalsFor": 74,
+     "position": 1,
+     "playedGames": 36,
+     "goalsAgainst": 31,
+     "goalDifference": 43
+    },
+    {
+     "won": 21,
+     "draw": 11,
+     "form": null,
+     "lost": 5,
+     "team": {
+      "id": 1769,
+      "name": "SE Palmeiras"
+     },
+     "points": 74,
+     "goalsFor": 64,
+     "position": 2,
+     "playedGames": 37,
+     "goalsAgainst": 29,
+     "goalDifference": 35
+    },
+    {
+     "won": 21,
+     "draw": 6,
+     "form": null,
+     "lost": 10,
+     "team": {
+      "id": 1771,
+      "name": "Cruzeiro EC"
+     },
+     "points": 69,
+     "goalsFor": 60,
+     "position": 3,
+     "playedGames": 37,
+     "goalsAgainst": 50,
+     "goalDifference": 10
+    },
+    {
+     "won": 18,
+     "draw": 9,
+     "form": null,
+     "lost": 10,
+     "team": {
+      "id": 1765,
+      "name": "Fluminense FC"
+     },
+     "points": 63,
+     "goalsFor": 57,
+     "position": 4,
+     "playedGames": 37,
+     "goalsAgainst": 43,
+     "goalDifference": 14
+    },
+    {
+     "won": 16,
+     "draw": 9,
+     "form": null,
+     "lost": 11,
+     "team": {
+      "id": 1768,
+      "name": "CA Paranaense"
+     },
+     "points": 57,
+     "goalsFor": 56,
+     "position": 5,
+     "playedGames": 36,
+     "goalsAgainst": 47,
+     "goalDifference": 9
+    },
+    {
+     "won": 15,
+     "draw": 12,
+     "form": null,
+     "lost": 10,
+     "team": {
+      "id": 1777,
+      "name": "EC Bahia"
+     },
+     "points": 57,
+     "goalsFor": 52,
+     "position": 6,
+     "playedGames": 37,
+     "goalsAgainst": 47,
+     "goalDifference": 5
+    },
+    {
+     "won": 14,
+     "draw": 10,
+     "form": null,
+     "lost": 12,
+     "team": {
+      "id": 1766,
+      "name": "CA Mineiro"
+     },
+     "points": 52,
+     "goalsFor": 45,
+     "position": 7,
+     "playedGames": 36,
+     "goalsAgainst": 41,
+     "goalDifference": 4
+    },
+    {
+     "won": 14,
+     "draw": 8,
+     "form": null,
+     "lost": 14,
+     "team": {
+      "id": 4286,
+      "name": "RB Bragantino"
+     },
+     "points": 50,
+     "goalsFor": 46,
+     "position": 8,
+     "playedGames": 36,
+     "goalsAgainst": 41,
+     "goalDifference": 5
+    },
+    {
+     "won": 13,
+     "draw": 11,
+     "form": null,
+     "lost": 12,
+     "team": {
+      "id": 6685,
+      "name": "Santos FC"
+     },
+     "points": 50,
+     "goalsFor": 51,
+     "position": 9,
+     "playedGames": 36,
+     "goalsAgainst": 51,
+     "goalDifference": 0
+    },
+    {
+     "won": 13,
+     "draw": 9,
+     "form": null,
+     "lost": 15,
+     "team": {
+      "id": 1776,
+      "name": "São Paulo FC"
+     },
+     "points": 48,
+     "goalsFor": 43,
+     "position": 10,
+     "playedGames": 37,
+     "goalsAgainst": 42,
+     "goalDifference": 1
+    },
+    {
+     "won": 13,
+     "draw": 8,
+     "form": null,
+     "lost": 15,
+     "team": {
+      "id": 1780,
+      "name": "CR Vasco da Gama"
+     },
+     "points": 47,
+     "goalsFor": 47,
+     "position": 11,
+     "playedGames": 36,
+     "goalsAgainst": 52,
+     "goalDifference": -5
+    },
+    {
+     "won": 12,
+     "draw": 9,
+     "form": null,
+     "lost": 15,
+     "team": {
+      "id": 4241,
+      "name": "Coritiba FBC"
+     },
+     "points": 45,
+     "goalsFor": 41,
+     "position": 12,
+     "playedGames": 36,
+     "goalsAgainst": 52,
+     "goalDifference": -11
+    },
+    {
+     "won": 12,
+     "draw": 8,
+     "form": null,
+     "lost": 16,
+     "team": {
+      "id": 1782,
+      "name": "EC Vitória"
+     },
+     "points": 44,
+     "goalsFor": 42,
+     "position": 13,
+     "playedGames": 36,
+     "goalsAgainst": 54,
+     "goalDifference": -12
+    },
+    {
+     "won": 11,
+     "draw": 10,
+     "form": null,
+     "lost": 16,
+     "team": {
+      "id": 1770,
+      "name": "Botafogo FR"
+     },
+     "points": 43,
+     "goalsFor": 48,
+     "position": 14,
+     "playedGames": 37,
+     "goalsAgainst": 60,
+     "goalDifference": -12
+    },
+    {
+     "won": 10,
+     "draw": 11,
+     "form": null,
+     "lost": 15,
+     "team": {
+      "id": 1779,
+      "name": "SC Corinthians Paulista"
+     },
+     "points": 41,
+     "goalsFor": 41,
+     "position": 15,
+     "playedGames": 36,
+     "goalsAgainst": 43,
+     "goalDifference": -2
+    },
+    {
+     "won": 10,
+     "draw": 11,
+     "form": null,
+     "lost": 15,
+     "team": {
+      "id": 1767,
+      "name": "Grêmio FBPA"
+     },
+     "points": 41,
+     "goalsFor": 40,
+     "position": 16,
+     "playedGames": 36,
+     "goalsAgainst": 47,
+     "goalDifference": -7
+    },
+    {
+     "won": 10,
+     "draw": 11,
+     "form": null,
+     "lost": 15,
+     "team": {
+      "id": 4364,
+      "name": "Mirassol FC"
+     },
+     "points": 41,
+     "goalsFor": 39,
+     "position": 17,
+     "playedGames": 36,
+     "goalsAgainst": 49,
+     "goalDifference": -10
+    },
+    {
+     "won": 9,
+     "draw": 11,
+     "form": null,
+     "lost": 16,
+     "team": {
+      "id": 6684,
+      "name": "SC Internacional"
+     },
+     "points": 38,
+     "goalsFor": 41,
+     "position": 18,
+     "playedGames": 36,
+     "goalsAgainst": 49,
+     "goalDifference": -8
+    },
+    {
+     "won": 7,
+     "draw": 11,
+     "form": null,
+     "lost": 19,
+     "team": {
+      "id": 4287,
+      "name": "Clube do Remo"
+     },
+     "points": 32,
+     "goalsFor": 42,
+     "position": 19,
+     "playedGames": 37,
+     "goalsAgainst": 64,
+     "goalDifference": -22
+    },
+    {
+     "won": 5,
+     "draw": 9,
+     "form": null,
+     "lost": 23,
+     "team": {
+      "id": 1772,
+      "name": "Chapecoense AF"
+     },
+     "points": 24,
+     "goalsFor": 37,
+     "position": 20,
+     "playedGames": 37,
+     "goalsAgainst": 74,
+     "goalDifference": -37
+    }
+   ]
+  }
+ }
+}

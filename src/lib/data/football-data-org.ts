@@ -3,6 +3,7 @@
 // the current season. Limit is 10 requests per minute, so calls are spaced out and
 // a 429 waits for the window to reset instead of failing the run.
 import { config } from '../config';
+import { replayData } from '../engine/replay';
 import { cached, CACHE_TTL_SECONDS } from './cache';
 import { footballDataOrgMatchesResponseSchema, footballDataOrgStandingsResponseSchema, footballDataOrgStandingRowSchema } from './schemas';
 import type { z } from 'zod';
@@ -56,6 +57,8 @@ async function doCall(path: string, attempt: number): Promise<unknown> {
 }
 
 export async function fetchMatches(competitionCode: string, dateFrom: string, dateTo: string) {
+  const saved = replayData();
+  if (saved) return (saved.matches[competitionCode] ?? []) as Awaited<ReturnType<typeof footballDataOrgMatchesResponseSchema.parse>>['matches'];
   const cacheKey = `football-data-org:matches:${competitionCode}:${dateFrom}:${dateTo}`;
   return cached(cacheKey, CACHE_TTL_SECONDS.lineupsAndOdds, async () => {
     const raw = await callFootballDataOrg(`/competitions/${competitionCode}/matches?dateFrom=${dateFrom}&dateTo=${dateTo}`);
@@ -76,6 +79,11 @@ export async function fetchMatchResult(matchId: string): Promise<{ status: strin
 // Total, home-only and away-only tables in one call. The home/away split is what
 // gives the goals model a real league baseline per venue.
 export async function fetchLeagueTables(competitionCode: string): Promise<LeagueTables> {
+  const saved = replayData();
+  if (saved) {
+    if (!saved.tables[competitionCode]) throw new Error(`no saved table for ${competitionCode}`);
+    return saved.tables[competitionCode] as LeagueTables;
+  }
   const cacheKey = `football-data-org:tables:${competitionCode}`;
   return cached(cacheKey, CACHE_TTL_SECONDS.standingsAndResults, async () => {
     const raw = await callFootballDataOrg(`/competitions/${competitionCode}/standings`);

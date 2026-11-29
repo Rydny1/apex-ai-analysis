@@ -1,0 +1,212 @@
+{
+ "555106": {
+  "verdict": "BET",
+  "stake": 0.5,
+  "reasons": [
+   "Under 4.5 goals has a final probability of 90.8%, the highest of the three lines.",
+   "Break-even is unknown because there is no price. Under 4.5 is normally a very short price, so the edge may be small.",
+   "There is no research and no soft-factor data. Data confidence is 50/100, so the stake is kept at the minimum."
+  ],
+  "caseAgainst": "There is no bookmaker price, so we can't confirm value. Under 4.5 goals usually pays very little. If the odds are near 1.10, break-even is about 91%, which leaves no edge. There is also no research on lineups or injuries.",
+  "confidence": 55,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555110": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Over 0.5 goals has the top final probability in the data at 92.1%.",
+   "It ranks above the other two lines (90.7% and 89.7%), so the default pick stands.",
+   "Over 0.5 goals needs only one goal. That is a low bar in a league match."
+  ],
+  "caseAgainst": "There is no bookmaker price and no research. At 92.1% the break-even odds are about 1.09, and the market probably offers less than that. The edge could be zero or negative. Data confidence is only 50/100.",
+  "confidence": 55,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555111": {
+  "verdict": "SKIP",
+  "stake": 0,
+  "reasons": [
+   "Over 0.5 goals has a final probability of 91.6%, but there is no bookmaker price, so break-even is unknown.",
+   "Data confidence is only 50/100, with no research and no odds. Soft factors are unavailable, so they score 0.",
+   "All three lines are near-certain outcomes (91.6%, 90.1%, 88.4%). Such lines usually pay very short odds, so any edge is likely tiny."
+  ],
+  "caseAgainst": "Over 0.5 goals is a very likely outcome at 91.6%, and it could be a fine bet if the price is long enough. But with no odds and no research, I can't confirm any value. A typical price near 1.05 to 1.08 would sit at or below break-even.",
+  "confidence": 40,
+  "skipReason": "No bookmaker price on any line and no research. Without odds, there is no way to check value against break-even, and near-certain lines usually pay too little.",
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555112": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Over 0.5 goals has a final probability of 91.7%, the highest of the three lines.",
+   "The line is a very low bar: only one goal is needed in the whole match, so little can go wrong.",
+   "No research or soft factors are available, so the stake stays small at 1 unit."
+  ],
+  "caseAgainst": "There is no bookmaker price. At a typical price for this line, the odds may be too short to leave any value over the 91.7% estimate. Data confidence is only 50/100 and there is no research.",
+  "confidence": 62,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555113": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Cruzeiro +1.5 has the top final probability at 91.1%, ahead of the other two lines (90.5% and 88.4%).",
+   "A +1.5 handicap wins on a draw, a win, or a one-goal loss. It only loses if Cruzeiro lose by two or more, so it is the safest cover.",
+   "No price is available, so the user must check odds. At 91.1% the break-even is about 1.10, so it only has value at odds above that."
+  ],
+  "caseAgainst": "There is no research, no odds and no soft factor data (data confidence 50/100). A 91% estimate with no price could be fully priced in, and a short price would leave little or no edge. A two-goal home loss would also sink it.",
+  "confidence": 55,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555114": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Flamengo or draw has a final probability of 91.9%, the top line in the ladder.",
+   "Flamengo +0.5 shows the same 91.9%, so the numbers agree across lines. Flamengo are at home against Chapecoense.",
+   "No research and no soft factors, so I add no adjustment. The stake stays small."
+  ],
+  "caseAgainst": "There is no bookmaker price, so we can't confirm any value. A 91.9% line often pays very short odds. Data confidence is only 50/100 and there is no news on lineups or rotation.",
+  "confidence": 62,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555115": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Final probability is 91.6%, the highest of the three lines. Break-even is only about 1.09 in odds.",
+   "Mirassol scoring 3 or more goals away is a rare outcome, so the line is naturally safe.",
+   "No research and no soft factors are available, so I add no adjustment and keep the stake small."
+  ],
+  "caseAgainst": "There is no bookmaker price. Odds on a 91% line are often near 1.08 to 1.12, so the edge may be zero or negative. Data confidence is only 50/100 and there is no team news.",
+  "confidence": 60,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555116": {
+  "verdict": "BET",
+  "stake": 0.5,
+  "reasons": [
+   "Over 0.5 goals has a final probability of 92.9%, the highest of the three lines.",
+   "Palmeiras are at home, and a game with at least one goal is very likely. The other two lines (88.4% and 88.0%) are lower.",
+   "No research and no soft-factor data, so I add no soft-factor adjustment. The stake stays small because data confidence is only 50/100."
+  ],
+  "caseAgainst": "There is no bookmaker price. Over 0.5 goals usually pays very short odds, so the break-even rate could be close to or above 92.9% and leave no real value. There is also no research on lineups or rotation.",
+  "confidence": 58,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555117": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Over 0.5 goals has a final probability of 91.9%, the highest of the three lines.",
+   "The line is very safe by nature. Only a 0-0 draw loses it, and the model gives that about 8%.",
+   "No research or odds are available, so I keep the stake small at 1 unit. The user must check that the price is worth taking."
+  ],
+  "caseAgainst": "There is no bookmaker price and no research. Over 0.5 goals is usually offered at very short odds, often near 1.05 to 1.10. At those odds the break-even rate may be about 91% to 95%, so there may be no real edge.",
+  "confidence": 55,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555118": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Santos +1.5 has an 89.4% final probability, the highest of the three lines.",
+   "+1.5 handicap covers a draw, a Santos win, and a one-goal loss. That is a wide safety margin.",
+   "The other two lines (88.4% and 88.0%) are close, so there is no strong reason to move off the top line."
+  ],
+  "caseAgainst": "There is no bookmaker price, no research and no soft-factor data. Data confidence is only 50/100. A +1.5 line at a short price may have little or no value, and I can't check that. The 89.4% comes from the model alone.",
+  "confidence": 55,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "555119": {
+  "verdict": "BET",
+  "stake": 0.5,
+  "reasons": [
+   "Final probability is 89.2%, the top of the three lines. It is a very likely outcome, so the bet only needs odds of about 1.12 or better to break even.",
+   "Vitória team total under 2.5 is a wide margin. The other two top lines (Vasco +1.5 at 89.1%, under 12.5 shots on target at 88.4%) agree on a low-risk, low-scoring picture.",
+   "No research or soft factors are available, so there is no sign of a hidden problem. That also means I add no extra edge, so the stake stays at the minimum."
+  ],
+  "caseAgainst": "There is no bookmaker price and data confidence is only 50/100. At 89% the odds are probably near 1.12, so any real edge is thin. If the price is below about 1.12, the bet has no value. No research was available to check team news or rotation.",
+  "confidence": 55,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "558512": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Final probability 80.3% is above the 75.8% break-even at odds 1.32. That is a 4.5 point edge.",
+   "Both the model (85.7%) and the bookie (72.2%) rate Over 2.5 as likely, so the signals agree.",
+   "Over 3.5 has a bigger gap (63.0% vs 50.8% break-even), but it wins less often. Over 2.5 is the steadier pick."
+  ],
+  "caseAgainst": "There is no research, so lineups, injuries and motivation are unknown. The price is short at 1.32, so one low-scoring game wipes out several wins. The edge is only 4.5 points, and data confidence is 65/100.",
+  "confidence": 62,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "560661": {
+  "verdict": "BET",
+  "stake": 1.5,
+  "reasons": [
+   "Final probability is 79.3% against a break-even of 66.2%. That is a gap of about 13 points.",
+   "Odds of 1.51 are paid, and a one-goal loss is refunded. Only a Hull defeat by two or more goals loses the bet.",
+   "This is the only line rated T2. The other two lines are just tracked and have almost no edge (Over 2.5 is 53.0% vs 53.5% break-even)."
+  ],
+  "caseAgainst": "There is no research and no soft factors, and data confidence is only 65/100. The model (89.3%) is far above the bookie (64.3%), which may mean the model is overconfident. Injuries or rotation could hurt Hull, and Palace at home could win by two or more.",
+  "confidence": 66,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "564758": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Final probability is 82.1% against a break-even of 79.4%. That is a small but real edge of 2.7 points at odds of 1.26.",
+   "Both the model (85.4%) and the bookmaker (77.1%) put Celta +1 above 75%. The market agrees this line is likely to hold.",
+   "A push refunds the stake if Celta lose by exactly one goal. Only a loss by two or more beats this line. Celta's outright win chance is 37.3%, so the +1 line covers many more outcomes."
+  ],
+  "caseAgainst": "There is no research and the soft factors are empty, and data confidence is only 65/100. The edge is thin at short odds of 1.26. One missed injury or lineup change could remove it, and a two-goal loss to Villarreal would lose the bet.",
+  "confidence": 58,
+  "skipReason": null,
+  "lineIndex": 0,
+  "source": "claude"
+ },
+ "565871": {
+  "verdict": "BET",
+  "stake": 1,
+  "reasons": [
+   "Augsburg +1.5 final 70.5% vs break-even 65.4%: a 5.1 point edge at odds 1.53.",
+   "Over 2.5 has a thinner edge: 78.6% vs 76.9% break-even, only 1.7 points at odds 1.30, so Augsburg +1.5 is the better value.",
+   "Hoffenheim to win is below break-even (48.2% vs 56.2%), so the model does not back the home side to win. That fits a +1.5 line on Augsburg."
+  ],
+  "caseAgainst": "There is no research and no soft factors, and data confidence is only 65/100. Injuries, rotation or lineup news could change the picture. Hoffenheim winning by two or more goals would lose this bet.",
+  "confidence": 58,
+  "skipReason": null,
+  "lineIndex": 1,
+  "source": "claude"
+ }
+}

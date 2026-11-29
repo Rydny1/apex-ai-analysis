@@ -26,6 +26,7 @@ import { buildMatchModel, poolBaselines, shiftsFromSoftFactors, type LeagueBasel
 import { STAT_KEYS } from './apex-types';
 import { computeWindow } from './window';
 import { autoVerdict } from './verdicts';
+import { replayData, replayOn } from './replay';
 
 export interface RunOptions {
   trigger: 'cron' | 'manual';
@@ -36,6 +37,7 @@ export interface RunOptions {
   research: boolean;
   ai: boolean;
   extraMarkets: boolean;
+  now?: Date; // fixed clock for fixture replay
   log?: (message: string) => void;
 }
 
@@ -96,7 +98,7 @@ function scheduledRunsLeftThisMonth(now: Date): number {
 
 export async function runApex(options: RunOptions): Promise<RunReport> {
   const log = options.log ?? (() => undefined);
-  const now = new Date();
+  const now = options.now ?? new Date();
   const window = computeWindow(now, options.trigger, options.days);
   const notes: string[] = [];
   const costs = { gemini: 0, claude: 0 };
@@ -255,7 +257,9 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
     let tavilyCredits = 0;
     const researchTargets = new Set<string>();
     const geminiUsage = { inputTokens: 0, outputTokens: 0, models: new Set<string>() };
-    if (options.research) {
+    if (replayOn()) {
+      notes.push('fixtures replay: no saved Tavily or Gemini response, so no match has research');
+    } else if (options.research) {
       const smoke = await smokeTestResearch();
       calls.gemini += 1;
       if (!smoke.ok) {
@@ -331,7 +335,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
     const softByFixture = new Map<string, SoftFactors>();
     for (const [fixtureId, r] of researchByFixture) if (r.soft) softByFixture.set(fixtureId, r.soft);
     const geminiSoft = softByFixture.size;
-    if (options.ai) {
+    if (options.ai && !replayOn()) {
       // a researched match with no Gemini read (every model failed, or the reply had no usable scores)
       const gaps = selected.filter((f) => researchTargets.has(f.fixtureId) && !softByFixture.has(f.fixtureId));
       // keep the verdict calls' share of the Claude cap untouched
@@ -360,7 +364,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
       const filled = softByFixture.size - geminiSoft;
       if (gaps.length > 0) notes.push(`${gaps.length} researched matches had no Gemini soft-factor read; Claude filled ${filled}`);
       log(`  soft factors: ${geminiSoft} from Gemini, ${filled} from the Claude fallback`);
-    } else {
+    } else if (!options.ai) {
       notes.push('AI skipped (--no-ai)');
     }
 
@@ -420,6 +424,13 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
     }
     await mapLimit(verdictTargets, 4, async (r) => {
       const code = codeVerdict(r.top);
+      const saved = replayData()?.claude[r.fixture.fixtureId] as Verdict | undefined;
+      if (replayOn()) {
+        // fixtures replay: the real Claude verdict saved earlier, or the code fallback. Never a paid call.
+        r.verdict = saved ?? code;
+        if (!saved) r.labels.push('code verdict');
+        return;
+      }
       if (!options.ai || calls.claude >= config.engine.caps.claudeCalls || overBudget()) {
         r.verdict = code;
         r.labels.push('code verdict');

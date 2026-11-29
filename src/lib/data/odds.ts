@@ -6,6 +6,7 @@
 import type { z } from 'zod';
 import { config } from '../config';
 import { devigImpliedProbabilities } from '../engine/pipeline/devig';
+import { replayData } from '../engine/replay';
 import { oddsApiEventSchema, oddsApiResponseSchema } from './schemas';
 
 export type OddsEvent = z.infer<typeof oddsApiEventSchema>;
@@ -43,6 +44,8 @@ async function oddsGet(path: string, params: Record<string, string>): Promise<{ 
 
 // Base call: every upcoming event of one league with h2h/totals/spreads.
 export async function fetchLeagueEvents(sportKey: string): Promise<{ events: OddsEvent[]; quota: OddsQuota }> {
+  const saved = replayData();
+  if (saved) return { events: oddsApiResponseSchema.parse(saved.oddsEvents[sportKey] ?? []), quota: { remaining: 999, used: 0, last: 0 } };
   const { json, quota } = await oddsGet(`/sports/${sportKey}/odds`, {
     regions: config.oddsApi.regions,
     markets: config.oddsApi.baseMarkets,
@@ -53,6 +56,8 @@ export async function fetchLeagueEvents(sportKey: string): Promise<{ events: Odd
 
 // Extra markets for one event. Cost = unique markets actually returned x regions.
 export async function fetchEventMarkets(sportKey: string, eventId: string, markets: string[]): Promise<{ event: OddsEvent | null; quota: OddsQuota }> {
+  // replay has no per-event extra-market responses, and must never spend a credit
+  if (replayData()) return { event: null, quota: { remaining: 999, used: 0, last: 0 } };
   const { json, quota } = await oddsGet(`/sports/${sportKey}/events/${eventId}/odds`, {
     regions: config.oddsApi.regions,
     markets: markets.join(','),
