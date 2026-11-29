@@ -1,0 +1,47 @@
+name: APEX run
+
+on:
+  schedule:
+    - cron: '0 6 * * 2' # Tuesday 06:00 UTC (08:00 Riga in winter)
+    - cron: '0 6 * * 5' # Friday 06:00 UTC
+  workflow_dispatch:
+    inputs:
+      trigger:
+        description: 'cron or manual'
+        required: false
+        default: 'manual'
+      manual_run_id:
+        description: 'manual_runs row to link (set by the app button)'
+        required: false
+        default: ''
+
+concurrency:
+  group: apex-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Run APEX
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ secrets.ANTHROPIC_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          APEX_EMAIL_TO: ${{ secrets.APEX_EMAIL_TO }}
+          APP_URL: ${{ secrets.APP_URL }}
+          MANUAL_RUN_ID: ${{ github.event.inputs.manual_run_id }}
+        run: npx tsx scripts/run-apex.ts --trigger=${{ github.event_name == 'schedule' && 'cron' || (github.event.inputs.trigger || 'manual') }}

@@ -107,25 +107,28 @@ $$\lambda_{\text{team}} = \frac{n \cdot \bar{x}_{\text{team}} + k \cdot \bar{x}_
   spread wider than Poisson). Dispersion per league, default from data, documented.
 - Match totals come from the two team distributions. No extra model.
 
-### S5 Claude judgment (two calls per match, Sonnet)
-Model from env `ANTHROPIC_MODEL`, verify the current Sonnet id live. Prompt-cache the rules block.
+### S5 Judgment (UPDATED 2026-11-29: Gemini does soft factors, Claude only gives the verdict)
 
-**Call A, soft factors** (before the ladder): input = research + hard numbers. Output per factor
-(motivation, injuries, morale/dynamics, manager, fatigue, tactical matchup, volatility) for each
-team: score -3 to +3, one-line evidence, and which stats it should move. Code turns scores into the
-capped lambda shifts in S4.
+**Soft factors = Gemini (free), merged into the S3 research call.** The same Gemini call that reads
+the Tavily pages also scores each factor (motivation, injuries, morale/dynamics, manager, fatigue,
+tactical matchup, volatility) for each team: -3 to +3, one-line evidence, and which stats it moves.
+No separate Claude call A. Code turns scores into the capped lambda shifts in S4. If every Gemini
+model in the chain fails for a match, fall back to Claude for that match only.
 
-**Call B, verdict** (after the ladder): input = top 3 lines for the match + everything above.
-Output: `BET` or `SKIP`, stake 0.5 to 3 units, 3 reasons, the strongest case against, final
-confidence 0-100.
+**Verdict = Claude Sonnet** (env `ANTHROPIC_MODEL`, default `claude-sonnet-5-5`), only for the top
+10 matches by best-line probability. A second, different model checking Gemini's read catches
+shared blind spots. Input = top 3 lines + numbers + Gemini's factor scores and evidence (not the raw
+pages, keep input short). Output: `BET` or `SKIP`, stake 0.5 to 3 units, 3 reasons, strongest case
+against, final confidence 0-100. Cap output with `max_tokens` 600. Prompt-cache the rules block.
+Matches 11 and below get a code-made verdict: BET if T1 and no volatility label, else SKIP, labelled
+"auto verdict".
 
-Tone for both prompts: **decisive.** If numbers and soft factors agree, say BET. Do not default to
-SKIP to be safe. Careful sizing goes in the stake, not in refusing. SKIP needs a concrete reason
-(chaos, bad data, conflicting signals). Extreme chaos (finals, derby plus new manager, heavy
-rotation) usually means SKIP or a small stake.
+Tone: **decisive.** If numbers and soft factors agree, say BET. Do not default to SKIP to be safe.
+Careful sizing goes in the stake, not in refusing. SKIP needs a concrete reason (chaos, bad data,
+conflicting signals). Extreme chaos (finals, derby plus new manager, heavy rotation) usually means
+SKIP or a small stake.
 
-Cost cap: Call B only for the top 15 matches by best-line probability. Everything else still gets
-the ladder and is tracked.
+Claude budget: about $0.15 per run, about $1.50 per month. Log real token usage per run in `runs`.
 
 ### S6 Market ladder (code)
 Generate every line from the S4 distributions:
@@ -219,7 +222,7 @@ settled_at.
 |---|---|---|
 | Tavily searches | 120 | ~80 |
 | Gemini calls (free tier) | 60 | ~25 |
-| Claude calls | 50 | ~35 |
+| Claude calls | 15 | ~10 |
 | Odds credits | stop extra markets if month forecast > 450 | ~30 per run |
 | Hard stop | $1.50 AI spend per run | ~$0.40 |
 

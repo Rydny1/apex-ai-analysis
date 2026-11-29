@@ -43,16 +43,19 @@ function value(name: string): string | undefined {
   return hit ? hit.slice(name.length + 3) : undefined;
 }
 
+// last "[ nn%] stage" line the run logged, so a failure email can say where it stopped
+let lastStage = 'start';
+
 async function main() {
   const { runApex } = await import('../src/lib/engine/run');
   const { formatReport } = await import('../src/lib/engine/report');
+  const { renderRunEmail, sendEmail } = await import('../src/lib/engine/email');
 
   const trigger = value('trigger') === 'cron' ? 'cron' : 'manual';
   const days = value('days') ? Number(value('days')) : undefined;
   const limit = value('limit') ? Number(value('limit')) : undefined;
   const leagues = value('league')?.split(',').map((s) => s.trim().toUpperCase());
-
-  if (!flag('dry')) console.log('Note: email is not wired until phase 2, so this behaves like --dry.');
+  const manualRunId = value('manual-run-id') || process.env.MANUAL_RUN_ID || '';
 
   const report = await runApex({
     trigger,
@@ -63,12 +66,40 @@ async function main() {
     research: !flag('no-research'),
     ai: !flag('no-ai'),
     extraMarkets: !flag('no-extra'),
-    log: (m) => console.log(m),
+    log: (m) => {
+      const stage = m.match(/^[s*d+%]s*(.*)$/);
+      if (stage) lastStage = stage[1];
+      console.log(m);
+    },
   });
   console.log(formatReport(report));
+
+  // tie a button-started run to its manual_runs row, so the app can show its progress
+  if (manualRunId && report.runId) {
+    const { createAdminClient } = await import('../src/lib/supabase/admin');
+    const { error } = await createAdminClient().from('manual_runs').update({ run_id: report.runId }).eq('id', manualRunId);
+    if (error) console.log(`could not link manual run: ${error.message}`);
+  }
+
+  if (flag('dry') || flag('no-email')) {
+    console.log('Email skipped (--dry / --no-email).');
+  } else {
+    const sent = await sendEmail(renderRunEmail(report, { appUrl: process.env.APP_URL }));
+    console.log(sent.ok ? `Email sent (${sent.id}).` : `Email NOT sent: ${sent.error}`);
+  }
 }
 
-main().catch((error) => {
-  console.error('APEX run failed:', error instanceof Error ? error.message : error);
+main().catch(async (error) => {
+  const message = error instanceof Error ? error.message : String(error);
+  console.error('APEX run failed:', message);
+  if (!flag('dry') && !flag('no-email')) {
+    try {
+      const { renderFailureEmail, sendEmail } = await import('../src/lib/engine/email');
+      const sent = await sendEmail(renderFailureEmail(lastStage, message));
+      console.error(sent.ok ? 'Failure email sent.' : `Failure email NOT sent: ${sent.error}`);
+    } catch (e) {
+      console.error('Failure email crashed:', e instanceof Error ? e.message : e);
+    }
+  }
   process.exit(1);
 });
