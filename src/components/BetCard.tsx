@@ -63,7 +63,7 @@ export function BetCard({ match, line, href }: { match: MatchView; line: LineVie
         <Small label="APEX" value={pct(line.pApex)} />
         <Small label="Bookie" value={pct(line.pBookie)} />
         <Small label="Odds" value={price(line.odds)} />
-        <Small label="Edge" value={gap === null ? '-' : (gap >= 0 ? '+' : '') + (gap * 100).toFixed(1) + ' pts'} tone={gap === null ? undefined : gap > 0 ? 'win' : 'loss'} />
+        <Small label="Over break-even" value={gap === null ? '-' : (gap >= 0 ? '+' : '') + (gap * 100).toFixed(1) + ' pts'} tone={gap === null ? undefined : gap > 0 ? 'win' : 'loss'} />
       </div>
 
       {line.reasons ? (

@@ -51,6 +51,14 @@ export async function POST() {
   const { data: row, error: insertError } = await db.from('manual_runs').insert({ requested_by: auth.user!.id }).select('id').single();
   if (insertError || !row) return NextResponse.json({ error: 'Could not record the run request.' }, { status: 500 });
 
+  // The check above and the insert are not atomic: two quick clicks could both pass it. Count again
+  // now that this request is recorded; if it pushed the week over the cap, take it back out.
+  const { count: afterCount } = await db.from('manual_runs').select('id', { count: 'exact', head: true }).gte('created_at', new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString());
+  if ((afterCount ?? 0) > config.github.manualRunsPerWeek) {
+    await db.from('manual_runs').delete().eq('id', row.id);
+    return NextResponse.json({ error: `Manual runs are capped at ${config.github.manualRunsPerWeek} per 7 days.` }, { status: 429 });
+  }
+
   const res = await fetch(`https://api.github.com/repos/${config.github.repo}/actions/workflows/${config.github.workflow}/dispatches`, {
     method: 'POST',
     headers: {
