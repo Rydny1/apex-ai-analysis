@@ -179,3 +179,12 @@ export async function getRunList(limit = 50) {
   const { data } = await db.from('runs').select('id, started_at, status, trigger, entered_count, cost_usd, summary, error').order('started_at', { ascending: false }).limit(limit);
   return data ?? [];
 }
+
+// BET order: a pick with a real bookmaker price comes before one that needs a price check,
+// then best final probability first.
+export function sortBets(matches: MatchView[]): MatchView[] {
+  return [...matches].sort((a, b) => {
+    const priced = Number(b.chosen?.odds != null) - Number(a.chosen?.odds != null);
+    return priced !== 0 ? priced : (b.chosen?.pFinal ?? 0) - (a.chosen?.pFinal ?? 0);
+  });
+}

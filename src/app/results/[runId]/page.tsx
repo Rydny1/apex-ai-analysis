@@ -5,7 +5,7 @@ import { StatTile } from '@/components/StatTile';
 import { BetCard } from '@/components/BetCard';
 import { TierBadge } from '@/components/TierBadge';
 import { requireAdmin } from '@/lib/require-admin';
-import { getRunView, type MatchView } from '@/lib/run-data';
+import { getRunView, sortBets, type MatchView } from '@/lib/run-data';
 import { pct, price, rigaDateTime, rigaTime } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -47,7 +47,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
   if (!run) notFound();
 
   const withLine = run.matches.filter((m) => chosen(m));
-  const bets = withLine.filter((m) => m.chosen?.verdict === 'BET').sort((a, b) => (b.chosen?.pFinal ?? 0) - (a.chosen?.pFinal ?? 0));
+  const bets = sortBets(withLine.filter((m) => m.chosen?.verdict === 'BET'));
   const skips = withLine.filter((m) => m.chosen?.verdict === 'SKIP');
   const notes = run.summary?.notes ?? [];
   const t1 = bets.filter((m) => m.chosen?.tier === 'T1').length;

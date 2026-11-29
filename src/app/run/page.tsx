@@ -9,7 +9,7 @@ import { BetCard } from '@/components/BetCard';
 import { createClient } from '@/lib/supabase/server';
 import { getRole } from '@/lib/auth-role';
 import { loadRunState } from '@/lib/run-state';
-import { getRunView, getSettledLines } from '@/lib/run-data';
+import { getRunView, getSettledLines, sortBets } from '@/lib/run-data';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { summarise } from '@/lib/line-stats';
 import { summarizeTrackRecord, type TrackRecordRow } from '@/lib/track-record';
@@ -39,7 +39,7 @@ async function AdminRunView() {
   ]);
   const run = latestDone ? await getRunView(latestDone.id as string) : null;
   const record = summarise(settled);
-  const bets = (run?.matches ?? []).filter((m) => m.chosen?.verdict === 'BET').sort((a, b) => (b.chosen?.pFinal ?? 0) - (a.chosen?.pFinal ?? 0));
+  const bets = sortBets((run?.matches ?? []).filter((m) => m.chosen?.verdict === 'BET'));
 
   return (
     <AppShell>

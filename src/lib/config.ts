@@ -93,8 +93,10 @@ export const config = {
     email: env('ADMIN_EMAIL'),
   },
   supabase: {
-    url: env('NEXT_PUBLIC_SUPABASE_URL'),
-    anonKey: env('NEXT_PUBLIC_SUPABASE_ANON_KEY'),
+    // These two MUST be written as literal process.env.NEXT_PUBLIC_* reads: Next.js only inlines
+    // them into browser code when it can see the full name (env(name) with a variable does not work).
+    url: (process.env.NEXT_PUBLIC_SUPABASE_URL ?? '').trim(),
+    anonKey: (process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '').trim(),
     serviceKey: env('SUPABASE_SERVICE_KEY'),
   },
   leagues: LEAGUES,

@@ -35,7 +35,10 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!isPublic(request.nextUrl.pathname) && !user) {
+  // Local preview only (see getRole in lib/auth-role.ts): never true on Vercel, where NODE_ENV is production.
+  const devPreview = process.env.NODE_ENV === 'development' && process.env.APEX_DEV_ADMIN === '1';
+
+  if (!isPublic(request.nextUrl.pathname) && !user && !devPreview) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = '/login';
     return NextResponse.redirect(loginUrl);
