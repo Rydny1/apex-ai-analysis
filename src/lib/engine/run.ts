@@ -25,7 +25,7 @@ import { estimateGeminiUsd, researchMatch, smokeTestResearch, type GeminiCost } 
 import { buildMatchModel, poolBaselines, shiftsFromSoftFactors, type LeagueBaselines, type MatchModel } from './stat-model';
 import { STAT_KEYS } from './apex-types';
 import { computeWindow } from './window';
-import { autoVerdict } from './verdicts';
+import { autoVerdict, byPriority, gateVerdict } from './verdicts';
 import { replayData, replayOn } from './replay';
 import { pageAll } from '../supabase/page-all';
 
@@ -271,7 +271,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
         const prelim = selected
           .map((fixture) => ({ fixture, best: analyseFixture(fixture, { research: null, soft: null, previous: new Map() }).best }))
           .filter((x) => x.best)
-          .sort((a, b) => b.best!.pFinal - a.best!.pFinal)
+          .sort(byPriority)
           .slice(0, config.engine.researchTopMatches);
         for (const p of prelim) researchTargets.add(p.fixture.fixtureId);
         log(`  researching the top ${prelim.length} of ${selected.length} matches (the rest run on API data, labelled no research)`);
@@ -420,7 +420,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
 
     // ---- S5B verdict for the top matches ------------------------------------------------------------------------
     await progress(80, 'S5B verdicts');
-    reports.sort((a, b) => (b.best?.pFinal ?? 0) - (a.best?.pFinal ?? 0));
+    reports.sort(byPriority);
     const withBest = reports.filter((r) => r.best);
     const verdictTargets = withBest.slice(0, config.engine.verdictTopMatches);
     // matches below the Claude top N get a rule-made verdict, labelled so it is never mistaken for a judgment
@@ -433,7 +433,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
       const saved = replayData()?.claude[r.fixture.fixtureId] as Verdict | undefined;
       if (replayOn()) {
         // fixtures replay: the real Claude verdict saved earlier, or the code fallback. Never a paid call.
-        r.verdict = saved ?? code;
+        r.verdict = gateVerdict(saved ?? code, r.top[(saved ?? code).lineIndex]);
         if (!saved) r.labels.push('code verdict');
         return;
       }
@@ -447,11 +447,8 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
         const out = await getVerdict(verdictDataBlock({ fixture: r.fixture, softFactors: r.softFactors, research: r.research, top: r.top, labels: r.labels, dataConfidence: r.dataConfidence }), claudeCost);
         const bet = out.verdict === 'BET';
         const stake = bet ? Math.min(3, Math.max(0.5, Math.round(out.stake * 2) / 2)) : 0;
-        const picked = r.top[Math.min(out.line_index, r.top.length - 1)];
-        const belowBar = bet && (!picked || picked.tier === 'TRACKED');
         r.verdict = { verdict: out.verdict, stake, reasons: out.reasons, caseAgainst: out.case_against, confidence: out.confidence, skipReason: bet ? null : (out.skip_reason ?? null), lineIndex: Math.min(out.line_index, r.top.length - 1), source: 'claude' };
-        // a BET must sit on a shown tier: a line under 60% is tracked, never a pick
-        if (belowBar) r.verdict = { ...r.verdict, verdict: 'SKIP', stake: 0, skipReason: 'Claude backed a line below 60% (tracked tier). Not a pick.' };
+        r.verdict = gateVerdict(r.verdict, r.top[r.verdict.lineIndex]);
       } catch (error) {
         log(`  verdict failed for ${r.fixture.home.name} vs ${r.fixture.away.name}: ${error instanceof Error ? error.message : error}`);
         r.verdict = code;

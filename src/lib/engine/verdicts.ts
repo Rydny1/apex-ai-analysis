@@ -22,3 +22,22 @@ export function autoVerdict(r: { best: LadderLine | null; labels: string[] }): V
     source: 'code',
   };
 }
+
+// Match order for the paid stages (research slots, Claude verdict slots): a match whose best
+// line has a bookmaker price comes before one whose best line has none, then best final
+// probability first. Without this, a league the odds API does not cover (all unpriced, ~90%
+// lines such as Over 0.5 goals) takes every slot from matches that can actually be checked.
+export function byPriority(a: { best: LadderLine | null }, b: { best: LadderLine | null }): number {
+  const priced = Number(b.best?.odds != null) - Number(a.best?.odds != null);
+  return priced !== 0 ? priced : (b.best?.pFinal ?? 0) - (a.best?.pFinal ?? 0);
+}
+
+// A BET must be a shown tier with a bookmaker price to check value against. Applied to Claude's
+// verdict after the fact: the model may call it, the rules decide whether it stands.
+export function gateVerdict(v: Verdict, picked: LadderLine | undefined): Verdict {
+  if (v.verdict !== 'BET') return v;
+  if (!picked) return { ...v, verdict: 'SKIP', stake: 0, skipReason: 'No line to back.' };
+  if (picked.tier === 'TRACKED') return { ...v, verdict: 'SKIP', stake: 0, skipReason: 'Backed line is below 60% (tracked tier). Not a pick.' };
+  if (picked.odds === null) return { ...v, verdict: 'SKIP', stake: 0, skipReason: 'No bookmaker price to check value against. Not a pick until a price exists.' };
+  return v;
+}

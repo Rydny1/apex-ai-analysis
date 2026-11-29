@@ -54,6 +54,7 @@ async function main() {
   const replay = flag('fixtures') ? enableReplay() : null;
   const { formatReport } = await import('../src/lib/engine/report');
   const { renderRunEmail, sendEmail } = await import('../src/lib/engine/email');
+  const { parseStage } = await import('../src/lib/engine/stage');
 
   const trigger = value('trigger') === 'cron' ? 'cron' : 'manual';
   const days = value('days') ? Number(value('days')) : undefined;
@@ -72,9 +73,8 @@ async function main() {
     ai: !flag('no-ai'),
     extraMarkets: !flag('no-extra'),
     log: (m) => {
-      // log lines look like "[ 25%] S3 researching matches"
-      const stage = m.match(/^\[\s*\d+%\]\s*(.*)$/);
-      if (stage) lastStage = stage[1];
+      const stage = parseStage(m);
+      if (stage) lastStage = stage;
       console.log(m);
     },
   });
@@ -92,6 +92,8 @@ async function main() {
   } else {
     const sent = await sendEmail(renderRunEmail(report, { appUrl: process.env.APP_URL }));
     console.log(sent.ok ? `Email sent (${sent.id}).` : `Email NOT sent: ${sent.error}`);
+    // the run itself is saved, but a run whose email never arrived must not look green in GitHub
+    if (!sent.ok) process.exitCode = 1;
   }
 }
 

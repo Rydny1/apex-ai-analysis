@@ -12,7 +12,7 @@ import { APEX_RULES_BLOCK, buildSoftFactorsPrompt, buildVerdictPrompt } from './
 
 let client: Anthropic | null = null;
 function getClient(): Anthropic {
-  if (!client) client = new Anthropic({ apiKey: config.anthropic.apiKey });
+  if (!client) client = new Anthropic({ apiKey: config.anthropic.apiKey, timeout: 60_000, maxRetries: 2 });
   return client;
 }
 

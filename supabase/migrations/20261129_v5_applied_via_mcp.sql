@@ -29,3 +29,14 @@ revoke insert, update, delete, truncate, references, trigger on public.profiles 
 -- New rows are marked by the runner itself (real = GitHub Actions).
 alter table public.runs add column if not exists is_test boolean not null default false;
 update public.runs set is_test = true;
+
+-- 5. Browser-facing roles (anon, authenticated) have no write privilege on any public table.
+-- All writes go through the server (service role). Reads stay governed by the existing RLS policies.
+do $$
+declare t record;
+begin
+  for t in select tablename from pg_tables where schemaname = 'public' loop
+    execute format('revoke insert, update, delete, truncate, references, trigger on public.%I from anon, authenticated', t.tablename);
+  end loop;
+end $$;
+alter default privileges in schema public revoke insert, update, delete, truncate on tables from anon, authenticated;

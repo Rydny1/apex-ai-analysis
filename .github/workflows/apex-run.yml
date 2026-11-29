@@ -46,3 +46,12 @@ jobs:
           APP_URL: ${{ secrets.APP_URL }}
           MANUAL_RUN_ID: ${{ github.event.inputs.manual_run_id }}
         run: npx tsx scripts/run-apex.ts --trigger=${{ github.event_name == 'schedule' && 'cron' || (github.event.inputs.trigger || 'manual') }}
+
+      - name: Close the run and tell the owner if the job died
+        if: failure() || cancelled()
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          APEX_EMAIL_TO: ${{ secrets.APEX_EMAIL_TO }}
+        run: npx tsx scripts/close-run.ts

@@ -5,7 +5,7 @@ import { rigaTime } from './evidence';
 import type { MatchReport, RunReport } from './run';
 
 // Same tokens as the app (globals.css, phase 4 palette). Hex, because email clients have no CSS variables.
-const C = { canvas: '#f4f1ea', panel: '#fffdf8', line: '#dcd7ca', ink: '#141a15', mute: '#5d655f', accent: '#0b7a43', loss: '#b83225', warn: '#9a5a00' };
+const C = { canvas: '#f4f1ea', panel: '#fffdf8', line: '#dcd7ca', ink: '#141a15', mute: '#5d655f', accent: '#096f3c', loss: '#b83225', warn: '#8a5000' };
 const FONT = "Inter,-apple-system,'Segoe UI',Arial,sans-serif";
 const MONO = "'JetBrains Mono',ui-monospace,Consolas,monospace";
 

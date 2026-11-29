@@ -23,13 +23,13 @@
   --ink-muted: #5d655f;
   --ink-faint: #8b918a;
 
-  --accent: #0b7a43;
-  --accent-glow: rgba(11, 122, 67, 0.1);
-  --accent-dim: rgba(11, 122, 67, 0.6);
+  --accent: #096f3c;
+  --accent-glow: rgba(9, 111, 60, 0.1);
+  --accent-dim: rgba(9, 111, 60, 0.6);
 
-  --success: #0b7a43;
+  --success: #096f3c;
   --tier1: #1d5fd1;
-  --warning: #9a5a00;
+  --warning: #8a5000;
   --loss: #b83225;
 }
 
