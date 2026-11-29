@@ -1,3 +1,5 @@
+> **Historical document (APEX v4).** This audit covered the v4.3 Lite spec against free-tier limits. It is kept for context only and does not describe the current system. Current documentation: [README](README.md), [ARCHITECTURE](ARCHITECTURE.md), [docs/APEX_V5_SPEC.md](docs/APEX_V5_SPEC.md), [docs/LEAD_REVIEW_2.md](docs/LEAD_REVIEW_2.md).
+
 # AUDIT — APEX v4.3.1 Lite spec vs. free-tier reality
 
 Phase 0 pass over `APEX_v4.3_Lite.md` against the build brief's constraints (free-tier data

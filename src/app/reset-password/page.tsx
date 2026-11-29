@@ -32,7 +32,7 @@ export default function ResetPasswordPage() {
     <div className="flex min-h-full items-center justify-center bg-canvas px-6">
       <div className="w-full max-w-[320px]">
         <p className="text-center text-[14px] font-medium tracking-[0.24em] text-ink">A P E X</p>
-        <div className="mt-8 border border-hair bg-elevated p-6">
+        <div className="mt-8 rounded-lg border border-hair bg-elevated p-6">
           <form onSubmit={handleSubmit} className="space-y-3">
             <input
               type="password"

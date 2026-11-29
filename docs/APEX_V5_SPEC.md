@@ -256,6 +256,11 @@ failed or is labelled, and what Rydny needs to do (if anything).
 
 ## 10. Design revamp
 
+> **Direction changed 2026-11-29.** The light, warm palette tried first was dropped. Final: dark
+> green and white, three greens with one job each (dark green surfaces, normal green for BET and
+> wins, neon lemon-green as a quiet third colour for lines, glows and the T1 badge), 8px radius on
+> cards and controls. The notes below are the original brief.
+
 The current dashboard is too dark and flat. Make it lighter and more alive, keep it clean.
 - Look at strong current sports and data dashboards online for reference before designing.
 - New palette: a lighter or warmer base than `#0b0f0c`, more contrast between layers, and a small

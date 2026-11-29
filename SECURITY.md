@@ -1,3 +1,5 @@
+> **Historical document (APEX v4).** This records a v4 security pass; the v5 security state (RLS, revoked browser write grants, admin gate, test-run flag) is in the README and docs/LEAD_REVIEW_2.md. It is kept for context only and does not describe the current system. Current documentation: [README](README.md), [ARCHITECTURE](ARCHITECTURE.md), [docs/APEX_V5_SPEC.md](docs/APEX_V5_SPEC.md), [docs/LEAD_REVIEW_2.md](docs/LEAD_REVIEW_2.md).
+
 # SECURITY — Phase 6 pass
 
 A record of what was checked and why, not a general policy document.

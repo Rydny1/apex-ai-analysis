@@ -47,8 +47,14 @@ something is done, run it for real and show the output.
 
 ## Design rules (app and email)
 
-- Colours live as tokens in `src/app/globals.css`. Until the phase 4 revamp, keep the current
-  tokens. In phase 4, replace them with the new palette from spec section 10.
+- Colours live as tokens in `src/app/globals.css`. Never hardcode a hex in a component.
+- Palette (final, set 2026-11-29): dark green and white. Three greens: dark green surfaces
+  (`--bg-canvas/elevated/inset`), the normal green `--accent` (BET, wins, links, progress) and
+  neon lemon-green `--neon` as a quiet third colour (thin lines, soft glows, the live dot, the T1
+  badge). Neon is a garnish, never a fill and never body text. Amber and red only for warnings
+  and losses. Cards and controls have an 8px radius.
+- Copy voice: specific and true. Numbers over adjectives, a headline that carries the news, no
+  claim the code does not back.
 - Fonts already loaded: Inter (body), Fraunces (headings), JetBrains Mono (numbers, odds, %).
 - Apple-like restraint: real typography, lots of space. A small set of accent colours, each with one clear job (see spec section 10).
 - Banned: purple gradients, glassmorphism, emoji in the UI, generic three-card grids, stock

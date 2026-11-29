@@ -1,6 +1,6 @@
 # APEX v5 run report
 
-Written 2026-11-29 after the first real GitHub run. Plain facts, short.
+Written 2026-11-29 after the first real GitHub run, and updated the same day after the follow-up changes listed under "Changes after the run". Plain facts, short.
 
 ## Summary
 
@@ -60,11 +60,21 @@ All are priced. Several edges are small (1 to 5 points over break-even): the sta
 | Corners, shots, cards, fouls | Priced in the ladder but **not settled** yet: the score does not contain them | Phase 5 / later |
 | Public track record is empty | All earlier runs are flagged `is_test` on purpose, so the record starts with this real run | Fills as matches settle |
 
+## Changes after the run
+
+| Change | Detail |
+|---|---|
+| Run button fixed | It was disabled because Vercel had no `GITHUB_DISPATCH_TOKEN`. The only token available was the GitHub CLI login, which has full account access (`repo`, `delete_repo`, `workflow`), and I did not copy that into another service. The button now writes a `queued` row to `manual_runs`. `manual-queue.yml` checks the queue every 5 minutes, claims the oldest request atomically, and starts the run with GitHub's built-in token. A direct dispatch is still used when a token is set |
+| Palette | Back to dark green and white. Three greens: dark green surfaces, the normal green for BET and wins, and neon lemon-green as a quiet third colour (thin lines, glows, the live dot, the T1 badge). Contrast of text tokens verified at 4.5:1 or better on the cards |
+| Shape and spacing | Cards, tables, lists and controls have an 8px radius. The header carries a faint neon rule |
+| Copy | Home, About, empty states, demo notice and tracking intro rewritten in a plain, specific voice. Several false statements removed (old stack versions, API-Football, closing-line value, a placeholder email address and LinkedIn link) |
+| Docs | README rewritten for a senior developer; ARCHITECTURE rewritten; v4 documents marked historical; `.env.example` updated |
+
 ## What you need to do
 
 | # | Action | Why |
 |---|---|---|
-| 1 | Create a fine-grained GitHub token (this repo only, Actions: read and write) and add it to Vercel as `GITHUB_DISPATCH_TOKEN` (Production), then redeploy | The Run now button shows "not connected" until then. I could not create it for you |
+| 1 | Nothing, for the Run button. It no longer needs a token | The button queues a request and the `manual-queue` workflow starts the run within about 5 minutes. A `GITHUB_DISPATCH_TOKEN` is now optional and only makes it instant |
 | 2 | Decide about the schedule | The Tuesday 1 Dec 06:00 UTC cron will fire a second real run by itself (about 40 odds credits, about $0.17 Claude). Disable the workflow in GitHub if you do not want it yet |
 | 3 | Check `APEX_EMAIL_TO` is the address of your Resend account | `onboarding@resend.dev` only delivers to the account owner. It worked for this run |
 | 4 | Turn on leaked-password protection in Supabase Auth settings | Supabase advisor warning, a dashboard switch |

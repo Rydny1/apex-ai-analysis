@@ -1,99 +1,100 @@
-# ARCHITECTURE — APEX
+# Architecture
 
-Next.js (App Router) + TypeScript on Vercel. Supabase for auth, Postgres, and RLS. Anthropic
-API for the qualitative reasoning steps. One user, no multi-tenancy.
+The README says what APEX does. This document says how it holds together: the layers and which way dependencies point, the invariants the code relies on, the life of one run from trigger to email, and exactly what happens when each outside service fails.
 
-## Three layers, one direction of dependency
-
-```
-src/lib/data/      fetch + cache + normalize external data into typed JSON
-src/lib/engine/     the APEX pipeline: signals, probability, gate, staking, settlement
-src/app/            Next.js pages, API routes, the dashboard, auth
-```
-
-`engine` imports types from `data` but never imports a specific provider client — it receives
-already-normalized, Zod-validated `NormalizedFixture` / `NormalizedOdds` objects. `data` never
-imports from `engine`. `app` composes both but contains no business logic itself: routes call
-`runPipeline()` and render whatever comes back. This is what keeps the pipeline testable and
-swappable — you could replace API-Football with a different provider by writing one new
-normalizer, and nothing in `engine` or `app` would need to change.
-
-## Folders
+## Layers and the direction of dependencies
 
 ```
-src/
-  app/
-    (auth)/login/page.tsx           login screen, Supabase email-link auth
-    run/page.tsx                    trigger + shortlist view
-    results/[runId]/page.tsx        picks table for one run
-    history/page.tsx                settlement dashboard (hit rate, ROI, CLV)
-    api/
-      run/route.ts                  POST: triggers a pipeline run (idempotent, rate-limited)
-      settle/route.ts               POST: settlement job (also callable by cron)
-      cron/settle/route.ts          Vercel Cron entry, calls the same settlement logic
-    layout.tsx, globals.css
-  lib/
-    config.ts                       model IDs, base URLs, cost caps — the only place env
-                                     values are read for these
-    auth.ts                         owner-allowlist check, used by middleware
-    data/
-      schemas.ts                    Zod schemas for every external API shape
-      normalize.ts                  external shape -> engine's internal types
-      providers.ts                  per-provider capability map (what each free tier
-                                     actually returns — see AUDIT.md items 1-4)
-      api-football.ts               primary client (fixtures, stats, lineups, standings)
-      football-data-org.ts          fallback client (fixtures/results/standings only)
-      odds.ts                       the-odds-api client
-      cache.ts                      Supabase-table-backed cache, tiered TTL
-      rate-budget.ts                daily request counters, blocks calls over budget
-    engine/
-      types.ts                      internal typed shapes the pipeline operates on
-      pipeline/
-        s1-scan.ts                  code: fetch rolling-7-day fixture window
-        s2-triage.ts                code: deterministic drop/keep/hold rules, cap 12
-        motivation.ts               code: standings + games remaining -> motivation state
-        signals.ts                  code: numeric signal scoring, spec weights
-        poisson.ts                  code: goals/corners distribution from goals-rate proxy
-        penalties.ts                code: lineup + capped volatility penalties
-        s5-build.ts                 code: assembles BASE/SIGNALS/PENALTIES/RAW/FINAL/TIER
-        s6-break.ts                 LLM: break-the-pick adversarial pass
-        s7-gate.ts                  code: fresh-odds re-pull, VALUE GATE, confidence decomp
-        tiering.ts                  code: stake sizing, bankroll rules
-      llm.ts                        the one llm() seam - model id from config, Zod-validated
-                                     structured output, prompt-cached rules block
-      prompts.ts                    the static APEX rules block (cached) + per-call templates
-      run.ts                        orchestrates S1-S7 for one triggered run
-      settlement.ts                 code: W/L, ROI, CLV from settled fixtures
-    supabase/
-      client.ts                     browser client (anon key)
-      server.ts                     server-component / route-handler client (cookies-based
-                                     session; service-role client only in cron/settle route)
-  components/                       Reveal-free, restrained dashboard UI (see design notes
-                                     in Phase 5 commit)
+scripts/            entry points (run-apex, settle, close-run, claim-manual-run, make-fixtures)
+   |
+src/lib/engine/     orchestration (run.ts) over pure modules (ladder, stat-model, pipeline/*, verdicts, settle-goals)
+   |
+src/lib/data/       external data: football-data.org, the-odds-api, cache, fuzzy team matching
+src/lib/research/   Tavily client (swappable in one place)
+   |
+src/lib/config.ts   the only reader of process.env
+
+src/lib/*.ts        app-side reads and pure helpers (run-data, run-state, line-stats, manual-runs, format)
+src/app/            Next.js routes and API handlers
+src/components/     UI
 ```
 
-## Data flow for one run
+Rules that keep this honest:
 
-1. Owner clicks "Run" -> `POST /api/run`.
-2. Route checks: in-flight run? 24h run-count under 3? If not, reject with a clear message.
-3. `run.ts` calls S1 (fetch fixtures for the leagues + rolling window) then S2 (code-only
-   triage) synchronously. Both are pure data + code, no model calls yet.
-4. For the shortlist (<=12), S3 pulls per-match data (cache-first, respecting the daily
-   API-Football budget), then S4 assigns motivation and picks 1-2 candidate markets per match.
-5. Numeric signals, Poisson, and penalties run in code (S5's non-LLM parts).
-6. The LLM is called twice per shortlisted match: once for the qualitative signal read, once
-   for break-the-pick (S6). Both go through `llm()`, which reads the model id from
-   `config.ts`, sends the cached rules block plus the per-match payload, and validates the
-   response against a Zod schema before it re-enters the pipeline.
-7. S7 re-pulls fresh odds, applies the VALUE GATE in code, builds the confidence decomposition,
-   and tiering/staking runs in code.
-8. Everything is persisted: `runs`, `matches` (every fixture considered, including drops, for
-   traceability), `picks`, and later `settlements`.
+- Pure modules never import I/O. `ladder.ts`, `pipeline/*`, `settle-goals.ts`, `line-stats.ts`, `verdicts.ts`, `manual-runs.ts` and `stage.ts` have no network, database or `server-only` imports, so they are unit-testable without stubs.
+- Anything that can see the service-role key imports `server-only`. The runner stubs that marker so the same modules work in plain Node.
+- One module reads the environment (`config.ts`).
+- Browser code never imports `run-data.ts`, `run-state.ts`, `settle-lines.ts` or the admin Supabase client.
 
-## Config, not hardcoding
+## Lifecycle of a run
 
-`lib/config.ts` is the single place that reads `ANTHROPIC_MODEL_DEFAULT` /
-`ANTHROPIC_MODEL_ESCALATION`, API base URLs, the in-app cost caps (max runs/24h, max
-matches/run, per-run cost guard), and provider request budgets. No other file reads these
-values from `process.env` directly, and no model id or base URL is written as a literal
-anywhere else in the codebase.
+```
+GitHub event (cron or dispatch)
+  -> apex-run.yml  -> scripts/run-apex.ts
+       insert runs row (status running, is_test = not GITHUB_ACTIONS)
+       S1 scan -> S2 odds -> baselines -> preliminary ladder on API data -> rank
+       -> S3 research (top 15 matches) -> baselines again -> soft factors
+       -> final ladder for all fixtures -> extra odds markets (top 10) -> S5 verdicts
+       -> persist matches, lines, odds snapshots -> runs.status = completed -> email
+  on any thrown error: runs.status = failed, failure email naming the stage
+  if the job is killed or cancelled: close-run.ts marks the orphaned row failed and emails
+```
+
+States of `runs.status`: `running`, `completed`, `failed`. The app treats a `running` row older than 90 minutes as dead, not live, so a hard-killed job cannot block the Run button forever.
+
+States of `manual_runs.status`: `queued` (created by the button), `started` (claimed by the queue workflow, or dispatched directly), `done` (the run linked itself and finished). A request nobody claims within 45 minutes is ignored by both the page and the queue.
+
+## Invariants
+
+| Invariant | Where it is enforced |
+|---|---|
+| Every probability is in 0..1 and every two-sided market sums to 1 | `ladder.ts`, covered by the ladder and replay tests |
+| A BET always has a shown tier and a bookmaker price | `gateVerdict()` (Claude) and `autoVerdict()` (rules) |
+| Soft factors move a rate by at most 12% | `shiftsFromSoftFactors()` |
+| A line is counted once in the track record however many runs contain it | `dedupeLatest()`, and a unique `line_id` on `global_track_record` |
+| Development data never reaches public numbers | `runs.is_test`, filtered in settlement, `getSettledLines()` and the public record |
+| Browser roles cannot write any table | revoked grants, recorded in `supabase/migrations/` |
+| No more than 2 manual runs in a rolling 7 days | check, insert, re-count and roll back in `POST /api/run` |
+| Tests never spend a paid call | replay mode, stubbed `fetch`, CLAUDE.md rule 8 |
+
+## Failure modes
+
+| Dependency | Failure | Result |
+|---|---|---|
+| football-data.org | one league fails | noted in the run, other leagues continue |
+| football-data.org | every league fails | the only run-ending outage: failed row, failure email |
+| the-odds-api | league call fails or credits spent | that league runs without odds, labelled |
+| the-odds-api | monthly forecast over 450 | extra markets stop, the run continues |
+| Tavily | no key, no credits, no pages | that match runs on API data, labelled `no research` |
+| Gemini | 503 | retry after 30 s and 2 min, then the next model |
+| Gemini | 429 | no waiting, the model is skipped for the rest of the run |
+| Gemini | every model fails for a match | Claude fallback soft-factor read, within the 15-call cap |
+| Claude | invalid reply or error | one retry, then the code verdict, labelled |
+| Claude | verdict on a tracked or unpriced line | converted to SKIP with the reason |
+| Supabase cache | read or write fails | ignored, never fails a run |
+| Resend | send fails | the job exits non-zero so the run does not look green |
+| GitHub job | killed at 60 minutes | `close-run.ts` closes the row and sends a failure email |
+
+## Data model
+
+See the README for the table list. Notes a maintainer needs:
+
+- `lines` is the largest table (about 10,000 rows per run). Indexes: `(run_id, rank_in_match)`, `(match_id)`, and a partial index on unsettled rows. Reads over 1000 rows must use `pageAll()`.
+- `odds_snapshots` is keyed by football-data fixture id, not by run, so line movement works across runs.
+- Result values are `win`, `loss`, `push`, `void`. A `push` returns the stake; `void` is for postponed or cancelled matches.
+- `runs.summary` carries notes, counts and real usage: Claude tokens and model, Gemini tokens and models used, Tavily credits, odds credits (base, extras, left).
+
+## Replay mode
+
+`src/lib/engine/replay.ts` holds the loaded fixtures. `fetchMatches`, `fetchLeagueTables`, `fetchLeagueEvents` and `fetchEventMarkets` check `replayData()` first. The run script sets a fixed clock from the fixture capture time, turns off saving and email, and the verdict stage answers from `claude.json` (still passed through `gateVerdict()`), so the full pipeline, including the gates, runs offline in a few seconds.
+
+## Security boundary summary
+
+```
+browser (anon / authenticated)  -> SELECT only, filtered by RLS
+Next.js server routes           -> service role, only after getRole() === 'admin' for admin data
+GitHub Actions runner           -> service role, secrets from repository secrets
+queue workflow                  -> service role (Supabase REST) + GitHub's built-in token (actions: write)
+```
+
+No personal access token is stored anywhere for the Run button to work.
