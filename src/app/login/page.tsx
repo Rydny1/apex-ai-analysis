@@ -164,10 +164,10 @@ export default function LoginPage() {
         .apex-login input:-webkit-autofill,
         .apex-login input:-webkit-autofill:hover,
         .apex-login input:-webkit-autofill:focus {
-          -webkit-text-fill-color: #f4f7f1;
+          -webkit-text-fill-color: #f4f8f2;
           -webkit-box-shadow: 0 0 0 1000px transparent inset;
           transition: background-color 9999s ease-in-out 0s;
-          caret-color: #f4f7f1;
+          caret-color: #f4f8f2;
         }
       `}</style>
 
@@ -186,7 +186,7 @@ export default function LoginPage() {
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background: 'radial-gradient(circle at 50% 44%, transparent 0%, rgba(10,17,13,0.72) 76%)',
+          background: 'radial-gradient(circle at 50% 44%, transparent 0%, rgba(27,43,35,0.72) 76%)',
         }}
         aria-hidden="true"
       />
@@ -253,7 +253,7 @@ export default function LoginPage() {
           initial={{ opacity: 0, y: 14 }}
           animate={cardControls}
           transition={{ layout: { duration: 0.4, ease: EASE } }}
-          className="mt-10 rounded-md border border-hair bg-elevated p-7"
+          className="mt-8 rounded-md border border-hair bg-elevated p-7"
         >
           {/* No `initial={false}` here: AnimatePresence pushes that down through
               presence context to every nested motion element, which would

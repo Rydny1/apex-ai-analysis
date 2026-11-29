@@ -35,9 +35,9 @@ interface Node {
   phase: number;
 }
 
-// Matches --accent (#4FC982). Pinned rather than read from the CSS variable
+// Matches --accent (#5FD790). Pinned rather than read from the CSS variable
 // since this is drawn on canvas, not through the cascade.
-const ACCENT = '79, 201, 130';
+const ACCENT = '95, 215, 144';
 
 const PULL_RADIUS = 150;
 const PULL_RADIUS_SQ = PULL_RADIUS * PULL_RADIUS;

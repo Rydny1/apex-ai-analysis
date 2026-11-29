@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* APEX design tokens. Dark green and white, with three greens that each have a job:
+/* APEX design tokens. A lifted, softer dark green (not near-black) and white, with three greens that each have a job:
      --bg-canvas / elevated / inset   dark green, three layers (page, cards, inputs and wells)
      --accent   the normal green      BET, wins, positive numbers, links, progress
      --neon     neon lemon-green      the quiet third colour: thin lines, soft glows, the live
@@ -10,29 +10,29 @@
    hex. Muted text is a solid colour chosen to clear 4.5:1 on the cards. No glass blur, no
    shadows, no purple. The only gradients are hairlines and one faint neon glow on the hero. */
 :root {
-  --bg-canvas: #0a110d;
-  --bg-elevated: #101b14;
-  --bg-inset: #172619;
-  --border-hair: rgba(190, 235, 200, 0.1);
-  --border-strong: rgba(190, 235, 200, 0.2);
+  --bg-canvas: #1b2b23;
+  --bg-elevated: #243a30;
+  --bg-inset: #2e473b;
+  --border-hair: rgba(210, 235, 215, 0.14);
+  --border-strong: rgba(210, 235, 215, 0.26);
 
-  --ink: #f4f7f1;
-  --ink-secondary: #c4d0c6;
-  --ink-muted: #95a79a;
-  --ink-faint: #667a6c;
+  --ink: #f4f8f2;
+  --ink-secondary: #d2dfd4;
+  --ink-muted: #aebfb3;
+  --ink-faint: #82978a;
 
-  --accent: #4fc982;
-  --accent-glow: rgba(79, 201, 130, 0.12);
-  --accent-dim: rgba(79, 201, 130, 0.6);
+  --accent: #5fd790;
+  --accent-glow: rgba(95, 215, 144, 0.14);
+  --accent-dim: rgba(95, 215, 144, 0.6);
 
-  --neon: #b8ff3d;
-  --neon-glow: rgba(184, 255, 61, 0.1);
-  --neon-line: rgba(184, 255, 61, 0.38);
+  --neon: #c4ff4a;
+  --neon-glow: rgba(196, 255, 74, 0.1);
+  --neon-line: rgba(196, 255, 74, 0.38);
 
-  --success: #4fc982;
-  --tier1: #b8ff3d;
-  --warning: #e8c878;
-  --loss: #f0a095;
+  --success: #5fd790;
+  --tier1: #c4ff4a;
+  --warning: #f0cf80;
+  --loss: #f5a99d;
 }
 
 @theme inline {
