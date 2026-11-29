@@ -58,6 +58,9 @@ export const config = {
     monthlyCreditBudget: 500,
     // Extra markets (/events/{id}/odds) only while the month forecast stays under this.
     extraMarketsForecastCeiling: 450,
+    // Whole-run target (base + extras). Extras get whatever the base calls leave, for the top matches only.
+    runCreditTarget: 40,
+    extraTopMatches: 10,
     regions: 'eu',
     baseMarkets: 'h2h,totals,spreads',
     creditsPerBaseCall: 3, // 3 markets x 1 region

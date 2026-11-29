@@ -103,6 +103,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
   const claudeCost: LlmCost = emptyLlmCost();
   let oddsCreditsLeft: number | null = null;
   let oddsUsed: number | null = null;
+  let baseSpent = 0;
 
   const db = options.save ? createAdminClient() : null;
   let runId: string | null = null;
@@ -182,6 +183,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
         const { events, quota } = await fetchLeagueEvents(league.oddsKey);
         oddsCreditsLeft = quota.remaining;
         oddsUsed = quota.used;
+        baseSpent += quota.last ?? config.oddsApi.creditsPerBaseCall;
         const candidates = events.map((e) => ({ id: e.id, home: e.home_team, away: e.away_team, commence: e.commence_time, raw: e }));
         for (const fixture of leagueFixtures) {
           const hit = matchFixtureToEvent({ home: fixture.home.name, away: fixture.away.name, kickoff: fixture.kickoff }, candidates);
@@ -322,19 +324,25 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
     // ---- extra markets for the top matches, only while the monthly forecast allows ------------------------
     if (options.extraMarkets && oddsUsed !== null && oddsCreditsLeft !== null) {
       const futureBase = scheduledRunsLeftThisMonth(now) * leagues.length * config.oddsApi.creditsPerBaseCall;
-      const ranked = reports.filter((r) => r.oddsEventId && r.best).sort((a, b) => b.best!.pFinal - a.best!.pFinal).slice(0, 8);
-      for (const r of ranked) {
+      const ranked = reports.filter((r) => r.oddsEventId && r.best).sort((a, b) => b.best!.pFinal - a.best!.pFinal).slice(0, config.oddsApi.extraTopMatches);
+      // The run's credit target minus what the base calls cost is the extras budget,
+      // shared out one market at a time in priority order (see EXTRA_MARKETS).
+      const budget = Math.max(0, config.oddsApi.runCreditTarget - baseSpent);
+      const perMatch = ranked.map((_, i) => Math.min(EXTRA_MARKETS.length, Math.floor(budget / Math.max(1, ranked.length)) + (i < budget % Math.max(1, ranked.length) ? 1 : 0)));
+      for (const [i, r] of ranked.entries()) {
         const entry = eventByFixture.get(r.fixture.fixtureId);
-        if (!entry) continue;
+        if (!entry || perMatch[i] === 0) continue;
+        const markets = EXTRA_MARKETS.slice(0, perMatch[i]);
         const forecast = (oddsUsed ?? 0) + futureBase + extraSpent;
-        if (forecast + 6 > config.oddsApi.extraMarketsForecastCeiling) {
+        // the guard only ever stops the extras; the run itself carries on without them
+        if (forecast + markets.length > config.oddsApi.extraMarketsForecastCeiling) {
           notes.push(`extra markets stopped: month forecast ${forecast} credits would pass ${config.oddsApi.extraMarketsForecastCeiling}`);
           break;
         }
         try {
-          const { event, quota } = await fetchEventMarkets(entry.sportKey, entry.event.id, EXTRA_MARKETS);
+          const { event, quota } = await fetchEventMarkets(entry.sportKey, entry.event.id, markets);
           oddsCreditsLeft = quota.remaining;
-          extraSpent += quota.last ?? 0;
+          extraSpent += quota.last ?? markets.length;
           if (event) {
             const merged = [...(quotesByFixture.get(r.fixture.fixtureId) ?? []), ...normaliseEventQuotes(event)];
             quotesByFixture.set(r.fixture.fixtureId, merged);
@@ -420,10 +428,12 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
   }
 }
 
-// Provider market keys requested on /events/{id}/odds. Cost = markets actually
-// returned x regions; the forecast guard above keeps the monthly total in budget.
-// Verified live (see docs/BUILD_NOTES.md) before this list was trusted.
-const EXTRA_MARKETS = ['btts', 'draw_no_bet', 'double_chance', 'team_totals', 'alternate_totals'];
+// Provider market keys requested on /events/{id}/odds, in priority order, 1 credit each per
+// event. Probed live 2026-11-29: all three return books. Dropped: double_chance and draw_no_bet
+// (the ladder derives both from the 1X2 consensus, so they would cost credits for nothing),
+// and totals_corners / totals_cards (invalid keys). alternate_totals comes first because it
+// prices the 0.5, 1.5, 3.5 and 4.5 lines the base totals market skips.
+const EXTRA_MARKETS = ['alternate_totals', 'btts', 'team_totals'];
 
 // Fallback when the AI call is unavailable: back the best line at the smallest stake
 // only when it is a shown tier with a real price. Labelled "code verdict" so it is
