@@ -205,7 +205,7 @@ settled_at.
 - Sender: until a domain is verified in Resend, use `onboarding@resend.dev`, which only delivers to
   the Resend account's own email. Check this live.
 
-## 7. App
+## 7. App (wiring in phase 3, visual revamp in phase 4)
 
 - `/run`: next scheduled runs, manual button with "1 of 2 left this week", live progress.
 - `/results/[runId]`: BET list, SKIP list, then every match expandable to the full ladder, research
@@ -225,17 +225,34 @@ settled_at.
 
 Hit a cap = finish with what is already done, email it, say so.
 
-## 9. Phases and done checks
+## 9. Phases and done checks (UPDATED 2026-11-29)
 
-1. **Engine.** S1-S6 working from the command line: `npx tsx scripts/run-apex.ts --dry`.
-   Done = one real run prints a table of at least 10 matches with full ladders, best lines, tiers
-   and verdicts, saved to Supabase. Unit tests for shrinkage, negative binomial, ladder, de-vig,
-   fuzzy matching.
-2. **Automation + email.** Workflow, secrets, Resend, manual button with cap. Done = one triggered
-   run from GitHub lands an email in Rydny's inbox.
-3. **App.** Pages above in the existing design system. Done = Rydny can open a run and read it on
-   his phone.
-4. **Calibration tuning.** After ~200 settled lines.
+Rydny is away. Build all of it end to end without stopping to ask between phases. Only stop for:
+a paid service, deleting real data, or a secret you cannot find.
 
-At the end of each phase: run it for real, show the output, then ask Rydny before starting the
-next.
+1. **Engine.** S1-S6 from the command line: `npx tsx scripts/run-apex.ts --dry`.
+   Done = one real run prints at least 10 matches with full ladders, best lines, tiers and
+   verdicts, saved to Supabase. Unit tests for shrinkage, negative binomial, ladder, de-vig, fuzzy
+   matching.
+2. **Automation + email.** Workflow, secrets, Resend, manual button with cap. Done = one run
+   triggered on GitHub lands an email in Rydny's inbox.
+3. **App wired to the new data.** Pages from section 7 working with real runs. Deploy to Vercel.
+   Done = the live site shows the latest real run and the Run button works.
+4. **Design revamp** (only after 1-3 are done and deployed). See section 10.
+5. **Calibration tuning.** Not now. Needs about 200 settled lines (a few weeks of runs). The
+   reporting from section 4 ships in phase 1-3, the auto-tuning waits.
+
+At the end, write `docs/RUN_REPORT.md`: what was built, the first real run's picks, anything that
+failed or is labelled, and what Rydny needs to do (if anything).
+
+## 10. Design revamp
+
+The current dashboard is too dark and flat. Make it lighter and more alive, keep it clean.
+- Look at strong current sports and data dashboards online for reference before designing.
+- New palette: a lighter or warmer base than `#0b0f0c`, more contrast between layers, and a small
+  set of accent colours with clear jobs (for example: one for BET / win, one for T1, one for
+  warnings, one for loss). Update the tokens in `globals.css`, do not hardcode colours.
+- More life: clear hierarchy, larger key numbers, subtle motion only where it helps reading.
+- Still banned: purple gradients, glassmorphism, emoji in the UI, generic three-card grids, the
+  stock "AI dashboard" look.
+- Check every page on a phone width before calling it done.

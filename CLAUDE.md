@@ -42,11 +42,10 @@ something is done, run it for real and show the output.
 
 ## Design rules (app and email)
 
-- Keep the existing tokens in `src/app/globals.css`: dark canvas `#0b0f0c`, elevation ladder
-  (`--bg-canvas`, `--bg-elevated`, `--bg-inset`), ink `#f5f4ef`, one accent `#a8e6a3`, loss
-  `#e8998f`, warning `#e8d08f`.
+- Colours live as tokens in `src/app/globals.css`. Until the phase 4 revamp, keep the current
+  tokens. In phase 4, replace them with the new palette from spec section 10.
 - Fonts already loaded: Inter (body), Fraunces (headings), JetBrains Mono (numbers, odds, %).
-- Apple-like restraint: real typography, lots of space, one accent colour.
+- Apple-like restraint: real typography, lots of space. A small set of accent colours, each with one clear job (see spec section 10).
 - Banned: purple gradients, glassmorphism, emoji in the UI, generic three-card grids, stock
   "AI dashboard" look, decorative motion that slows reading.
 - Numbers are the product. Make %, odds and BET/SKIP the easiest things to read on the page.
