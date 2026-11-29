@@ -104,8 +104,10 @@ export function RunBar({ initial }: { initial: RunState }) {
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="space-y-1 text-[13px]">
             <div className="text-ink">
-              Next scheduled:{' '}
-              <span className="tabular font-mono text-ink-secondary">{state.scheduled.map(when).join('  |  ') || 'none'}</span>
+              <span className="text-ink-muted">Next scheduled</span>
+              <div className="tabular mt-1 flex flex-wrap gap-x-5 gap-y-0.5 font-mono text-[14px] text-ink">
+                {state.scheduled.length === 0 ? <span>none</span> : state.scheduled.map((d) => <span key={d}>{when(d)}</span>)}
+              </div>
             </div>
             <div className="text-ink-muted">
               Manual runs: <span className="tabular font-mono text-ink-secondary">{state.quota.remaining} of {state.quota.limit}</span> left this week

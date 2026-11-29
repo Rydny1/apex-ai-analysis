@@ -49,7 +49,7 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
         className="pointer-events-none absolute inset-0 opacity-[0.4]"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)',
+            'linear-gradient(rgba(20,26,21,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(20,26,21,0.06) 1px, transparent 1px)',
           backgroundSize: '64px 64px',
         }}
         aria-hidden="true"

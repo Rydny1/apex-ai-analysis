@@ -40,8 +40,7 @@ export function HomeNav({ signedIn }: { signedIn: boolean }) {
         className="w-full border"
         style={{
           borderColor: scrolled ? 'var(--border-hair)' : 'transparent',
-          background: scrolled ? 'rgba(18, 23, 18, 0.72)' : 'transparent',
-          backdropFilter: scrolled ? 'blur(20px)' : 'none',
+          background: scrolled ? 'var(--bg-elevated)' : 'transparent',
         }}
       >
         <div className="flex items-center justify-between px-5 py-3">

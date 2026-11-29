@@ -4,8 +4,8 @@ import type { LadderLine } from './apex-types';
 import { rigaTime } from './evidence';
 import type { MatchReport, RunReport } from './run';
 
-// Same tokens as the app (globals.css) until the phase 4 palette lands.
-const C = { canvas: '#0b0f0c', panel: '#141a15', line: '#2a342c', ink: '#f5f4ef', mute: '#a3ab9f', accent: '#a8e6a3', loss: '#e8998f', warn: '#e8d08f' };
+// Same tokens as the app (globals.css, phase 4 palette). Hex, because email clients have no CSS variables.
+const C = { canvas: '#f4f1ea', panel: '#fffdf8', line: '#dcd7ca', ink: '#141a15', mute: '#5d655f', accent: '#0b7a43', loss: '#b83225', warn: '#9a5a00' };
 const FONT = "Inter,-apple-system,'Segoe UI',Arial,sans-serif";
 const MONO = "'JetBrains Mono',ui-monospace,Consolas,monospace";
 
@@ -84,7 +84,7 @@ ${labels.length ? `<div style="font:12px ${FONT};color:${C.warn};margin-top:6px"
 <div style="font:600 12px ${FONT};letter-spacing:.12em;color:${C.accent}">APEX</div>
 <div style="font:600 24px ${FONT};color:${C.ink};margin-top:4px">${bets.length} BET${bets.length === 1 ? '' : 's'}, ${skips.length} SKIP</div>
 <div style="font:13px ${FONT};color:${C.mute};margin-top:4px">${c.fixtures} fixtures scanned, ${c.withOdds} with odds, ${c.withResearch} with research</div>
-${link ? `<div style="margin-top:14px"><a href="${esc(link)}" style="font:600 14px ${FONT};color:${C.canvas};background:${C.accent};padding:10px 16px;text-decoration:none;border-radius:4px;display:inline-block">Open the full run</a></div>` : ''}
+${link ? `<div style="margin-top:14px"><a href="${esc(link)}" style="font:600 14px ${FONT};color:#ffffff;background:${C.accent};padding:10px 16px;text-decoration:none;border-radius:4px;display:inline-block">Open the full run</a></div>` : ''}
 </td></tr>
 ${betRows || `<tr><td style="padding:16px;border-top:1px solid ${C.line};font:14px ${FONT};color:${C.mute}">No BET this run. Nothing cleared the bar, which is a valid result.</td></tr>`}
 ${skipRows ? `<tr><td style="padding:16px;border-top:1px solid ${C.line}"><div style="font:600 12px ${FONT};letter-spacing:.1em;color:${C.mute};margin-bottom:6px">SKIPPED</div>${skipRows}</td></tr>` : ''}

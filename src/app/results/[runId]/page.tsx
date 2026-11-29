@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { AppShell } from '@/components/AppShell';
 import { StatTile } from '@/components/StatTile';
 import { BetCard } from '@/components/BetCard';
+import { Reveal } from '@/components/Reveal';
 import { TierBadge } from '@/components/TierBadge';
 import { requireAdmin } from '@/lib/require-admin';
 import { getRunView, sortBets, type MatchView } from '@/lib/run-data';
@@ -81,8 +82,10 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
           <p className="border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">No BET in this run. Nothing cleared the bar, which is a valid result.</p>
         ) : (
           <div className="space-y-4">
-            {bets.map((m) => (
-              <BetCard key={m.id} match={m} line={m.chosen!} href={href(m)} />
+            {bets.map((m, i) => (
+              <Reveal key={m.id} delay={Math.min(i, 6) * 0.05}>
+                <BetCard match={m} line={m.chosen!} href={href(m)} />
+              </Reveal>
             ))}
           </div>
         )}

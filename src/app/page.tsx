@@ -156,7 +156,7 @@ function HowItWorks() {
           {stages.map((stage, i) => (
             <Reveal key={stage.number} delay={i * 0.08}>
               <div className="h-full border border-hair bg-canvas p-6 transition-all duration-300 hover:scale-[1.01] hover:border-strong">
-                <span className="tabular font-mono text-[13px] text-ink-faint">{stage.number}</span>
+                <span className="tabular font-mono text-[13px] text-ink-muted">{stage.number}</span>
                 <h3 className="mt-4 font-serif text-[24px] text-ink">{stage.title}</h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-secondary">{stage.body}</p>
               </div>
@@ -240,13 +240,13 @@ function HomeFooter() {
             <a href="https://github.com/Rydny1/apex-ai-analysis" target="_blank" rel="noopener noreferrer" className="hover:text-ink">
               GitHub
             </a>
-            <span className="text-ink-faint">LinkedIn</span>
+            <span className="text-ink-muted">LinkedIn</span>
             <a href="mailto:hello@apex.local" className="hover:text-ink">
               Email
             </a>
           </div>
         </div>
-        <p className="mt-12 text-[11px] text-ink-faint">
+        <p className="mt-12 text-[11px] text-ink-muted">
           APEX is a personal project by Rydny · Built in Riga · 2026 · Not gambling advice.
         </p>
       </div>

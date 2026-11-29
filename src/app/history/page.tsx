@@ -37,7 +37,7 @@ export default async function HistoryPage() {
                 <span className="text-ink">
                   {rigaDateTime(run.started_at as string)} <span className="text-ink-muted">- {run.trigger as string}</span>
                 </span>
-                <span className="tabular flex items-center gap-4 font-mono text-ink-muted">
+                <span className="tabular flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-ink-muted">
                   <span className={run.status === 'completed' ? 'text-accent' : run.status === 'failed' ? 'text-loss' : 'text-ink-muted'}>{run.status as string}</span>
                   <span>{counts?.fixtures ?? run.entered_count} fixtures</span>
                   <span>{counts?.bets ?? '-'} BET</span>

@@ -10,7 +10,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-full flex-col bg-canvas">
       <header className="border-b border-hair">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:px-8">
-          <Link href="/run" className="text-[14px] font-medium tracking-[0.24em] text-ink">
+          <Link href="/run" className="inline-flex min-h-[44px] items-center text-[14px] font-medium tracking-[0.24em] text-ink">
             A P E X
           </Link>
           <AppNav />

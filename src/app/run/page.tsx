@@ -6,6 +6,7 @@ import { StatTile } from '@/components/StatTile';
 import { PicksTable, type PickRow } from '@/components/PicksTable';
 import { NoPickLog, type NoPickRow } from '@/components/NoPickLog';
 import { BetCard } from '@/components/BetCard';
+import { Reveal } from '@/components/Reveal';
 import { createClient } from '@/lib/supabase/server';
 import { getRole } from '@/lib/auth-role';
 import { loadRunState } from '@/lib/run-state';
@@ -70,8 +71,10 @@ async function AdminRunView() {
           <p className="border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">{run ? 'No BET in the latest run.' : 'Press Run now, or wait for the next scheduled run.'}</p>
         ) : (
           <div className="space-y-4">
-            {bets.slice(0, 5).map((m) => (
-              <BetCard key={m.id} match={m} line={m.chosen!} href={'/results/' + run!.id + '/match/' + m.id} />
+            {bets.slice(0, 5).map((m, i) => (
+              <Reveal key={m.id} delay={i * 0.05}>
+                <BetCard match={m} line={m.chosen!} href={'/results/' + run!.id + '/match/' + m.id} />
+              </Reveal>
             ))}
             {bets.length > 5 ? (
               <Link href={'/results/' + run!.id} className="inline-flex min-h-[44px] items-center text-[13px] text-accent hover:underline">

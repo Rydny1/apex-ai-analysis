@@ -1,35 +1,36 @@
 @import "tailwindcss";
 
-/* APEX v2 design tokens. Dark canvas, one accent (faded pistachio green).
-   Elevation is a deliberate three-step ladder (canvas -> elevated -> inset)
-   so cards and inputs read as physically layered, not flat panels on a
-   same-toned background. Wins/positive numbers ARE the accent - there is no
-   separate "success" hue - losses are muted terracotta, warnings muted
-   amber. No other hues, no gradients beyond the aurora glows. */
+/* APEX design tokens (phase 4 revamp). A warm paper base with three clear layers
+   (canvas -> elevated -> inset), dark ink text, and FOUR accent colours that each do
+   one job and nothing else:
+     --accent  green   BET, wins, positive numbers, links, progress
+     --tier1   blue    the T1 tier badge only
+     --warning amber   warnings, missing data, "check odds"
+     --loss    red     losses, SKIP reasons, the case against
+   Every colour in the app comes from these tokens (or the opacity of one of them);
+   components never hardcode a hex. Muted text is a solid colour chosen to clear
+   4.5:1 on both the canvas and the cards. No gradients except one faint accent glow
+   on the home hero, no glass blur, no shadows. */
 :root {
-  /* A near-black with a whisper of forest green rather than a neutral
-     near-black - warmer and less "empty void" than a true #0A0A0B while
-     still reading as dark. G is the highest channel in all three steps on
-     purpose; the shift is subtle by design; it should read as "dark forest",
-     never as a visibly green/teal background. */
-  --bg-canvas: #0b0f0c;
-  --bg-elevated: #121712;
-  --bg-inset: #1b211c;
-  --border-hair: rgba(255, 255, 255, 0.06);
-  --border-strong: rgba(255, 255, 255, 0.12);
+  --bg-canvas: #f4f1ea;
+  --bg-elevated: #fffdf8;
+  --bg-inset: #ebe6da;
+  --border-hair: rgba(20, 26, 21, 0.1);
+  --border-strong: rgba(20, 26, 21, 0.22);
 
-  --ink: #f5f4ef;
-  --ink-secondary: rgba(245, 244, 239, 0.65);
-  --ink-muted: rgba(245, 244, 239, 0.4);
-  --ink-faint: rgba(245, 244, 239, 0.25);
+  --ink: #141a15;
+  --ink-secondary: #3d453f;
+  --ink-muted: #5d655f;
+  --ink-faint: #8b918a;
 
-  --accent: #a8e6a3;
-  --accent-glow: rgba(168, 230, 163, 0.15);
-  --accent-dim: rgba(168, 230, 163, 0.55);
+  --accent: #0b7a43;
+  --accent-glow: rgba(11, 122, 67, 0.1);
+  --accent-dim: rgba(11, 122, 67, 0.6);
 
-  --success: #a8e6a3;
-  --loss: #e8998f;
-  --warning: #e8d08f;
+  --success: #0b7a43;
+  --tier1: #1d5fd1;
+  --warning: #9a5a00;
+  --loss: #b83225;
 }
 
 @theme inline {
@@ -49,6 +50,7 @@
   --color-accent-dim: var(--accent-dim);
 
   --color-success: var(--success);
+  --color-tier1: var(--tier1);
   --color-loss: var(--loss);
   --color-warning: var(--warning);
 

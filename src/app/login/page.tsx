@@ -36,7 +36,7 @@ const EASE = [0.16, 1, 0.3, 1] as const;
 
 const fieldClass =
   'peer w-full border-0 bg-transparent px-0 pb-2 text-[13px] text-ink outline-none ' +
-  'placeholder:text-ink-faint [color-scheme:dark]';
+  'placeholder:text-ink-muted [color-scheme:dark]';
 
 const labelClass =
   'pointer-events-none absolute left-0 top-0 text-[10px] font-medium uppercase tracking-[0.16em] ' +
@@ -164,10 +164,10 @@ export default function LoginPage() {
         .apex-login input:-webkit-autofill,
         .apex-login input:-webkit-autofill:hover,
         .apex-login input:-webkit-autofill:focus {
-          -webkit-text-fill-color: #f5f4ef;
+          -webkit-text-fill-color: #141a15;
           -webkit-box-shadow: 0 0 0 1000px transparent inset;
           transition: background-color 9999s ease-in-out 0s;
-          caret-color: #f5f4ef;
+          caret-color: #141a15;
         }
       `}</style>
 
@@ -186,7 +186,7 @@ export default function LoginPage() {
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background: 'radial-gradient(circle at 50% 44%, transparent 0%, rgba(11,15,12,0.72) 76%)',
+          background: 'radial-gradient(circle at 50% 44%, transparent 0%, rgba(244,241,234,0.78) 76%)',
         }}
         aria-hidden="true"
       />
@@ -207,10 +207,10 @@ export default function LoginPage() {
           deliberately quiet so it doesn't compete with the centered wordmark
           below. No sign-in link here; that would be redundant on this page. */}
       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 py-5 sm:px-8">
-        <Link href="/" className="text-[13px] text-ink-faint transition-colors hover:text-ink-secondary">
+        <Link href="/" className="inline-flex min-h-[44px] items-center text-[13px] text-ink-muted transition-colors hover:text-ink-secondary">
           ‹ Home
         </Link>
-        <Link href="/about" target="_blank" rel="noopener noreferrer" className="text-[13px] text-ink-faint transition-colors hover:text-ink-secondary">
+        <Link href="/about" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-[13px] text-ink-muted transition-colors hover:text-ink-secondary">
           About
         </Link>
       </div>
@@ -242,7 +242,7 @@ export default function LoginPage() {
             href="/about"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-2 inline-block text-[10px] text-ink-faint hover:text-ink-secondary"
+            className="mt-2 inline-flex min-h-[44px] items-center text-[12px] text-ink-muted hover:text-ink-secondary"
           >
             What is APEX?
           </Link>
@@ -253,7 +253,7 @@ export default function LoginPage() {
           initial={{ opacity: 0, y: 14 }}
           animate={cardControls}
           transition={{ layout: { duration: 0.4, ease: EASE } }}
-          className="mt-10 rounded-md border border-hair bg-elevated/[0.92] p-7 backdrop-blur-[10px]"
+          className="mt-10 rounded-md border border-hair bg-elevated p-7"
         >
           {/* No `initial={false}` here: AnimatePresence pushes that down through
               presence context to every nested motion element, which would
@@ -265,7 +265,7 @@ export default function LoginPage() {
                 <p className="mt-3 text-[13px] leading-relaxed text-ink-secondary">
                   Check your inbox to confirm your email, then sign in.
                 </p>
-                <button type="button" onClick={() => setMode('password')} className="mt-6 text-[11px] text-ink-faint hover:text-ink-secondary">
+                <button type="button" onClick={() => setMode('password')} className="mt-6 text-[11px] text-ink-muted hover:text-ink-secondary">
                   Back to sign in
                 </button>
               </motion.div>
@@ -286,7 +286,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setMode('password')}
-                  className="group/back mt-6 text-[11px] text-ink-faint transition-colors hover:text-ink-secondary"
+                  className="group/back mt-6 text-[11px] text-ink-muted transition-colors hover:text-ink-secondary"
                 >
                   <span className="relative">
                     Back to sign in
@@ -404,7 +404,7 @@ export default function LoginPage() {
                         setStatus('idle');
                         setMode('password');
                       }}
-                      className="group/back text-[11px] text-ink-faint transition-colors hover:text-ink-secondary"
+                      className="group/back text-[11px] text-ink-muted transition-colors hover:text-ink-secondary"
                     >
                       <span className="relative">
                         Already have an account? Sign in
@@ -520,14 +520,14 @@ export default function LoginPage() {
                     <button
                       type="button"
                       onClick={handleForgotPassword}
-                      className="group/link text-[11px] text-ink-faint transition-colors hover:text-ink-secondary focus-visible:text-ink-secondary"
+                      className="group/link min-h-[44px] px-2 text-[12px] text-ink-muted transition-colors hover:text-ink-secondary focus-visible:text-ink-secondary"
                     >
                       <span className="relative">
                         Forgot password?
                         <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-accent transition-transform duration-300 ease-out group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100" />
                       </span>
                     </button>
-                    <span className="text-ink-faint">·</span>
+                    <span className="text-ink-muted">·</span>
                     <button
                       type="button"
                       onClick={() => {
@@ -535,7 +535,7 @@ export default function LoginPage() {
                         setStatus('idle');
                         setMode('signup-form');
                       }}
-                      className="group/link2 text-[11px] text-ink-faint transition-colors hover:text-ink-secondary focus-visible:text-ink-secondary"
+                      className="group/link2 min-h-[44px] px-2 text-[12px] text-ink-muted transition-colors hover:text-ink-secondary focus-visible:text-ink-secondary"
                     >
                       <span className="relative">
                         Create account

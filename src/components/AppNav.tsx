@@ -96,7 +96,7 @@ export function AppNav() {
                   </motion.div>
                 );
               })}
-              <div className="mt-6 min-h-[44px] py-3 text-[16px] text-ink-faint">
+              <div className="mt-6 min-h-[44px] py-3 text-[16px] text-ink-muted">
                 <SignOutButton />
               </div>
             </div>

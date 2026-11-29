@@ -38,7 +38,7 @@ export function DemoRunBar({ sampleRunLabel }: { sampleRunLabel: string }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 px-6 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-6"
             onClick={() => setOpen(false)}
           >
             <motion.div
