@@ -61,6 +61,39 @@ export function probabilityTeamOver(lambdaTeam: number, line: number): number {
 export const expectedCorners = expectedGoals;
 export const probabilityOverTotalCorners = probabilityOverTotalGoals;
 
+// --- v5: full score grid -----------------------------------------------------
+// grid[h][a] = P(home scores h, away scores a), independent Poissons, truncated at
+// maxGoals (10 leaves < 1e-9 outside the grid for any realistic lambda). Every goals
+// market - 1X2, handicaps, BTTS, win + over 1.5 - is a sum over cells of this grid,
+// so they can never disagree with each other.
+export function scoreGrid(lambdaHome: number, lambdaAway: number, maxGoals = 10): number[][] {
+  const home = poissonPmfRow(lambdaHome, maxGoals);
+  const away = poissonPmfRow(lambdaAway, maxGoals);
+  return home.map((ph) => away.map((pa) => ph * pa));
+}
+
+function poissonPmfRow(lambda: number, maxK: number): number[] {
+  const out: number[] = new Array(maxK + 1).fill(0);
+  if (lambda <= 0) {
+    out[0] = 1;
+    return out;
+  }
+  out[0] = Math.exp(-lambda);
+  for (let k = 0; k < maxK; k++) out[k + 1] = (out[k] * lambda) / (k + 1);
+  return out;
+}
+
+// Sum of grid cells where predicate(homeGoals, awayGoals) holds.
+export function gridProbability(grid: number[][], predicate: (h: number, a: number) => boolean): number {
+  let total = 0;
+  for (let h = 0; h < grid.length; h++) {
+    for (let a = 0; a < grid[h].length; a++) {
+      if (predicate(h, a)) total += grid[h][a];
+    }
+  }
+  return total;
+}
+
 // The spec's reconciliation rule (S5): compare the signal-based heuristic estimate
 // against the Poisson estimate for the same probability. If they're far apart,
 // trust the Poisson number less (or split the difference) rather than silently

@@ -79,3 +79,23 @@ describe('reconcileWithPoisson', () => {
     expect(reconcileWithPoisson(60, 80)).toBe(60);
   });
 });
+
+import { gridProbability, scoreGrid } from '../poisson';
+
+describe('score grid (v5)', () => {
+  const grid = scoreGrid(1, 1);
+  it('lambda 1 vs 1: P(0-0) = e^-2', () => {
+    expect(grid[0][0]).toBeCloseTo(Math.exp(-2), 9);
+  });
+  it('lambda 1 vs 1: draw = e^-2 x sum(1/k!^2) = 0.3085, home win = (1 - draw) / 2 = 0.34575', () => {
+    const draw = gridProbability(grid, (h, a) => h === a);
+    expect(draw).toBeCloseTo(0.30850, 4);
+    expect(gridProbability(grid, (h, a) => h > a)).toBeCloseTo((1 - draw) / 2, 6);
+  });
+  it('lambda 1 vs 1: Over 2.5 total goals = 1 - e^-2 (1 + 2 + 2) = 0.32332', () => {
+    expect(gridProbability(grid, (h, a) => h + a >= 3)).toBeCloseTo(1 - Math.exp(-2) * 5, 6);
+  });
+  it('the whole grid sums to 1', () => {
+    expect(gridProbability(scoreGrid(1.7, 1.1), () => true)).toBeCloseTo(1, 5);
+  });
+});
