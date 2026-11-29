@@ -36,7 +36,7 @@ export default async function LadderPage({ params }: { params: Promise<{ runId: 
           <h2 className="mb-2 text-[11px] uppercase tracking-wide text-ink-muted">
             {group} ({rows.length})
           </h2>
-          <div className="overflow-x-auto border border-hair">
+          <div className="overflow-x-auto rounded-lg border border-hair">
             <table className="w-full min-w-[640px] text-left text-[12px]">
               <thead className="bg-elevated text-ink-muted">
                 <tr>

@@ -68,7 +68,7 @@ async function AdminRunView() {
           ) : null}
         </div>
         {bets.length === 0 ? (
-          <p className="border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">{run ? 'No BET in the latest run.' : 'Press Run now, or wait for the next scheduled run.'}</p>
+          <p className="rounded-lg border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">{run ? 'No BET in the latest run.' : 'Press Run now, or wait for the next scheduled run.'}</p>
         ) : (
           <div className="space-y-4">
             {bets.slice(0, 5).map((m, i) => (

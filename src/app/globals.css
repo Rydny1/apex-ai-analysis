@@ -1,36 +1,38 @@
 @import "tailwindcss";
 
-/* APEX design tokens (phase 4 revamp). A warm paper base with three clear layers
-   (canvas -> elevated -> inset), dark ink text, and FOUR accent colours that each do
-   one job and nothing else:
-     --accent  green   BET, wins, positive numbers, links, progress
-     --tier1   blue    the T1 tier badge only
-     --warning amber   warnings, missing data, "check odds"
-     --loss    red     losses, SKIP reasons, the case against
-   Every colour in the app comes from these tokens (or the opacity of one of them);
-   components never hardcode a hex. Muted text is a solid colour chosen to clear
-   4.5:1 on both the canvas and the cards. No gradients except one faint accent glow
-   on the home hero, no glass blur, no shadows. */
+/* APEX design tokens. Dark green and white, with three greens that each have a job:
+     --bg-canvas / elevated / inset   dark green, three layers (page, cards, inputs and wells)
+     --accent   the normal green      BET, wins, positive numbers, links, progress
+     --neon     neon lemon-green      the quiet third colour: thin lines, soft glows, the live
+                                      dot, the T1 badge. A garnish, never a fill, never body text.
+   Amber (--warning) and red (--loss) exist only for warnings and losses. Every colour in the
+   app comes from these tokens or from the opacity of one of them; components never hardcode a
+   hex. Muted text is a solid colour chosen to clear 4.5:1 on the cards. No glass blur, no
+   shadows, no purple. The only gradients are hairlines and one faint neon glow on the hero. */
 :root {
-  --bg-canvas: #f4f1ea;
-  --bg-elevated: #fffdf8;
-  --bg-inset: #ebe6da;
-  --border-hair: rgba(20, 26, 21, 0.1);
-  --border-strong: rgba(20, 26, 21, 0.22);
+  --bg-canvas: #0a110d;
+  --bg-elevated: #101b14;
+  --bg-inset: #172619;
+  --border-hair: rgba(190, 235, 200, 0.1);
+  --border-strong: rgba(190, 235, 200, 0.2);
 
-  --ink: #141a15;
-  --ink-secondary: #3d453f;
-  --ink-muted: #5d655f;
-  --ink-faint: #8b918a;
+  --ink: #f4f7f1;
+  --ink-secondary: #c4d0c6;
+  --ink-muted: #95a79a;
+  --ink-faint: #667a6c;
 
-  --accent: #096f3c;
-  --accent-glow: rgba(9, 111, 60, 0.1);
-  --accent-dim: rgba(9, 111, 60, 0.6);
+  --accent: #4fc982;
+  --accent-glow: rgba(79, 201, 130, 0.12);
+  --accent-dim: rgba(79, 201, 130, 0.6);
 
-  --success: #096f3c;
-  --tier1: #1d5fd1;
-  --warning: #8a5000;
-  --loss: #b83225;
+  --neon: #b8ff3d;
+  --neon-glow: rgba(184, 255, 61, 0.1);
+  --neon-line: rgba(184, 255, 61, 0.38);
+
+  --success: #4fc982;
+  --tier1: #b8ff3d;
+  --warning: #e8c878;
+  --loss: #f0a095;
 }
 
 @theme inline {
@@ -51,6 +53,9 @@
 
   --color-success: var(--success);
   --color-tier1: var(--tier1);
+  --color-neon: var(--neon);
+  --color-neon-glow: var(--neon-glow);
+  --color-neon-line: var(--neon-line);
   --color-loss: var(--loss);
   --color-warning: var(--warning);
 
@@ -155,5 +160,49 @@ body {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+}
+
+/* The neon garnish. A one-pixel line that fades out at both ends, and a slow pulse for the
+   "live" dot. Transform and opacity only. */
+.neon-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--neon-line), transparent);
+}
+@keyframes neon-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+.neon-dot {
+  background: var(--neon);
+  animation: neon-pulse 2.4s ease-in-out infinite;
+}
+@keyframes neon-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(400%);
+  }
+}
+.neon-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 25%;
+  background: linear-gradient(90deg, transparent, var(--neon-line), transparent);
+  animation: neon-sweep 2.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .neon-dot,
+  .neon-sweep::after {
+    animation: none;
   }
 }

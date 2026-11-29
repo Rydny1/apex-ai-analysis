@@ -20,7 +20,8 @@ export function BetCard({ match, line, href }: { match: MatchView; line: LineVie
   const labels = [...new Set([...match.labels, ...line.labels])];
   const barLabel = line.breakeven === null ? 'Final probability ' + pct(line.pFinal) + ', no price to compare' : 'Final ' + pct(line.pFinal) + ' against break-even ' + pct(line.breakeven);
   return (
-    <article className={`border border-hair border-l-[3px] bg-elevated p-5 ${bet ? 'border-l-accent' : 'border-l-strong'}`}>
+    <article className={`relative overflow-hidden rounded-lg border border-hair border-l-[3px] bg-elevated p-5 transition-colors hover:border-neon-line ${bet ? 'border-l-accent' : 'border-l-strong'}`}>
+      {bet ? <div className="neon-rule absolute inset-x-0 top-0" aria-hidden="true" /> : null}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-[15px] font-medium text-ink">

@@ -27,9 +27,9 @@ export default async function HistoryPage() {
           page.
         </p>
       ) : runs.length === 0 ? (
-        <p className="mt-6 text-[13px] text-ink-muted">No runs yet.</p>
+        <p className="mt-6 text-[13px] text-ink-muted">No runs yet. The first starts on the next Tuesday or Friday, or when you press Run now.</p>
       ) : (
-        <div className="mt-6 divide-y divide-hair border border-hair">
+        <div className="mt-6 divide-y divide-hair overflow-hidden rounded-lg border border-hair">
           {runs.map((run) => {
             const counts = (run.summary as { counts?: { bets?: number; fixtures?: number } } | null)?.counts;
             return (

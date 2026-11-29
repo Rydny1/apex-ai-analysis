@@ -36,7 +36,7 @@ export function AppNav() {
               {active ? (
                 <motion.span
                   layoutId="app-nav-active"
-                  className="absolute -bottom-[1px] left-0 h-[1.5px] w-full bg-accent"
+                  className="absolute -bottom-[1px] left-0 h-[1.5px] w-full bg-neon"
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 />
               ) : null}

@@ -13,7 +13,7 @@ export function NoPickLog({ rows }: { rows: NoPickRow[] }) {
   }
 
   const table = (
-    <div className="divide-y divide-hair border border-hair text-[13px]">
+    <div className="divide-y divide-hair overflow-hidden rounded-lg border border-hair text-[13px]">
       {rows.map((row) => (
         <div key={row.id} className="flex items-baseline justify-between gap-4 px-3 py-2.5">
           <span className="text-ink-secondary">{row.label}</span>

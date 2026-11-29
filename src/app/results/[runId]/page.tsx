@@ -80,7 +80,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
           BET - best final probability first
         </h2>
         {bets.length === 0 ? (
-          <p className="border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">No BET in this run. Nothing cleared the bar, which is a valid result.</p>
+          <p className="rounded-lg border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">No BET in this run. Nothing cleared the bar, which is a valid result.</p>
         ) : (
           <div className="space-y-4">
             {bets.map((m, i) => (
@@ -97,7 +97,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
           <h2 id="skips" className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">
             SKIP - and why
           </h2>
-          <div className="divide-y divide-hair border border-hair">
+          <div className="divide-y divide-hair overflow-hidden rounded-lg border border-hair">
             {skips.map((m) => (
               <div key={m.id} className="flex flex-wrap items-baseline justify-between gap-2 px-4 py-2.5 text-[13px]">
                 <span className="text-ink">
@@ -114,7 +114,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
         <h2 id="all" className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">
           Every match - open for the research, soft factors and top lines
         </h2>
-        <div className="divide-y divide-hair border border-hair">
+        <div className="divide-y divide-hair overflow-hidden rounded-lg border border-hair">
           {run.matches.map((m) => {
             const best = chosen(m);
             const research = m.research as { sources?: string[]; model?: string | null } | null;

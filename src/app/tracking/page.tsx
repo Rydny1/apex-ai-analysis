@@ -58,8 +58,8 @@ export default async function TrackingPage() {
         The <span className="italic text-accent">track record</span>
       </h1>
       <p className="mt-2 max-w-xl text-[13px] text-ink-secondary">
-        Every real pick, settled against the actual result. Shared across every account - this is the one number
-        that matters, and no account sees a different version of it.
+        Every pick, settled against the final score. The same numbers for every visitor: nothing hidden, nothing added
+        afterwards.
       </p>
 
       {alerts.length > 0 ? (
@@ -67,7 +67,7 @@ export default async function TrackingPage() {
           {alerts.map((a) => (
             <div key={a.tier} className="border border-warning/30 bg-warning/10 px-4 py-2.5 text-[13px] text-warning">
               {a.tier} hit rate {a.hitRatePct.toFixed(1)}% deviates {Math.abs(a.hitRatePct - a.target).toFixed(1)} points from its{' '}
-              {a.target}% target over {a.decided} decided picks - review signal weights.
+              {a.target}% target over {a.decided} decided picks. Worth a look at the blend weight.
             </div>
           ))}
         </div>
@@ -95,7 +95,7 @@ export default async function TrackingPage() {
         <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Tier breakdown</h2>
         <div className="grid grid-cols-2 gap-3">
           {tierBreakdown.map((t) => (
-            <div key={t.tier} className="border border-hair bg-elevated p-4 transition-colors hover:border-strong">
+            <div key={t.tier} className="rounded-lg border border-hair bg-elevated p-4 transition-colors hover:border-strong">
               <TierBadge tier={t.tier} />
               <div
                 className={`tabular font-mono mt-3 text-[22px] font-normal ${

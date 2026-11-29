@@ -57,12 +57,12 @@ export function TrackingLedger({ rows }: { rows: LedgerRow[] }) {
   }
 
   if (rows.length === 0) {
-    return <p className="text-[13px] text-ink-muted">No settled picks yet.</p>;
+    return <p className="text-[13px] text-ink-muted">No picks settled yet. The first matches settle the morning after they are played.</p>;
   }
 
   return (
     <>
-      <div className="overflow-x-auto border border-hair">
+      <div className="overflow-x-auto rounded-lg border border-hair">
         <table className="w-full min-w-[820px] text-left text-[13px]">
           <thead>
             <tr className="border-b border-hair text-ink-muted">

@@ -17,7 +17,7 @@ export function StatTile({
 }) {
   const valueColor = tone === 'accent' ? 'text-accent' : tone === 'loss' ? 'text-loss' : 'text-ink';
   return (
-    <div className="border border-hair bg-elevated px-4 py-4 transition-colors hover:border-strong">
+    <div className="rounded-lg border border-hair bg-elevated px-4 py-4 transition-colors hover:border-neon-line">
       <div className="mb-2 text-[11px] uppercase tracking-wide text-ink-muted">{label}</div>
       <div className={`tabular font-mono text-[34px] leading-none font-normal ${valueColor}`}>{value}</div>
       {subtitle ? <div className="mt-1 text-[11px] text-ink-muted">{subtitle}</div> : null}

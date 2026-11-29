@@ -26,10 +26,10 @@ export interface PickRow {
 export function PicksTable({ picks }: { picks: PickRow[] }) {
   if (picks.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 border border-hair bg-elevated px-6 py-14 text-center">
+      <div className="flex flex-col items-center gap-3 rounded-lg border border-hair bg-elevated px-6 py-14 text-center">
         <IconCrosshair size={40} stroke={1.25} className="text-ink-faint" />
         <p className="max-w-sm text-[13px] text-ink-muted">
-          No picks cleared the VALUE GATE. An empty slate means the market was efficient, not that the system failed.
+          No pick this time. Nothing beat the bookmaker&apos;s price by enough. An empty list is a result, not a fault.
         </p>
       </div>
     );
@@ -37,7 +37,7 @@ export function PicksTable({ picks }: { picks: PickRow[] }) {
 
   return (
     <>
-      <div className="hidden overflow-x-auto border border-hair sm:block">
+      <div className="hidden overflow-x-auto rounded-lg border border-hair sm:block">
         <table className="w-full min-w-[880px] text-left text-[13px]">
           <thead>
             <tr className="border-b border-hair text-ink-muted">
@@ -82,7 +82,7 @@ export function PicksTable({ picks }: { picks: PickRow[] }) {
 
       <div className="space-y-3 sm:hidden">
         {picks.map((pick) => (
-          <div key={pick.id} className="border border-hair bg-elevated p-4">
+          <div key={pick.id} className="rounded-lg border border-hair bg-elevated p-4">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <div className="font-medium text-ink">{pick.matchLabel}</div>

@@ -18,7 +18,7 @@ export function BackLink() {
   }
 
   return (
-    <button type="button" onClick={handleClick} className="text-[13px] font-medium text-accent hover:brightness-110">
+    <button type="button" onClick={handleClick} className="inline-flex min-h-[44px] items-center text-[13px] font-medium text-accent hover:text-neon">
       ‹ Back
     </button>
   );

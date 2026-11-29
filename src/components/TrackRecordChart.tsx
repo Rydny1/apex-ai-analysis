@@ -10,8 +10,8 @@ import type { TrackRecordPoint } from '@/lib/track-record';
 export function TrackRecordChart({ points, height = 320 }: { points: TrackRecordPoint[]; height?: number }) {
   if (points.length === 0) {
     return (
-      <div className="flex items-center justify-center border border-hair bg-elevated text-[13px] text-ink-muted" style={{ height }}>
-        No settled picks yet.
+      <div className="flex items-center justify-center rounded-lg border border-hair bg-elevated text-[13px] text-ink-muted" style={{ height }}>
+        No picks settled yet. The first matches settle the morning after they are played.
       </div>
     );
   }
@@ -22,20 +22,20 @@ export function TrackRecordChart({ points, height = 320 }: { points: TrackRecord
         <AreaChart data={points} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="trackRecordFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#096f3c" stopOpacity={0.15} />
-              <stop offset="100%" stopColor="#096f3c" stopOpacity={0} />
+              <stop offset="0%" stopColor="#4fc982" stopOpacity={0.15} />
+              <stop offset="100%" stopColor="#4fc982" stopOpacity={0} />
             </linearGradient>
           </defs>
           <XAxis
             dataKey="date"
             tickFormatter={(value: string) => new Date(value).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-            tick={{ fill: '#5d655f', fontSize: 11 }}
-            axisLine={{ stroke: 'rgba(20, 26, 21, 0.1)' }}
+            tick={{ fill: '#95a79a', fontSize: 11 }}
+            axisLine={{ stroke: 'rgba(190, 235, 200, 0.1)' }}
             tickLine={false}
             minTickGap={40}
           />
           <YAxis
-            tick={{ fill: '#5d655f', fontSize: 11 }}
+            tick={{ fill: '#95a79a', fontSize: 11 }}
             axisLine={false}
             tickLine={false}
             width={36}
@@ -43,11 +43,11 @@ export function TrackRecordChart({ points, height = 320 }: { points: TrackRecord
           />
           <Tooltip
             contentStyle={{
-              background: '#fffdf8',
-              border: '1px solid rgba(20, 26, 21, 0.22)',
+              background: '#101b14',
+              border: '1px solid rgba(190, 235, 200, 0.2)',
               borderRadius: 4,
               fontSize: 12,
-              color: '#141a15',
+              color: '#f4f7f1',
             }}
             labelFormatter={(value) => (typeof value === 'string' ? new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }) : value)}
             formatter={(value) => [`${Number(value) >= 0 ? '+' : ''}${Number(value).toFixed(2)}u`, 'Cumulative']}
@@ -55,7 +55,7 @@ export function TrackRecordChart({ points, height = 320 }: { points: TrackRecord
           <Area
             type="monotone"
             dataKey="cumulativeUnits"
-            stroke="#096f3c"
+            stroke="#4fc982"
             strokeWidth={2}
             fill="url(#trackRecordFill)"
             isAnimationActive

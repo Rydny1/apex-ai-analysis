@@ -29,7 +29,7 @@ export function CalibrationPanel({ summary }: { summary: TrackSummary }) {
       <p className="mb-3 max-w-2xl text-[12px] text-ink-muted">
         {summary.settledLines} settled lines so far. Auto-tuning of the blend weight waits for about 200. Corners, shots, cards and fouls are not settled yet: the score does not contain them.
       </p>
-      <div className="overflow-x-auto border border-hair">
+      <div className="overflow-x-auto rounded-lg border border-hair">
         <table className="tabular w-full min-w-[480px] text-left font-mono text-[12px] text-ink-secondary">
           <thead className="bg-elevated font-sans text-ink-muted">
             <tr>
@@ -49,7 +49,7 @@ export function CalibrationPanel({ summary }: { summary: TrackSummary }) {
       </div>
 
       <h3 className="mb-2 mt-8 text-[11px] uppercase tracking-wide text-ink-muted">By market group</h3>
-      <div className="overflow-x-auto border border-hair">
+      <div className="overflow-x-auto rounded-lg border border-hair">
         <table className="tabular w-full min-w-[520px] text-left font-mono text-[12px] text-ink-secondary">
           <thead className="bg-elevated font-sans text-ink-muted">
             <tr>

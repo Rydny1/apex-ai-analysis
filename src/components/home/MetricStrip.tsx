@@ -6,19 +6,19 @@ import { CountUp } from '@/components/CountUp';
 export function MetricStrip({
   hitRatePct,
   roiPct,
-  avgClvPct,
+  settled,
   bankrollUnits,
 }: {
   hitRatePct: number;
   roiPct: number;
-  avgClvPct: number;
+  settled: number;
   bankrollUnits: number;
 }) {
   const metrics = [
     { label: 'Hit rate', value: hitRatePct, decimals: 1, suffix: '%' },
     { label: 'ROI', value: roiPct, decimals: 1, suffix: '%', signed: true },
-    { label: 'Avg CLV', value: avgClvPct, decimals: 1, suffix: '%', signed: true },
-    { label: 'Bankroll', value: bankrollUnits, decimals: 1, suffix: 'u', signed: true },
+    { label: 'Picks settled', value: settled, decimals: 0, suffix: '' },
+    { label: 'Units won', value: bankrollUnits, decimals: 1, suffix: 'u', signed: true },
   ];
 
   return (

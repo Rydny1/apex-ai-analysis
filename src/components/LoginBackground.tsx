@@ -35,9 +35,9 @@ interface Node {
   phase: number;
 }
 
-// Matches --accent (#096F3C). Pinned rather than read from the CSS variable
+// Matches --accent (#4FC982). Pinned rather than read from the CSS variable
 // since this is drawn on canvas, not through the cascade.
-const ACCENT = '9, 111, 60';
+const ACCENT = '79, 201, 130';
 
 const PULL_RADIUS = 150;
 const PULL_RADIUS_SQ = PULL_RADIUS * PULL_RADIUS;
@@ -201,7 +201,7 @@ export function LoginBackground() {
       // --- Link pass: white, alpha by proximity and by combined depth --------
       const linkDistance = Math.max(88, Math.min(width, height) / 5.5);
       const linkDistanceSq = linkDistance * linkDistance;
-      ctx.strokeStyle = '#141a15';
+      ctx.strokeStyle = '#ffffff';
       ctx.lineWidth = 0.55;
       for (let i = 0; i < count; i++) {
         for (let j = i + 1; j < count; j++) {
@@ -269,7 +269,7 @@ export function LoginBackground() {
           ctx.arc(renderX[i], renderY[i], radius + lit * 0.8, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          ctx.fillStyle = '#141a15';
+          ctx.fillStyle = '#ffffff';
           ctx.globalAlpha = (0.16 + node.z * 0.62) * twinkle;
           ctx.beginPath();
           ctx.arc(renderX[i], renderY[i], radius, 0, Math.PI * 2);

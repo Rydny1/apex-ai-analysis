@@ -17,7 +17,7 @@ export function DemoRunBar({ sampleRunLabel }: { sampleRunLabel: string }) {
 
   return (
     <>
-      <div className="flex items-center justify-between border border-hair bg-elevated px-5 py-4">
+      <div className="flex items-center justify-between rounded-lg border border-hair bg-elevated px-5 py-4">
         <div className="flex items-center gap-2 text-[13px] text-ink">
           <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
           <span>{sampleRunLabel}</span>
@@ -38,7 +38,7 @@ export function DemoRunBar({ sampleRunLabel }: { sampleRunLabel: string }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 px-6"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/85 px-6"
             onClick={() => setOpen(false)}
           >
             <motion.div
@@ -47,19 +47,19 @@ export function DemoRunBar({ sampleRunLabel }: { sampleRunLabel: string }) {
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-md border border-hair bg-elevated p-7"
+              className="w-full max-w-md rounded-lg border border-hair bg-elevated p-7"
             >
-              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted">Live runs are gated</p>
-              <h2 className="mt-3 font-serif text-[24px] text-ink">Real runs cost real money</h2>
+              <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-ink-muted">Why there is no Run button</p>
+              <h2 className="mt-3 font-serif text-[24px] text-ink">Every run has a price</h2>
               <p className="mt-3 text-[13px] leading-relaxed text-ink-secondary">
-                The picks above are a real APEX run, not a mockup, compared against actual results. Live runs are
-                restricted to the admin account since each one costs real money to generate. Check the tracking
-                page for the full, ongoing track record.
+                The picks above come from a real APEX run, shown here as a sample. Live runs are limited to the owner,
+                because each one spends paid API credits. The track record page shows every settled pick, the same for
+                everyone.
               </p>
               <div className="mt-6 flex items-center gap-4">
                 <Link
                   href="/tracking"
-                  className="rounded-md bg-ink px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-canvas transition-opacity hover:opacity-90"
+                  className="rounded-lg bg-ink px-4 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-canvas transition-opacity hover:opacity-90"
                 >
                   See the track record
                 </Link>

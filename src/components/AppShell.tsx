@@ -16,6 +16,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <AppNav />
         </div>
       </header>
+      <div className="neon-rule" aria-hidden="true" />
       <main className="mx-auto w-full max-w-6xl flex-1 px-6 py-8 sm:px-8">{children}</main>
     </div>
   );

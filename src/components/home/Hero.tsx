@@ -9,8 +9,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 
-const HEADLINE_LINE_1 = ['Football,', 'priced'];
-const HEADLINE_LINE_2 = 'before the market catches up.';
+const HEADLINE_LINE_1 = ['The', 'bookmaker', 'has', 'a', 'price.'];
+const HEADLINE_LINE_2 = 'APEX has a probability.';
 
 export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signedIn: boolean }) {
   const reducedMotion = useReducedMotion();
@@ -49,7 +49,7 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
         className="pointer-events-none absolute inset-0 opacity-[0.4]"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(20,26,21,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(20,26,21,0.06) 1px, transparent 1px)',
+            'linear-gradient(rgba(190,235,200,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(190,235,200,0.05) 1px, transparent 1px)',
           backgroundSize: '64px 64px',
         }}
         aria-hidden="true"
@@ -58,7 +58,7 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
       {/* Aurora, layered on top of the grid. */}
       <div
         className="aurora-ambient pointer-events-none absolute left-1/2 top-[10%] h-[560px] w-[720px] -translate-x-1/2 rounded-full"
-        style={{ background: 'radial-gradient(circle, var(--accent-glow), transparent 70%)', filter: 'blur(90px)' }}
+        style={{ background: 'radial-gradient(circle, var(--neon-glow), transparent 70%)', filter: 'blur(90px)' }}
         aria-hidden="true"
       />
 
@@ -79,7 +79,7 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
           className="inline-flex items-center gap-2 rounded-full border border-hair bg-elevated px-3 py-1.5"
         >
           <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_6px_var(--accent-dim)]" aria-hidden="true" />
-          <span className="text-[11px] uppercase tracking-[0.12em] text-ink-secondary">Live · {picksThisWeek} picks this week</span>
+          <span className="text-[11px] uppercase tracking-[0.12em] text-ink-secondary">{picksThisWeek} {picksThisWeek === 1 ? 'pick' : 'picks'} settled this week</span>
         </motion.div>
 
         <h1 className="mt-8 font-serif leading-[0.95] tracking-[-0.03em] text-ink" style={{ fontSize: 'clamp(44px, 5.2vw, 82px)' }}>
@@ -96,8 +96,9 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
           transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="mt-6 max-w-[520px] text-[17px] font-light leading-relaxed text-ink-secondary"
         >
-          A disciplined pre-match analysis system. Every pick priced against the closing line, tracked for edge,
-          and only shown when the numbers earn it.
+          Twice a week, APEX works through ten football leagues and prices about 170 betting lines for every match.
+          Each one is set beside the bookmaker&apos;s odds. You get the few worth backing, the reasons, and the strongest
+          case against. When nothing clears the bar, it says so.
         </motion.p>
 
         <motion.div
@@ -108,15 +109,15 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
         >
           <Link
             href={signedIn ? '/run' : '/login'}
-            className="min-h-[44px] rounded-md bg-ink px-6 py-3 text-[13px] font-semibold text-canvas transition-transform hover:scale-[1.02]"
+            className="min-h-[44px] rounded-lg bg-ink px-6 py-3 text-[13px] font-semibold text-canvas transition-transform hover:scale-[1.02]"
           >
-            {signedIn ? 'Go to dashboard →' : 'Try demo run →'}
+            {signedIn ? 'Open the dashboard →' : 'See a real run →'}
           </Link>
           <a
             href="#how-it-works"
-            className="min-h-[44px] rounded-md border border-hair px-6 py-3 text-[13px] font-medium text-ink-secondary transition-colors hover:border-strong hover:text-ink"
+            className="min-h-[44px] rounded-lg border border-hair px-6 py-3 text-[13px] font-medium text-ink-secondary transition-colors hover:border-neon-line hover:text-ink"
           >
-            Read the model
+            How it works
           </a>
         </motion.div>
       </div>

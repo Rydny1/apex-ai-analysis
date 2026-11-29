@@ -44,12 +44,12 @@ export function HomeNav({ signedIn }: { signedIn: boolean }) {
         }}
       >
         <div className="flex items-center justify-between px-5 py-3">
-          <Link href="/" className="text-[13px] font-medium tracking-[0.24em] text-ink">
+          <Link href="/" className="inline-flex min-h-[44px] items-center text-[13px] font-medium tracking-[0.24em] text-ink">
             A P E X
           </Link>
           <nav className="hidden items-center gap-6 text-[13px] text-ink-secondary md:flex">
             {LINKS.map((link) => (
-              <a key={link.href} href={link.href} className="transition-colors hover:text-ink">
+              <a key={link.href} href={link.href} className="inline-flex min-h-[44px] items-center transition-colors hover:text-ink">
                 {link.label}
               </a>
             ))}

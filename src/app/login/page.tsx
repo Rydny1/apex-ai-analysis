@@ -164,10 +164,10 @@ export default function LoginPage() {
         .apex-login input:-webkit-autofill,
         .apex-login input:-webkit-autofill:hover,
         .apex-login input:-webkit-autofill:focus {
-          -webkit-text-fill-color: #141a15;
+          -webkit-text-fill-color: #f4f7f1;
           -webkit-box-shadow: 0 0 0 1000px transparent inset;
           transition: background-color 9999s ease-in-out 0s;
-          caret-color: #141a15;
+          caret-color: #f4f7f1;
         }
       `}</style>
 
@@ -186,7 +186,7 @@ export default function LoginPage() {
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background: 'radial-gradient(circle at 50% 44%, transparent 0%, rgba(244,241,234,0.78) 76%)',
+          background: 'radial-gradient(circle at 50% 44%, transparent 0%, rgba(10,17,13,0.72) 76%)',
         }}
         aria-hidden="true"
       />
