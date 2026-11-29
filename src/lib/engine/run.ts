@@ -278,7 +278,8 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
         const today = new Date();
         const researchDeadline = Date.now() + config.engine.researchBudgetMinutes * 60_000;
         let researchFailures = 0;
-        await mapLimit(prelim, 3, async ({ fixture }) => {
+        // one match at a time: three at once burst past the free tier's per-minute token limit (429)
+        await mapLimit(prelim, 1, async ({ fixture }) => {
           const cacheKey = `apex:research:${fixture.fixtureId}`;
           const hit = await getCached<ResearchResult>(cacheKey);
           if (hit) {

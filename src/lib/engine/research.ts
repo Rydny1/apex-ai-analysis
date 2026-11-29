@@ -314,7 +314,9 @@ export async function geminiChain(prompt: string, maxOutputTokens: number, opts:
       }
     }
   }
-  throw new Error(lastError instanceof Error ? lastError.message : 'every Gemini model failed');
+  if (lastError instanceof Error) throw new Error(lastError.message);
+  // nothing was even tried: every model had already answered 429 (quota) earlier in this run
+  throw new Error(`every Gemini model is out of quota for this run (${[...quotaBlocked].join(', ')})`);
 }
 
 // 1-call check at the start of a run: which model answers, and is Tavily configured.
