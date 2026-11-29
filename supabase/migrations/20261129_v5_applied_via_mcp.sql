@@ -40,3 +40,10 @@ begin
   end loop;
 end $$;
 alter default privileges in schema public revoke insert, update, delete, truncate on tables from anon, authenticated;
+
+-- 6. The Run button queues a request; a GitHub workflow (manual-queue.yml) claims it, so no
+-- personal access token has to live on Vercel.
+alter table public.manual_runs add column if not exists status text not null default 'queued' check (status in ('queued','started','done'));
+alter table public.manual_runs add column if not exists claimed_at timestamptz;
+update public.manual_runs set status = 'done';
+create index if not exists manual_runs_status_idx on public.manual_runs(status, created_at);

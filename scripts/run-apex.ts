@@ -83,7 +83,7 @@ async function main() {
   // tie a button-started run to its manual_runs row, so the app can show its progress
   if (manualRunId && report.runId) {
     const { createAdminClient } = await import('../src/lib/supabase/admin');
-    const { error } = await createAdminClient().from('manual_runs').update({ run_id: report.runId }).eq('id', manualRunId);
+    const { error } = await createAdminClient().from('manual_runs').update({ run_id: report.runId, status: 'done' }).eq('id', manualRunId);
     if (error) console.log(`could not link manual run: ${error.message}`);
   }
 

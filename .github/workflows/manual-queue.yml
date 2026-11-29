@@ -1,0 +1,51 @@
+name: Manual run queue
+
+# The "Run now" button on the site writes a request into Supabase (manual_runs, status 'queued').
+# This workflow checks that queue every 5 minutes and, when it finds a request, starts the
+# APEX run workflow with GitHub's own token. That is why no personal access token has to be
+# stored on Vercel. GitHub may delay scheduled workflows by a few minutes at busy times.
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: apex-manual-queue
+  cancel-in-progress: false
+
+jobs:
+  claim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/claim-manual-run.mjs
+          sparse-checkout-cone-mode: false
+      - name: Claim the oldest queued request
+        id: claim
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+        run: node scripts/claim-manual-run.mjs
+      - name: Start the APEX run
+        if: steps.claim.outputs.id != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUEST_ID: ${{ steps.claim.outputs.id }}
+        run: gh workflow run apex-run.yml --repo "${{ github.repository }}" -f trigger=manual -f manual_run_id="$REQUEST_ID"
+      - name: Put the request back if the run could not be started
+        if: failure() && steps.claim.outputs.id != ''
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          REQUEST_ID: ${{ steps.claim.outputs.id }}
+        run: |
+          curl -s -X PATCH "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/manual_runs?id=eq.$REQUEST_ID" \
+            -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" \
+            -H "Content-Type: application/json" -d '{"status":"queued","claimed_at":null}'

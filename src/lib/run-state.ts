@@ -11,10 +11,12 @@ const LIVE_WINDOW_MS = 90 * 60 * 1000; // a 'running' row older than this is a r
 export async function loadRunState(): Promise<RunState> {
   const db = createAdminClient();
   const now = new Date();
-  const [{ data: manual }, { data: live }, { data: latest }] = await Promise.all([
+  const [{ data: manual }, { data: live }, { data: latest }, { data: queuedRows }] = await Promise.all([
     db.from('manual_runs').select('created_at').gte('created_at', new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString()),
     db.from('runs').select('id, progress_pct, progress_stage, started_at').eq('status', 'running').gte('started_at', new Date(now.getTime() - LIVE_WINDOW_MS).toISOString()).order('started_at', { ascending: false }).limit(1),
     db.from('runs').select('id, status, completed_at, error').order('started_at', { ascending: false }).limit(1),
+    // a request nobody has claimed for 45 minutes is stuck, not queued: do not show it as waiting forever
+    db.from('manual_runs').select('id').eq('status', 'queued').gte('created_at', new Date(now.getTime() - 45 * 60 * 1000).toISOString()).limit(1),
   ]);
   const quota = manualQuota((manual ?? []).map((r) => new Date(r.created_at as string)), now, config.github.manualRunsPerWeek);
   return {
@@ -22,6 +24,7 @@ export async function loadRunState(): Promise<RunState> {
     scheduled: nextScheduledRuns(now).map((d) => d.toISOString()),
     live: (live?.[0] as RunState['live']) ?? null,
     latest: (latest?.[0] as RunState['latest']) ?? null,
+    queued: (queuedRows ?? []).length > 0,
     dispatchConfigured: Boolean(config.github.dispatchToken),
   };
 }

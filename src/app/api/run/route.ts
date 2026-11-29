@@ -36,12 +36,8 @@ export async function POST() {
   const auth = await requireAdmin();
   if (auth.error) return auth.error;
 
-  if (!config.github.dispatchToken) {
-    return NextResponse.json({ error: 'The Run button is not connected yet: GITHUB_DISPATCH_TOKEN is missing in the server environment.' }, { status: 503 });
-  }
-
   const state = await loadRunState();
-  if (state.live) return NextResponse.json({ error: 'A run is already in progress.' }, { status: 409 });
+  if (state.live || state.queued) return NextResponse.json({ error: state.live ? 'A run is already in progress.' : 'A run is already queued and will start within about 5 minutes.' }, { status: 409 });
   if (state.quota.remaining <= 0) {
     const when = state.quota.nextSlotAt ? ` Next slot opens ${state.quota.nextSlotAt.slice(0, 16).replace('T', ' ')} UTC.` : '';
     return NextResponse.json({ error: `Manual runs are capped at ${state.quota.limit} per 7 days.${when}` }, { status: 429 });
@@ -59,22 +55,25 @@ export async function POST() {
     return NextResponse.json({ error: `Manual runs are capped at ${config.github.manualRunsPerWeek} per 7 days.` }, { status: 429 });
   }
 
-  const res = await fetch(`https://api.github.com/repos/${config.github.repo}/actions/workflows/${config.github.workflow}/dispatches`, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${config.github.dispatchToken}`,
-      Accept: 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ ref: config.github.ref, inputs: { trigger: 'manual', manual_run_id: row.id } }),
-  });
-
-  if (!res.ok) {
-    // a failed dispatch must not burn one of the two weekly slots
-    await db.from('manual_runs').delete().eq('id', row.id);
-    return NextResponse.json({ error: `GitHub refused the dispatch (${res.status}). Check GITHUB_DISPATCH_TOKEN.` }, { status: 502 });
+  // Fast path: with a dispatch token the workflow starts at once. Without one (the default) the request
+  // stays 'queued' and the manual-queue workflow claims it within about 5 minutes, using GitHub's own token.
+  if (config.github.dispatchToken) {
+    const res = await fetch(`https://api.github.com/repos/${config.github.repo}/actions/workflows/${config.github.workflow}/dispatches`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${config.github.dispatchToken}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ ref: config.github.ref, inputs: { trigger: 'manual', manual_run_id: row.id } }),
+    });
+    if (res.ok) {
+      await db.from('manual_runs').update({ status: 'started', claimed_at: new Date().toISOString() }).eq('id', row.id);
+      return NextResponse.json({ ok: true, queued: false, remaining: state.quota.remaining - 1 });
+    }
+    // a refused dispatch (bad token) is not an error for the user: the queue picks the request up instead
   }
 
-  return NextResponse.json({ ok: true, remaining: state.quota.remaining - 1 });
+  return NextResponse.json({ ok: true, queued: true, remaining: state.quota.remaining - 1 });
 }
