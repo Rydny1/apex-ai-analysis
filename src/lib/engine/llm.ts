@@ -1,112 +1,117 @@
-// The ONE seam where the pipeline calls a model. Everywhere else in the engine is
-// plain code (see the code-vs-LLM map in the build brief). Two things make this
-// safe and cheap:
-//   1. Structured output via tool use + Zod validation - the model can only ever
-//      return one of the two shapes below, never free text that could break the
-//      pipeline or smuggle in an instruction from untrusted match data.
-//   2. Prompt caching on the static rules block (see prompts.ts) - it's marked
-//      `cache_control: ephemeral` so repeated calls in the same run don't re-bill
-//      the full rules text every time.
-import 'server-only';
+// The one place the pipeline talks to Claude. Two calls per match:
+//   A  soft factors  (before the ladder)  -> scores that code turns into capped shifts
+//   B  verdict       (after the ladder)   -> BET or SKIP, stake, reasons
+// Structured output via forced tool use, validated with Zod. A bad reply is retried
+// once, then the caller falls back to a labelled code default. Nothing here throws
+// out of a run.
 import Anthropic from '@anthropic-ai/sdk';
 import { z } from 'zod';
 import { config } from '../config';
-import { APEX_RULES_BLOCK, buildBreakThePickUserPrompt, buildQualitativeReadUserPrompt } from './prompts';
+import { APEX_RULES_BLOCK, buildSoftFactorsPrompt, buildVerdictPrompt } from './prompts';
 
-const client = new Anthropic({ apiKey: config.anthropic.apiKey });
+let client: Anthropic | null = null;
+function getClient(): Anthropic {
+  if (!client) client = new Anthropic({ apiKey: config.anthropic.apiKey });
+  return client;
+}
 
-const qualitativeReadSchema = z.object({
-  styleMatchupRead: z.string(),
-  lateNewsRead: z.string(),
-});
-
-const breakThePickSchema = z.object({
-  tacticalCounter: z.string(),
-  squadRotationCounter: z.string(),
-  situationalPrecedentCounter: z.string(),
-  severity: z.enum(['WEAK', 'MODERATE', 'STRONG']),
-});
-
-export type QualitativeRead = z.infer<typeof qualitativeReadSchema>;
-export type BreakThePickOutput = z.infer<typeof breakThePickSchema>;
-
-// Tracks token usage so the per-run cost guard (see config.limits.perRunCostGuardUsd)
-// can stop making new calls once a run crosses its soft budget.
-export interface LlmCallCost {
+export interface LlmCost {
   inputTokens: number;
   outputTokens: number;
-  cacheReadInputTokens: number;
+  cacheReadTokens: number;
+  cacheWriteTokens: number;
 }
 
-interface LlmCallResult<T> {
-  data: T;
-  cost: LlmCallCost;
-}
+export const emptyLlmCost = (): LlmCost => ({ inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0 });
 
-async function callWithTool<T>(userPrompt: string, toolName: string, toolSchema: z.ZodType<T>, jsonSchema: object): Promise<LlmCallResult<T>> {
-  const response = await client.messages.create({
-    model: config.anthropic.modelDefault,
-    max_tokens: 1024,
-    system: [{ type: 'text', text: APEX_RULES_BLOCK, cache_control: { type: 'ephemeral' } }],
-    messages: [{ role: 'user', content: userPrompt }],
-    tools: [{ name: toolName, description: `Return your answer via the ${toolName} tool.`, input_schema: jsonSchema as Anthropic.Tool['input_schema'] }],
-    tool_choice: { type: 'tool', name: toolName },
-  });
-
-  const toolUseBlock = response.content.find((block) => block.type === 'tool_use');
-  if (!toolUseBlock || toolUseBlock.type !== 'tool_use') {
-    throw new Error(`Model did not return a structured ${toolName} response.`);
-  }
-
-  // Validated here - if the model somehow returns a shape that doesn't match,
-  // this throws instead of letting malformed data flow into the pipeline.
-  const data = toolSchema.parse(toolUseBlock.input);
-
-  return {
-    data,
-    cost: {
-      inputTokens: response.usage.input_tokens,
-      outputTokens: response.usage.output_tokens,
-      cacheReadInputTokens: response.usage.cache_read_input_tokens ?? 0,
-    },
-  };
-}
-
-export async function getQualitativeRead(matchSummary: string): Promise<LlmCallResult<QualitativeRead>> {
-  return callWithTool(buildQualitativeReadUserPrompt(matchSummary), 'submit_qualitative_read', qualitativeReadSchema, {
-    type: 'object',
-    properties: {
-      styleMatchupRead: { type: 'string' },
-      lateNewsRead: { type: 'string' },
-    },
-    required: ['styleMatchupRead', 'lateNewsRead'],
-  });
-}
-
-export async function getBreakThePick(matchSummary: string, pickSummary: string): Promise<LlmCallResult<BreakThePickOutput>> {
-  return callWithTool(buildBreakThePickUserPrompt(matchSummary, pickSummary), 'submit_break_the_pick', breakThePickSchema, {
-    type: 'object',
-    properties: {
-      tacticalCounter: { type: 'string' },
-      squadRotationCounter: { type: 'string' },
-      situationalPrecedentCounter: { type: 'string' },
-      severity: { type: 'string', enum: ['WEAK', 'MODERATE', 'STRONG'] },
-    },
-    required: ['tacticalCounter', 'squadRotationCounter', 'situationalPrecedentCounter', 'severity'],
-  });
-}
-
-// Rough USD cost estimate for the per-run cost guard. Sonnet-class pricing as of
-// this build; kept here (not in config.ts) since it's a cost-estimation detail,
-// not a runtime setting - if pricing changes, only this needs updating.
+// Estimate only (the API does not return prices): Sonnet-class list prices, check the
+// Anthropic pricing page before trusting the dollar figure.
 const USD_PER_INPUT_TOKEN = 3 / 1_000_000;
 const USD_PER_OUTPUT_TOKEN = 15 / 1_000_000;
 const USD_PER_CACHE_READ_TOKEN = 0.3 / 1_000_000;
+const USD_PER_CACHE_WRITE_TOKEN = 3.75 / 1_000_000;
 
-export function estimateCostUsd(cost: LlmCallCost): number {
+export function estimateClaudeUsd(cost: LlmCost): number {
   return (
     cost.inputTokens * USD_PER_INPUT_TOKEN +
     cost.outputTokens * USD_PER_OUTPUT_TOKEN +
-    cost.cacheReadInputTokens * USD_PER_CACHE_READ_TOKEN
+    cost.cacheReadTokens * USD_PER_CACHE_READ_TOKEN +
+    cost.cacheWriteTokens * USD_PER_CACHE_WRITE_TOKEN
   );
+}
+
+// --- schemas ---------------------------------------------------------------------------
+
+const statEnum = z.enum(['goals', 'corners', 'sot', 'cards', 'fouls']);
+const factorEnum = z.enum(['motivation', 'injuries', 'morale', 'manager', 'fatigue', 'tactical']);
+
+const factorScoreSchema = z.object({
+  factor: factorEnum,
+  score: z.number().int().min(-3).max(3),
+  evidence: z.string().max(300),
+  stats: z.array(statEnum).min(1),
+});
+
+export const softFactorsSchema = z.object({
+  home: z.array(factorScoreSchema),
+  away: z.array(factorScoreSchema),
+  volatility: z.object({ score: z.number().int().min(0).max(3), evidence: z.string().max(300) }),
+});
+
+export const verdictSchema = z.object({
+  line_index: z.number().int().min(0).max(2),
+  verdict: z.enum(['BET', 'SKIP']),
+  stake: z.number().min(0).max(3),
+  reasons: z.array(z.string().max(300)).length(3),
+  case_against: z.string().max(400),
+  confidence: z.number().min(0).max(100),
+  skip_reason: z.string().max(300).nullish(),
+});
+
+function toInputSchema(schema: z.ZodType): Anthropic.Tool['input_schema'] {
+  const json = z.toJSONSchema(schema) as Record<string, unknown>;
+  delete json.$schema;
+  return json as Anthropic.Tool['input_schema'];
+}
+
+// --- call helper ---------------------------------------------------------------------------
+
+async function callTool<T>(userPrompt: string, toolName: string, schema: z.ZodType<T>, cost: LlmCost): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await getClient().messages.create({
+        model: config.anthropic.model,
+        max_tokens: 1500,
+        system: [{ type: 'text', text: APEX_RULES_BLOCK, cache_control: { type: 'ephemeral' } }],
+        // this model rejects forced tool_choice, so ask for the tool in the prompt and
+        // let the zod parse + one retry catch a reply that skips it
+        messages: [{ role: 'user', content: `${userPrompt}\n\nAnswer only by calling the ${toolName} tool. Do not write any other text.` }],
+        tools: [{ name: toolName, description: `Return your answer through ${toolName}.`, input_schema: toInputSchema(schema) }],
+        tool_choice: { type: 'auto' },
+      });
+      cost.inputTokens += response.usage.input_tokens;
+      cost.outputTokens += response.usage.output_tokens;
+      cost.cacheReadTokens += response.usage.cache_read_input_tokens ?? 0;
+      cost.cacheWriteTokens += response.usage.cache_creation_input_tokens ?? 0;
+
+      const block = response.content.find((b) => b.type === 'tool_use');
+      if (!block || block.type !== 'tool_use') throw new Error(`no ${toolName} tool call in reply`);
+      return schema.parse(block.input);
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw new Error(lastError instanceof Error ? lastError.message.slice(0, 300) : String(lastError));
+}
+
+export type SoftFactorsOutput = z.infer<typeof softFactorsSchema>;
+export type VerdictOutput = z.infer<typeof verdictSchema>;
+
+export function getSoftFactors(dataBlock: string, cost: LlmCost): Promise<SoftFactorsOutput> {
+  return callTool(buildSoftFactorsPrompt(dataBlock), 'submit_soft_factors', softFactorsSchema, cost);
+}
+
+export function getVerdict(dataBlock: string, cost: LlmCost): Promise<VerdictOutput> {
+  return callTool(buildVerdictPrompt(dataBlock), 'submit_verdict', verdictSchema, cost);
 }
