@@ -10,6 +10,9 @@ export type Role = 'guest' | 'admin';
 // signup where the client's /api/auth/sync-profile call raced the page
 // load) - the stored role is the source of truth once it exists.
 export async function getRole(supabase: SupabaseClient, user: User | null): Promise<Role> {
+  // Local preview only: lets the dev server show the admin pages without a login. NODE_ENV is
+  // 'production' on Vercel, so this branch cannot run there whatever the env var says.
+  if (process.env.NODE_ENV === 'development' && process.env.APEX_DEV_ADMIN === '1') return 'admin';
   if (!user) return 'guest';
 
   const { data } = await supabase.from('profiles').select('role').eq('id', user.id).maybeSingle();

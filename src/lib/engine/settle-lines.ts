@@ -27,12 +27,18 @@ export async function settleFinishedLines(opts: { maxFixtures?: number; log?: (m
   const cutoff = new Date(now - 2.5 * 3600 * 1000).toISOString(); // comfortably past full time
   const floor = new Date(now - 30 * 24 * 3600 * 1000).toISOString();
 
-  const { data: matches, error } = await db.from('matches').select('id, external_fixture_id').gte('kickoff', floor).lte('kickoff', cutoff);
+  const { data: matches, error } = await db.from('matches').select('id, external_fixture_id, created_at').gte('kickoff', floor).lte('kickoff', cutoff);
   if (error) throw new Error(`could not list matches: ${error.message}`);
 
   // the same fixture can sit in several runs (a manual run and a cron run): settle them together
   const byFixture = new Map<string, string[]>();
-  for (const m of matches ?? []) byFixture.set(m.external_fixture_id as string, [...(byFixture.get(m.external_fixture_id as string) ?? []), m.id as string]);
+  const newestMatch = new Map<string, { id: string; at: string }>(); // the run whose BET counts for the public record
+  for (const m of matches ?? []) {
+    const fid = m.external_fixture_id as string;
+    byFixture.set(fid, [...(byFixture.get(fid) ?? []), m.id as string]);
+    const seen = newestMatch.get(fid);
+    if (!seen || (m.created_at as string) > seen.at) newestMatch.set(fid, { id: m.id as string, at: m.created_at as string });
+  }
 
   let checked = 0;
   for (const [fixtureId, matchIds] of byFixture) {
@@ -89,10 +95,37 @@ export async function settleFinishedLines(opts: { maxFixtures?: number; log?: (m
       }
     }
     const n = buckets.win.length + buckets.loss.length + buckets.push.length;
+    await publishBets(db, newestMatch.get(fixtureId)!.id, settledAt, report);
     report.linesSettled += n;
     report.linesVoided += buckets.void.length;
     report.fixturesSettled += 1;
     log(`  settled fixture ${fixtureId}: ${final.homeGoals}-${final.awayGoals}, ${n} lines${buckets.void.length ? `, ${buckets.void.length} voided` : ''}`);
   }
   return report;
+}
+
+// Settled BET lines go into the shared public track record (global_track_record), once each
+// (unique on line_id). roi_pct is profit per 100 staked; null when no bookmaker price was recorded.
+async function publishBets(db: ReturnType<typeof createAdminClient>, matchId: string, settledAt: string, report: SettleReport) {
+  const { data: match } = await db.from('matches').select('competition, home_team, away_team').eq('id', matchId).maybeSingle();
+  const { data: bets } = await db.from('lines').select('id, label, tier, odds, stake, result').eq('match_id', matchId).eq('verdict', 'BET').in('result', ['win', 'loss', 'push']);
+  if (!match || !bets || bets.length === 0) return;
+  const rows = bets.map((b) => {
+    const odds = b.odds === null ? null : Number(b.odds);
+    const roi = b.result === 'push' ? 0 : b.result === 'loss' ? -100 : odds === null ? null : (odds - 1) * 100;
+    return {
+      line_id: b.id as string,
+      settled_at: settledAt,
+      competition: match.competition as string,
+      match_label: `${match.home_team} vs ${match.away_team}`,
+      market: b.label as string,
+      tier: (b.tier as string) ?? 'T2',
+      result: b.result as string,
+      roi_pct: roi,
+      clv_pct: null,
+      stake_pct: Number(b.stake ?? 0),
+    };
+  });
+  const { error } = await db.from('global_track_record').upsert(rows, { onConflict: 'line_id', ignoreDuplicates: true });
+  if (error) report.errors.push(`public track record: ${error.message}`);
 }

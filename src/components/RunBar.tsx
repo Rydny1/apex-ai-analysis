@@ -1,181 +1,134 @@
 'use client';
 
-// Zone 1 of the run page: a single horizontal bar. Idle, it shows the last run's
-// one-line summary and the trigger button. Mid-run, the whole bar becomes a live
-// progress indicator - real percentage and stage name, polled from the `runs` row
-// that /api/run's background work (see route.ts's use of `after()`) updates as it
-// goes, not a fake animated bar standing in for actual progress.
-import { useEffect, useRef, useState } from 'react';
+// The top of the Run page. Shows the next scheduled runs, how many manual runs are left in
+// the rolling 7 days, the "Run now" button, and live progress while a run is going. A run
+// executes on GitHub Actions, so progress is read from the `runs` row through GET /api/run.
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { createClient } from '@/lib/supabase/client';
 
-export interface LastRunSummary {
-  startedAt: string;
-  scanned: number;
-  entered: number;
-  picks: number;
+export interface RunState {
+  quota: { used: number; limit: number; remaining: number; nextSlotAt: string | null };
+  scheduled: string[];
+  live: { id: string; progress_pct: number; progress_stage: string; started_at: string } | null;
+  latest: { id: string; status: string; completed_at: string | null; error: string | null } | null;
+  dispatchConfigured: boolean;
 }
 
-export function RunBar({
-  lastRun,
-  runsToday,
-  maxRunsPerDay,
-  initiallyDisabled,
-  disabledReason,
-}: {
-  lastRun: LastRunSummary | null;
-  runsToday: number;
-  maxRunsPerDay: number;
-  initiallyDisabled: boolean;
-  disabledReason: string | null;
-}) {
-  const [phase, setPhase] = useState<'idle' | 'running' | 'error'>('idle');
-  const [progressPct, setProgressPct] = useState(0);
-  const [stage, setStage] = useState('Starting');
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [etaLabel, setEtaLabel] = useState<string | null>(null);
-  const router = useRouter();
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const runStartedAtRef = useRef<number>(0);
+const when = (iso: string) => new Date(iso).toLocaleString('en-GB', { timeZone: 'Europe/Riga', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
-  useEffect(() => () => {
-    if (pollRef.current) clearInterval(pollRef.current);
+export function RunBar({ initial }: { initial: RunState }) {
+  const router = useRouter();
+  const [state, setState] = useState<RunState>(initial);
+  const [starting, setStarting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const wasLive = useRef(Boolean(initial.live));
+  const [startedAtMs, setStartedAtMs] = useState(0);
+
+  const refresh = useCallback(async () => {
+    try {
+      const res = await fetch('/api/run', { cache: 'no-store' });
+      if (res.ok) setState((await res.json()) as RunState);
+    } catch {
+      /* a missed poll is fine, the next one catches up */
+    }
   }, []);
 
-  async function handleRun() {
-    setPhase('running');
-    setProgressPct(0);
-    setStage('Starting');
-    setErrorMessage(null);
-    setEtaLabel(null);
-    runStartedAtRef.current = Date.now();
+  const live = state.live;
+  // the request is over once its run has shown up as live, or has already finished since we asked
+  const finishedSinceStart = starting && state.latest?.completed_at ? new Date(state.latest.completed_at).getTime() > startedAtMs : false;
+  const waitingForGithub = starting && !live && !finishedSinceStart;
+  const busy = Boolean(live) || waitingForGithub;
 
-    const response = await fetch('/api/run', { method: 'POST' });
-    const body = await response.json();
-    if (!response.ok) {
-      setPhase('error');
-      setErrorMessage(body.error ?? 'The run could not be started.');
+  useEffect(() => {
+    if (!busy) return;
+    const id = setInterval(refresh, 3000);
+    return () => clearInterval(id);
+  }, [busy, refresh]);
+
+  // a run that was live and is no longer: go and look at it
+  useEffect(() => {
+    if (wasLive.current && !state.live && state.latest?.status === 'completed') router.push(`/results/${state.latest.id}`);
+    wasLive.current = Boolean(state.live);
+  }, [state.live, state.latest, router]);
+
+  // GitHub can take a while to pick a run up; do not spin forever
+  useEffect(() => {
+    if (!waitingForGithub) return;
+    const t = setTimeout(() => {
+      setStarting(false);
+      setError('GitHub has not started the run yet. Check the Actions tab of the repository.');
+    }, 120_000);
+    return () => clearTimeout(t);
+  }, [waitingForGithub]);
+
+  async function runNow() {
+    setError(null);
+    setStarting(true);
+    setStartedAtMs(Date.now());
+    const res = await fetch('/api/run', { method: 'POST' });
+    const body = (await res.json().catch(() => ({}))) as { error?: string };
+    if (!res.ok) {
+      setStarting(false);
+      setError(body.error ?? 'The run could not be started.');
       return;
     }
-
-    const supabase = createClient();
-    const runId = body.runId as string;
-
-    pollRef.current = setInterval(async () => {
-      const { data } = await supabase.from('runs').select('status, progress_pct, progress_stage').eq('id', runId).single();
-      if (!data) return;
-      setProgressPct(data.progress_pct);
-      setStage(data.progress_stage);
-
-      // Simple linear projection from elapsed time and percent complete - good
-      // enough for "a few minutes left", not a promise of precision.
-      if (data.progress_pct > 2) {
-        const elapsedMs = Date.now() - runStartedAtRef.current;
-        const remainingMs = (elapsedMs / data.progress_pct) * (100 - data.progress_pct);
-        setEtaLabel(formatEta(remainingMs));
-      }
-
-      if (data.status === 'completed') {
-        if (pollRef.current) clearInterval(pollRef.current);
-        router.push(`/results/${runId}`);
-      } else if (data.status === 'failed') {
-        if (pollRef.current) clearInterval(pollRef.current);
-        setPhase('error');
-        setErrorMessage('The run failed partway through - see the results page for what was priced before it stopped.');
-      }
-    }, 1200);
+    await refresh();
   }
 
-  const isDisabled = phase === 'running' || initiallyDisabled;
+  const blocked = busy || state.quota.remaining <= 0 || !state.dispatchConfigured;
+  const reason = live
+    ? 'A run is in progress.'
+    : state.quota.remaining <= 0
+      ? `Cap reached. Next slot ${state.quota.nextSlotAt ? when(state.quota.nextSlotAt) : 'soon'} Riga.`
+      : !state.dispatchConfigured
+        ? 'Button not connected: GITHUB_DISPATCH_TOKEN is missing on the server.'
+        : null;
 
   return (
     <div className="border border-hair bg-elevated px-5 py-4">
-      <AnimatePresence mode="wait">
-        {phase === 'running' ? (
-          <motion.div key="running" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-            <div className="flex items-center justify-between text-[13px]">
-              <span className="flex items-center gap-2 text-ink">
-                <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                {stage}
-              </span>
-              <span className="tabular font-mono text-ink-muted">
-                {progressPct}%{etaLabel ? ` · ${etaLabel} left` : ''}
-              </span>
+      {busy ? (
+        <div role="status" aria-live="polite">
+          <div className="flex items-center justify-between text-[13px]">
+            <span className="flex items-center gap-2 text-ink">
+              <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
+              {live ? live.progress_stage : 'Asking GitHub to start the run'}
+            </span>
+            <span className="tabular font-mono text-ink-muted">{live ? `${live.progress_pct}%` : '...'}</span>
+          </div>
+          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-hair">
+            <div className="h-full rounded-full bg-accent transition-[width] duration-700 ease-out" style={{ width: `${live ? live.progress_pct : 3}%` }} />
+          </div>
+          <p className="mt-2 text-[12px] text-ink-muted">A full run takes about 5 to 15 minutes. You can leave this page; the email arrives when it finishes.</p>
+        </div>
+      ) : (
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="space-y-1 text-[13px]">
+            <div className="text-ink">
+              Next scheduled:{' '}
+              <span className="tabular font-mono text-ink-secondary">{state.scheduled.map(when).join('  |  ') || 'none'}</span>
             </div>
-            <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-hair">
-              <motion.div
-                className="h-full rounded-full bg-accent"
-                animate={{ width: `${progressPct}%` }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              />
+            <div className="text-ink-muted">
+              Manual runs: <span className="tabular font-mono text-ink-secondary">{state.quota.remaining} of {state.quota.limit}</span> left this week
             </div>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="idle"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="flex items-center justify-between"
+          </div>
+          <button
+            type="button"
+            onClick={runNow}
+            disabled={blocked}
+            title={reason ?? undefined}
+            className="flex min-h-[44px] items-center gap-2 rounded-md border border-accent/40 px-4 py-2 text-[13px] font-medium text-accent transition-colors hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            <div className="flex items-center gap-2 text-[13px] text-ink">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              {lastRun ? (
-                <span>
-                  Last run: {formatRunLine(lastRun)}
-                </span>
-              ) : (
-                <span className="text-ink-muted">No runs yet</span>
-              )}
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="tabular font-mono text-[13px] text-ink-muted">
-                {runsToday} of {maxRunsPerDay} runs today
-              </span>
-              <button
-                type="button"
-                onClick={handleRun}
-                disabled={isDisabled}
-                title={isDisabled ? (disabledReason ?? undefined) : undefined}
-                className="flex min-h-[44px] items-center gap-1.5 rounded-md border border-accent/40 px-3 py-1.5 text-[13px] font-medium text-accent transition-colors hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <PlayIcon />
-                Run analysis
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      {errorMessage ? <p className="mt-2 text-[11px] text-loss">{errorMessage}</p> : null}
+            Run now
+          </button>
+        </div>
+      )}
+      {reason && !busy ? <p className="mt-2 text-[12px] text-warning">{reason}</p> : null}
+      {error ? (
+        <p className="mt-2 text-[12px] text-loss" role="alert">
+          {error}
+        </p>
+      ) : null}
+      {state.latest?.status === 'failed' && !live ? <p className="mt-2 text-[12px] text-loss">The last run failed: {state.latest.error ?? 'unknown error'}</p> : null}
     </div>
-  );
-}
-
-function formatEta(remainingMs: number): string {
-  const totalSeconds = Math.max(0, Math.round(remainingMs / 1000));
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = totalSeconds % 60;
-  if (minutes === 0) return `${seconds}s`;
-  return `${minutes}m ${seconds}s`;
-}
-
-function formatRunLine(run: LastRunSummary): string {
-  const date = new Date(run.startedAt).toLocaleString(undefined, {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-  return `${date} · ${run.scanned} scanned · ${run.entered} analyzed · ${run.picks} picks`;
-}
-
-function PlayIcon() {
-  return (
-    <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
-      <path d="M1 0.5v9l8-4.5-8-4.5z" />
-    </svg>
   );
 }

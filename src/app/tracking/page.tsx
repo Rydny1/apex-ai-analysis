@@ -5,10 +5,15 @@ import { TrackRecordChart } from '@/components/TrackRecordChart';
 import { TrackingLedger } from '@/components/TrackingLedger';
 import { Reveal } from '@/components/Reveal';
 import { createClient } from '@/lib/supabase/server';
+import { CalibrationPanel } from '@/components/CalibrationPanel';
+import { isAdmin } from '@/lib/require-admin';
+import { getSettledLines } from '@/lib/run-data';
+import { summarise } from '@/lib/line-stats';
 import { buildCumulativeSeries, summarizeTrackRecord, type TrackRecordRow } from '@/lib/track-record';
 
-const TIER_TARGETS: Record<string, number> = { T0: 86.5, T1: 79.5, T2: 71, LEAN: 63 };
-const TIER_ORDER = ['T0', 'T1', 'T2', 'LEAN'] as const;
+// T1 = final probability 80% and up, T2 = 60 to 80%: the hit rate each should roughly deliver.
+const TIER_TARGETS: Record<string, number> = { T1: 85, T2: 70 };
+const TIER_ORDER = ['T1', 'T2'] as const;
 
 // The model performance dashboard - the one public, shared track record.
 // Every account reads the same rows from global_track_record (see the v2
@@ -32,6 +37,8 @@ export default async function TrackingPage() {
   }));
 
   const summary = summarizeTrackRecord(rows);
+  const admin = await isAdmin();
+  const detail = admin ? summarise(await getSettledLines()) : null;
   const series = buildCumulativeSeries(rows);
 
   const tierBreakdown = TIER_ORDER.map((tier) => {
@@ -70,7 +77,7 @@ export default async function TrackingPage() {
         <StatTile label="Total picks" value={String(rows.length)} subtitle={`${summary.wins}-${summary.losses}`} />
         <StatTile label="Hit rate" value={`${summary.hitRatePct.toFixed(1)}%`} progressPct={summary.hitRatePct} />
         <StatTile label="ROI (staked)" value={`${summary.roiPct >= 0 ? '+' : ''}${summary.roiPct.toFixed(1)}%`} tone={summary.roiPct >= 0 ? 'accent' : 'loss'} />
-        <StatTile label="Avg CLV" value={`${summary.avgClvPct >= 0 ? '+' : ''}${summary.avgClvPct.toFixed(1)}%`} tone={summary.avgClvPct >= 0 ? 'accent' : 'loss'} />
+        <StatTile label="Pushes" value={String(rows.filter((r) => r.result === 'push').length)} subtitle="stake returned" />
         <StatTile
           label="Bankroll"
           value={`${summary.cumulativeUnits >= 0 ? '+' : ''}${summary.cumulativeUnits.toFixed(1)}u`}
@@ -86,7 +93,7 @@ export default async function TrackingPage() {
 
       <Reveal className="mt-10" delay={0.1}>
         <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Tier breakdown</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3">
           {tierBreakdown.map((t) => (
             <div key={t.tier} className="border border-hair bg-elevated p-4 transition-colors hover:border-strong">
               <TierBadge tier={t.tier} />
@@ -112,14 +119,13 @@ export default async function TrackingPage() {
         </div>
       </Reveal>
 
+      {detail ? <CalibrationPanel summary={detail} /> : null}
+
       <Reveal className="mt-10" delay={0.1}>
         <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Settlement ledger</h2>
         <TrackingLedger rows={rows} />
       </Reveal>
 
-      <p className="mt-8 text-[11px] text-ink-muted">
-        Positive CLV on {summary.positiveClvRatePct.toFixed(1)}% of settled picks (target: 55%+ over 20+ picks)
-      </p>
     </AppShell>
   );
 }
