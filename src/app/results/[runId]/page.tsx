@@ -58,7 +58,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
   return (
     <AppShell>
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="font-serif text-[28px] text-ink">
+        <h1 className="font-serif text-[28px] leading-snug text-ink">
           The <span className="italic text-accent">picks</span>
         </h1>
         <span className="text-[13px] text-ink-muted">
@@ -75,7 +75,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
         <StatTile label="AI cost" value={`$${run.costUsd.toFixed(2)}`} subtitle="estimate" />
       </div>
 
-      <section className="mt-10" aria-labelledby="bets">
+      <section className="mt-8" aria-labelledby="bets">
         <h2 id="bets" className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">
           BET - best final probability first
         </h2>
@@ -93,7 +93,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
       </section>
 
       {skips.length > 0 ? (
-        <section className="mt-10" aria-labelledby="skips">
+        <section className="mt-8" aria-labelledby="skips">
           <h2 id="skips" className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">
             SKIP - and why
           </h2>
@@ -110,7 +110,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
         </section>
       ) : null}
 
-      <section className="mt-10" aria-labelledby="all">
+      <section className="mt-8" aria-labelledby="all">
         <h2 id="all" className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">
           Every match - open for the research, soft factors and top lines
         </h2>
@@ -198,7 +198,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
       </section>
 
       {notes.length > 0 ? (
-        <section className="mt-10" aria-labelledby="notes">
+        <section className="mt-8" aria-labelledby="notes">
           <h2 id="notes" className="mb-3 text-[11px] uppercase tracking-wide text-warning">
             What was missing in this run
           </h2>

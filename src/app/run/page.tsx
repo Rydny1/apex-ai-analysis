@@ -58,7 +58,7 @@ async function AdminRunView() {
         <StatTile label="Lines settled" value={String(record.settledLines)} subtitle="goals markets" />
       </div>
 
-      <div className="mt-10">
+      <div className="mt-8">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-[11px] uppercase tracking-wide text-ink-muted">{run ? 'Latest run - ' + rigaDateTime(run.startedAt) + ' Riga' : 'No run yet'}</h2>
           {run ? (
@@ -162,7 +162,7 @@ async function GuestRunView() {
         <StatTile label="Sample picks" value={String(picks.length)} subtitle="this run" />
       </div>
 
-      <div className="mt-10">
+      <div className="mt-8">
         <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Sample run picks</h2>
         <PicksTable picks={picks} />
       </div>

@@ -24,7 +24,7 @@ export default async function LadderPage({ params }: { params: Promise<{ runId: 
       <Link href={`/results/${runId}`} className="inline-flex min-h-[44px] items-center text-[13px] text-ink-muted hover:text-ink">
         Back to the run
       </Link>
-      <h1 className="font-serif text-[28px] text-ink">
+      <h1 className="font-serif text-[28px] leading-snug text-ink">
         {match.home_team as string} v {match.away_team as string}
       </h1>
       <p className="mt-1 text-[13px] text-ink-muted">

@@ -22,7 +22,7 @@ function CalRow({ b }: { b: CalibrationBucket }) {
 
 export function CalibrationPanel({ summary }: { summary: TrackSummary }) {
   return (
-    <section className="mt-10" aria-labelledby="calibration">
+    <section className="mt-8" aria-labelledby="calibration">
       <h2 id="calibration" className="mb-1 text-[11px] uppercase tracking-wide text-ink-muted">
         Calibration - every shown line, picked or not
       </h2>

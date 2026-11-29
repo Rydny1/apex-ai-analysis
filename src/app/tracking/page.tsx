@@ -54,7 +54,7 @@ export default async function TrackingPage() {
 
   return (
     <AppShell>
-      <h1 className="font-serif text-[28px] text-ink">
+      <h1 className="font-serif text-[28px] leading-snug text-ink">
         The <span className="italic text-accent">track record</span>
       </h1>
       <p className="mt-2 max-w-xl text-[13px] text-ink-secondary">
@@ -86,12 +86,12 @@ export default async function TrackingPage() {
         />
       </Reveal>
 
-      <Reveal className="mt-10" delay={0.1}>
+      <Reveal className="mt-8" delay={0.1}>
         <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Cumulative units</h2>
         <TrackRecordChart points={series} />
       </Reveal>
 
-      <Reveal className="mt-10" delay={0.1}>
+      <Reveal className="mt-8" delay={0.1}>
         <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Tier breakdown</h2>
         <div className="grid grid-cols-2 gap-3">
           {tierBreakdown.map((t) => (
@@ -121,7 +121,7 @@ export default async function TrackingPage() {
 
       {detail ? <CalibrationPanel summary={detail} /> : null}
 
-      <Reveal className="mt-10" delay={0.1}>
+      <Reveal className="mt-8" delay={0.1}>
         <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Settlement ledger</h2>
         <TrackingLedger rows={rows} />
       </Reveal>

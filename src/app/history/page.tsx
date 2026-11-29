@@ -14,7 +14,7 @@ export default async function HistoryPage() {
 
   return (
     <AppShell>
-      <h1 className="font-serif text-[28px] text-ink">
+      <h1 className="font-serif text-[28px] leading-snug text-ink">
         Past <span className="italic text-accent">runs</span>
       </h1>
 

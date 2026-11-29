@@ -33,7 +33,7 @@ export default function AboutPage() {
       </header>
       <div className="neon-rule" aria-hidden="true" />
 
-      <main className="mx-auto max-w-2xl px-6 pb-24 pt-16">
+      <main className="mx-auto max-w-2xl px-6 pb-16 pt-12">
         <Reveal>
           <h1 className="font-serif text-[37px] leading-tight text-ink">
             Why a 90% pick can still <span className="italic text-accent">lose you money</span>
@@ -55,9 +55,9 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <section className="mt-14">
+          <section className="mt-8">
             <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">How a run works</p>
-            <h2 className="mt-3 font-serif text-[28px] text-ink">Code does the maths. AI does the reading.</h2>
+            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">Code does the maths. AI does the reading.</h2>
             <p className="mt-4 text-[16px] leading-relaxed text-ink-secondary">
               No language model ever produces a probability. Tested code computes every number. The models read the news and judge what numbers cannot see,
               and every reply is checked against a schema before it is used. Seven stages, in order:
@@ -77,9 +77,9 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <section className="mt-14">
+          <section className="mt-8">
             <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">The numbers</p>
-            <h2 className="mt-3 font-serif text-[28px] text-ink">Blend, tier, break-even</h2>
+            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">Blend, tier, break-even</h2>
             <div className="mt-4 space-y-5 text-[16px] leading-relaxed text-ink-secondary">
               <p>
                 Where a bookmaker price exists, the final probability is{' '}
@@ -100,9 +100,9 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <section className="mt-14">
+          <section className="mt-8">
             <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">What it will not do</p>
-            <h2 className="mt-3 font-serif text-[28px] text-ink">The limits, stated plainly</h2>
+            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">The limits, stated plainly</h2>
             <ul className="mt-4 space-y-3 text-[16px] leading-relaxed text-ink-secondary">
               <li className="flex gap-3">
                 <span className="text-accent" aria-hidden="true">
@@ -127,9 +127,9 @@ export default function AboutPage() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <section className="mt-14">
+          <section className="mt-8">
             <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">The build</p>
-            <h2 className="mt-3 font-serif text-[28px] text-ink">Where it runs</h2>
+            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">Where it runs</h2>
             <p className="mt-4 text-[16px] leading-relaxed text-ink-secondary">
               The engine is a Node script that GitHub Actions runs every Tuesday and Friday, and on demand from the Run page. Results are stored in Supabase with
               row-level security on every table. The site is Next.js on Vercel, the email goes out through Resend, and a daily job settles finished matches from

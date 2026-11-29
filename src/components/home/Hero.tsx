@@ -43,13 +43,13 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
   }, [reducedMotion]);
 
   return (
-    <div ref={heroRef} className="relative overflow-hidden bg-canvas pt-32">
+    <div ref={heroRef} className="relative overflow-hidden bg-canvas pt-24">
       {/* Grid lines behind everything. */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.4]"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(190,235,200,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(190,235,200,0.05) 1px, transparent 1px)',
+            'linear-gradient(rgba(210,235,215,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(210,235,215,0.07) 1px, transparent 1px)',
           backgroundSize: '64px 64px',
         }}
         aria-hidden="true"
@@ -71,7 +71,7 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
         />
       ))}
 
-      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-20 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-6 pb-12 sm:px-8">
         <motion.div
           initial={reducedMotion ? undefined : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}

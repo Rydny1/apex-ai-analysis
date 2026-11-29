@@ -68,11 +68,11 @@ export default async function HomePage() {
 
       <HowItWorks />
 
-      <section id="track-record" className="border-t border-hair bg-canvas px-6 py-24 sm:px-8 sm:py-40">
+      <section id="track-record" className="border-t border-hair bg-canvas px-6 py-24 sm:px-8 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <Reveal>
             <p className="text-[11px] uppercase tracking-wide text-ink-muted">The track record</p>
-            <h2 className="mt-3 font-serif text-[37px] text-ink">
+            <h2 className="mt-3 font-serif text-[37px] leading-tight text-ink">
               Real picks. Real results. <span className="italic text-accent">No backtest.</span>
             </h2>
             <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-secondary">
@@ -81,7 +81,7 @@ export default async function HomePage() {
             </p>
           </Reveal>
 
-          <div className="mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+          <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <Reveal delay={0.05}>
               <TrackRecordChart points={series} />
             </Reveal>
@@ -97,7 +97,7 @@ export default async function HomePage() {
           </div>
 
           {last5.length > 0 ? (
-            <Reveal delay={0.1} className="mt-10">
+            <Reveal delay={0.1} className="mt-8">
               <p className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Last 5 settled</p>
               <div className="divide-y divide-hair overflow-hidden rounded-lg border border-hair">
                 {last5.map((r) => {
@@ -151,7 +151,7 @@ function HowItWorks() {
   ];
 
   return (
-    <section id="how-it-works" className="border-t border-hair bg-elevated px-6 py-24 sm:px-8 sm:py-40">
+    <section id="how-it-works" className="border-t border-hair bg-elevated px-6 py-24 sm:px-8 sm:py-20">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="text-[11px] uppercase tracking-wide text-ink-muted">How it works</p>
@@ -159,7 +159,7 @@ function HowItWorks() {
             Code does the maths. <span className="italic text-accent">AI does the reading.</span>
           </h2>
         </Reveal>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
           {stages.map((stage, i) => (
             <Reveal key={stage.number} delay={i * 0.08}>
               <div className="h-full rounded-lg border border-hair bg-canvas p-6 transition-colors duration-300 hover:border-neon-line">
@@ -177,8 +177,8 @@ function HowItWorks() {
 
 function AboutBuild() {
   return (
-    <section id="build" className="border-t border-hair bg-canvas px-6 py-24 sm:px-8 sm:py-40">
-      <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-2">
+    <section id="build" className="border-t border-hair bg-canvas px-6 py-24 sm:px-8 sm:py-20">
+      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
         <Reveal>
           <p className="text-[11px] uppercase tracking-wide text-ink-muted">The problem</p>
           <p className="mt-4 font-serif text-[21px] italic leading-snug text-ink">
@@ -222,7 +222,7 @@ function AboutBuild() {
 
 function HomeFooter() {
   return (
-    <footer className="border-t border-hair bg-canvas px-6 py-16 sm:px-8">
+    <footer className="border-t border-hair bg-canvas px-6 py-12 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 sm:grid-cols-3">
           <div>
@@ -252,7 +252,7 @@ function HomeFooter() {
             </Link>
           </div>
         </div>
-        <p className="mt-12 text-[11px] text-ink-muted">
+        <p className="mt-8 text-[11px] text-ink-muted">
           APEX is a personal project by Rydny, built in Riga in 2026. It publishes model estimates, not guarantees, and it is not financial advice.
         </p>
       </div>
