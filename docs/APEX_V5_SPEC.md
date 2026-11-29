@@ -71,8 +71,14 @@ are split:
 - **Brain = Gemini, best free model first.** Tested on the free key 2026-11-29:
   `gemini-4-hydrogen` OK, `gemini-3.5-flash` OK, `gemini-3.8-flash` overloaded at test time,
   `gemini-4-carbon` / `gemini-3.1-pro-preview` / `gemini-pro-latest` blocked (429, not free).
-  Model chain in config: `gemini-4-hydrogen` -> `gemini-3.8-flash` -> `gemini-3.5-flash`. On 429
-  or 503, wait and retry once, then fall to the next model. Never stop the run.
+  Model chain in config: `gemini-4-hydrogen` -> `gemini-3.8-flash` -> `gemini-3.5-flash`.
+- **Retry rules (UPDATED 2026-11-29).** Treat the two errors differently:
+  - **503 overloaded** (temporary): retry after 30s, then after 2 min. Still failing = fall to
+    the next model for that match. No queue, no 10-minute wait.
+  - **429 quota used up** (will not clear soon): do not wait. Fall to the next model straight away
+    and use it for the rest of the run.
+  - Label every match with the model that actually did its research, so tracking can compare them.
+  - GitHub job `timeout-minutes` stays at 60.
 - Gemini gets the Tavily page text and extracts the structured JSON below. It must only use
   numbers that appear in the given pages, with the source URL per row.
 - Search provider and model are swappable in one place (`lib/research/`), so Google Search can be

@@ -42,9 +42,15 @@ export const config = {
   },
   gemini: {
     apiKey: env('GEMINI_API_KEY'),
-    // Verified live against the model list. Override with GEMINI_MODEL_RESEARCH.
-    modelResearch: env('GEMINI_MODEL_RESEARCH') || 'gemini-3.5-flash',
+    // Free tier, no Google Search grounding (429). Best free model first; on 429/503 wait,
+    // retry once, then fall to the next. GEMINI_MODEL_RESEARCH pins a single model.
+    models: env('GEMINI_MODEL_RESEARCH') ? [env('GEMINI_MODEL_RESEARCH')] : ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash'],
     baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+  },
+  // Search half of S3 (the pages Gemini reads). Swappable: nothing else imports this.
+  tavily: {
+    apiKey: env('TAVILY_API_KEY'),
+    baseUrl: 'https://api.tavily.com',
   },
   footballDataOrg: {
     apiKey: env('FOOTBALL_DATA_ORG_KEY'),
@@ -104,10 +110,11 @@ export const config = {
     tierT1: 0.8,
     tierT2: 0.6,
     lineMoveFlagPct: 5,
-    verdictTopMatches: 15, // Claude call B only for the top N matches by best-line probability
+    verdictTopMatches: 10, // Claude verdict only for the top N matches by best-line probability; the rest get a code verdict
+    researchTopMatches: 15, // Tavily + Gemini research only for the top N matches (ranked by the API-data-only model)
     researchCacheHours: 12,
     // Per-run cost guards (section 8 of the spec)
-    caps: { geminiCalls: 60, claudeCalls: 50, hardStopUsd: 1.5 },
+    caps: { geminiCalls: 60, claudeCalls: 15, tavilyCredits: 120, hardStopUsd: 1.5 },
   },
   // Legacy v4 knobs: still read by /api/run and /run until phases 2-3 rewrite them.
   limits: {

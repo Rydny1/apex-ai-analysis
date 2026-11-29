@@ -40,6 +40,9 @@ export interface ResearchResult {
   publicBetting: string | null;
   sources: string[];
   droppedRows: number; // rows the cleaner removed (wrong season, impossible values, duplicates)
+  soft?: SoftFactors | null; // soft-factor scores Gemini gave in the same call (null = unusable)
+  tavilyCredits?: number;
+  model?: string | null; // which Gemini model did this match's research
 }
 
 export interface FixtureInfo {

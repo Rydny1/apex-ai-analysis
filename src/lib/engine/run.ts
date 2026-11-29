@@ -4,7 +4,7 @@
 //   S1 scan      football-data.org fixtures for the 10 leagues
 //   S2 odds      the-odds-api, one call per league, fuzzy-matched to fixtures
 //   S3 research  Gemini + Google Search, one grounded call per match
-//   S5A          Claude soft factors
+//   S5A          soft factors (Gemini, inside S3; Claude only as a fallback)
 //   S4 + S6      stat models and the market ladder (code)
 //   S5B          Claude verdict for the top matches
 //   S7           persist everything
@@ -21,10 +21,11 @@ import type { FixtureInfo, LadderLine, ResearchResult, SoftFactors, StatRow, Ver
 import { softFactorsDataBlock, verdictDataBlock } from './evidence';
 import { blendLines, detectLineMove, generateLadder, pickBest } from './ladder';
 import { emptyLlmCost, estimateClaudeUsd, getSoftFactors, getVerdict, type LlmCost } from './llm';
-import { estimateGeminiUsd, researchMatch, smokeTestGemini, type GeminiCost } from './research';
+import { estimateGeminiUsd, researchMatch, smokeTestResearch, type GeminiCost } from './research';
 import { buildMatchModel, poolBaselines, shiftsFromSoftFactors, type LeagueBaselines, type MatchModel } from './stat-model';
 import { STAT_KEYS } from './apex-types';
 import { computeWindow } from './window';
+import { autoVerdict } from './verdicts';
 
 export interface RunOptions {
   trigger: 'cron' | 'manual';
@@ -204,66 +205,111 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
       for (const u of unmatched) log(`  unmatched fixture: ${u}`);
     }
 
-    // ---- S3 research ----------------------------------------------------------------------
-    await progress(25, 'S3 researching matches');
+    // ---- league baselines: pooled from the research rows we have, merged with the cache ----------------
     const researchByFixture = new Map<string, ResearchResult>();
+    const buildBaselines = async () => {
+      const out = new Map<string, LeagueBaselines>();
+      for (const code of new Set(selected.map((f) => f.leagueCode))) {
+        const rows: StatRow[] = [];
+        for (const f of selected) {
+          if (f.leagueCode !== code) continue;
+          const r = researchByFixture.get(f.fixtureId);
+          if (r) rows.push(...r.homeRows, ...r.awayRows);
+        }
+        const tables = tablesByLeague.get(code);
+        const pooled = poolBaselines(rows, tables ? { home: tables.home, away: tables.away } : null);
+        const cacheKey = `apex:baseline:${code}`;
+        const stored = await getCached<LeagueBaselines>(cacheKey);
+        if (stored) {
+          for (const stat of STAT_KEYS) if (stored[stat] && stored[stat].n > pooled[stat].n && stat !== 'goals') pooled[stat] = stored[stat];
+        }
+        await setCached(cacheKey, pooled, CACHE_TTL_SECONDS.baselines);
+        out.set(code, pooled);
+      }
+      return out;
+    };
+    let baselinesByLeague = await buildBaselines();
+
+    const analyseFixture = (fixture: FixtureInfo, extra: { research: ResearchResult | null; soft: SoftFactors | null; previous: Map<string, number>; quotes?: NormQuote[] | null }): MatchReport => {
+      const tables = tablesByLeague.get(fixture.leagueCode);
+      const homeRow: StandingRow | undefined = tables?.total.find((r) => r.team.id === fixture.home.id);
+      const awayRow: StandingRow | undefined = tables?.total.find((r) => r.team.id === fixture.away.id);
+      return analyse({
+        fixture,
+        homeRow,
+        awayRow,
+        tables,
+        research: extra.research,
+        soft: extra.soft,
+        baselines: baselinesByLeague.get(fixture.leagueCode)!,
+        quotes: extra.quotes === undefined ? (quotesByFixture.get(fixture.fixtureId) ?? null) : extra.quotes,
+        oddsEventId: eventByFixture.get(fixture.fixtureId)?.event.id ?? null,
+        previousOdds: extra.previous,
+        aiOn: options.ai,
+        researchOn: options.research,
+      });
+    };
+
+    // ---- S3 research: only the top matches, ranked by the API-data-only model first -------------------------
+    await progress(25, 'S3 researching matches');
+    let tavilyCredits = 0;
+    const researchTargets = new Set<string>();
+    const geminiUsage = { inputTokens: 0, outputTokens: 0, models: new Set<string>() };
     if (options.research) {
-      const smoke = await smokeTestGemini();
+      const smoke = await smokeTestResearch();
       calls.gemini += 1;
       if (!smoke.ok) {
-        notes.push(`research off: Gemini smoke test failed (${smoke.detail})`);
-        log(`  Gemini smoke test FAILED: ${smoke.detail}`);
+        notes.push(`research off: ${smoke.detail}`);
+        log(`  research smoke test FAILED: ${smoke.detail}`);
       } else {
-        log(`  Gemini smoke test ok: ${smoke.detail}`);
+        log(`  research smoke test ok: ${smoke.detail}`);
+        const prelim = selected
+          .map((fixture) => ({ fixture, best: analyseFixture(fixture, { research: null, soft: null, previous: new Map() }).best }))
+          .filter((x) => x.best)
+          .sort((a, b) => b.best!.pFinal - a.best!.pFinal)
+          .slice(0, config.engine.researchTopMatches);
+        for (const p of prelim) researchTargets.add(p.fixture.fixtureId);
+        log(`  researching the top ${prelim.length} of ${selected.length} matches (the rest run on API data, labelled no research)`);
         const today = new Date();
         let researchFailures = 0;
-        await mapLimit(selected, 4, async (fixture) => {
+        await mapLimit(prelim, 3, async ({ fixture }) => {
           const cacheKey = `apex:research:${fixture.fixtureId}`;
           const hit = await getCached<ResearchResult>(cacheKey);
           if (hit) {
             researchByFixture.set(fixture.fixtureId, hit);
             return;
           }
-          if (calls.gemini >= config.engine.caps.geminiCalls || overBudget()) return;
+          if (calls.gemini >= config.engine.caps.geminiCalls || tavilyCredits + 4 > config.engine.caps.tavilyCredits) return;
           calls.gemini += 1;
           try {
-            const { result, cost } = await researchMatch(fixture, today);
+            const { result, cost } = await researchMatch(fixture, today, smoke.model ?? undefined);
+            tavilyCredits += cost.tavilyCredits;
+            geminiUsage.inputTokens += cost.inputTokens;
+            geminiUsage.outputTokens += cost.outputTokens;
+            if (cost.model) geminiUsage.models.add(cost.model);
             costs.gemini += estimateGeminiUsd(cost);
             researchByFixture.set(fixture.fixtureId, result);
             await setCached(cacheKey, result, config.engine.researchCacheHours * 3600);
           } catch (error) {
             researchFailures += 1;
             const cost = (error as { cost?: GeminiCost }).cost;
-            if (cost) costs.gemini += estimateGeminiUsd(cost);
+            if (cost) {
+              tavilyCredits += cost.tavilyCredits;
+              geminiUsage.inputTokens += cost.inputTokens;
+              geminiUsage.outputTokens += cost.outputTokens;
+            }
             log(`  research failed for ${fixture.home.name} vs ${fixture.away.name}: ${error instanceof Error ? error.message : error}`);
           }
         });
-        if (researchFailures > 0) notes.push(`${researchFailures} matches have no research (Gemini call failed)`);
+        if (researchFailures > 0) notes.push(`${researchFailures} researched matches have no research (Tavily or Gemini failed)`);
         if (calls.gemini >= config.engine.caps.geminiCalls) notes.push('Gemini call cap reached - the rest run without research');
+        if (tavilyCredits + 4 > config.engine.caps.tavilyCredits) notes.push(`Tavily credit cap (${config.engine.caps.tavilyCredits}) reached - the rest run without research`);
+        log(`  research done: ${researchByFixture.size} matches, ${tavilyCredits} Tavily credits, models ${[...geminiUsage.models].join(', ') || 'none'}`);
       }
     } else {
       notes.push('research skipped (--no-research)');
     }
-
-    // ---- league baselines (pooled from this run's research, merged with cache) ----------------------
-    const baselinesByLeague = new Map<string, LeagueBaselines>();
-    for (const code of new Set(selected.map((f) => f.leagueCode))) {
-      const rows: StatRow[] = [];
-      for (const f of selected) {
-        if (f.leagueCode !== code) continue;
-        const r = researchByFixture.get(f.fixtureId);
-        if (r) rows.push(...r.homeRows, ...r.awayRows);
-      }
-      const tables = tablesByLeague.get(code);
-      const pooled = poolBaselines(rows, tables ? { home: tables.home, away: tables.away } : null);
-      const cacheKey = `apex:baseline:${code}`;
-      const stored = await getCached<LeagueBaselines>(cacheKey);
-      if (stored) {
-        for (const stat of STAT_KEYS) if (stored[stat] && stored[stat].n > pooled[stat].n && stat !== 'goals') pooled[stat] = stored[stat];
-      }
-      await setCached(cacheKey, pooled, CACHE_TTL_SECONDS.baselines);
-      baselinesByLeague.set(code, pooled);
-    }
+    baselinesByLeague = await buildBaselines();
 
     // ---- previous odds snapshots (line movement) ------------------------------------------------------
     const previousOdds = new Map<string, number>();
@@ -280,14 +326,18 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
       }
     }
 
-    // ---- per match: S5A soft factors -> S4 model -> S6 ladder ---------------------------------------------
+    // ---- S5A soft factors: Gemini scored them inside the S3 call; Claude only fills a gap ----------------
     await progress(45, 'S5A soft factors');
     const softByFixture = new Map<string, SoftFactors>();
-    const claudeReserve = config.engine.verdictTopMatches;
+    for (const [fixtureId, r] of researchByFixture) if (r.soft) softByFixture.set(fixtureId, r.soft);
+    const geminiSoft = softByFixture.size;
     if (options.ai) {
-      const withResearch = selected.filter((f) => researchByFixture.has(f.fixtureId));
-      await mapLimit(withResearch, 4, async (fixture) => {
-        if (calls.claude >= config.engine.caps.claudeCalls - claudeReserve || overBudget()) return;
+      // a researched match with no Gemini read (every model failed, or the reply had no usable scores)
+      const gaps = selected.filter((f) => researchTargets.has(f.fixtureId) && !softByFixture.has(f.fixtureId));
+      // keep the verdict calls' share of the Claude cap untouched
+      const fallbackBudget = Math.max(0, config.engine.caps.claudeCalls - config.engine.verdictTopMatches);
+      await mapLimit(gaps.slice(0, fallbackBudget), 3, async (fixture) => {
+        if (calls.claude >= fallbackBudget || overBudget()) return;
         const tables = tablesByLeague.get(fixture.leagueCode);
         const homeRow = tables?.total.find((r) => r.team.id === fixture.home.id);
         const awayRow = tables?.total.find((r) => r.team.id === fixture.away.id);
@@ -303,11 +353,13 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
             volatility: out.volatility,
           });
         } catch (error) {
-          log(`  soft factors failed for ${fixture.home.name} vs ${fixture.away.name}: ${error instanceof Error ? error.message : error}`);
+          log(`  soft factors (Claude fallback) failed for ${fixture.home.name} vs ${fixture.away.name}: ${error instanceof Error ? error.message : error}`);
         }
         costs.claude = estimateClaudeUsd(claudeCost);
       });
-      if (withResearch.length > softByFixture.size) notes.push(`${withResearch.length - softByFixture.size} matches have no soft-factor read`);
+      const filled = softByFixture.size - geminiSoft;
+      if (gaps.length > 0) notes.push(`${gaps.length} researched matches had no Gemini soft-factor read; Claude filled ${filled}`);
+      log(`  soft factors: ${geminiSoft} from Gemini, ${filled} from the Claude fallback`);
     } else {
       notes.push('AI skipped (--no-ai)');
     }
@@ -359,7 +411,13 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
     // ---- S5B verdict for the top matches ------------------------------------------------------------------------
     await progress(80, 'S5B verdicts');
     reports.sort((a, b) => (b.best?.pFinal ?? 0) - (a.best?.pFinal ?? 0));
-    const verdictTargets = reports.filter((r) => r.best).slice(0, config.engine.verdictTopMatches);
+    const withBest = reports.filter((r) => r.best);
+    const verdictTargets = withBest.slice(0, config.engine.verdictTopMatches);
+    // matches below the Claude top N get a rule-made verdict, labelled so it is never mistaken for a judgment
+    for (const r of withBest.slice(config.engine.verdictTopMatches)) {
+      r.verdict = autoVerdict(r);
+      r.labels.push('auto verdict');
+    }
     await mapLimit(verdictTargets, 4, async (r) => {
       const code = codeVerdict(r.top);
       if (!options.ai || calls.claude >= config.engine.caps.claudeCalls || overBudget()) {
@@ -413,7 +471,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
           odds_credits_left: oddsCreditsLeft,
           progress_pct: 100,
           progress_stage: 'Done',
-          summary: { counts, notes, calls, window: { from: window.from.toISOString(), to: window.to.toISOString() } },
+          summary: { counts, notes, calls, usage: { claude: { ...claudeCost, usd: costs.claude, model: config.anthropic.model }, gemini: { inputTokens: geminiUsage.inputTokens, outputTokens: geminiUsage.outputTokens, models: [...geminiUsage.models], usd: costs.gemini }, tavilyCredits, oddsCredits: { base: baseSpent, extras: extraSpent, left: oddsCreditsLeft } }, window: { from: window.from.toISOString(), to: window.to.toISOString() } },
         })
         .eq('id', runId);
     }

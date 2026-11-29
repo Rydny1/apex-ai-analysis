@@ -1,6 +1,7 @@
-// The one place the pipeline talks to Claude. Two calls per match:
-//   A  soft factors  (before the ladder)  -> scores that code turns into capped shifts
-//   B  verdict       (after the ladder)   -> BET or SKIP, stake, reasons
+// The one place the pipeline talks to Claude.
+//   verdict       (after the ladder) -> BET or SKIP, stake, reasons. Top 10 matches only, max_tokens 600.
+//   soft factors  FALLBACK ONLY: Gemini scores them inside the S3 research call; Claude is asked
+//                 for a match only when every Gemini model failed for it.
 // Structured output via forced tool use, validated with Zod. A bad reply is retried
 // once, then the caller falls back to a labelled code default. Nothing here throws
 // out of a run.
@@ -76,13 +77,13 @@ function toInputSchema(schema: z.ZodType): Anthropic.Tool['input_schema'] {
 
 // --- call helper ---------------------------------------------------------------------------
 
-async function callTool<T>(userPrompt: string, toolName: string, schema: z.ZodType<T>, cost: LlmCost): Promise<T> {
+async function callTool<T>(userPrompt: string, toolName: string, schema: z.ZodType<T>, cost: LlmCost, maxTokens: number): Promise<T> {
   let lastError: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const response = await getClient().messages.create({
         model: config.anthropic.model,
-        max_tokens: 1500,
+        max_tokens: maxTokens,
         system: [{ type: 'text', text: APEX_RULES_BLOCK, cache_control: { type: 'ephemeral' } }],
         // this model rejects forced tool_choice, so ask for the tool in the prompt and
         // let the zod parse + one retry catch a reply that skips it
@@ -109,9 +110,9 @@ export type SoftFactorsOutput = z.infer<typeof softFactorsSchema>;
 export type VerdictOutput = z.infer<typeof verdictSchema>;
 
 export function getSoftFactors(dataBlock: string, cost: LlmCost): Promise<SoftFactorsOutput> {
-  return callTool(buildSoftFactorsPrompt(dataBlock), 'submit_soft_factors', softFactorsSchema, cost);
+  return callTool(buildSoftFactorsPrompt(dataBlock), 'submit_soft_factors', softFactorsSchema, cost, 1200);
 }
 
 export function getVerdict(dataBlock: string, cost: LlmCost): Promise<VerdictOutput> {
-  return callTool(buildVerdictPrompt(dataBlock), 'submit_verdict', verdictSchema, cost);
+  return callTool(buildVerdictPrompt(dataBlock), 'submit_verdict', verdictSchema, cost, 600);
 }
