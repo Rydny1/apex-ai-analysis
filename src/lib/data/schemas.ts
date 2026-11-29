@@ -55,13 +55,14 @@ export const footballDataOrgStandingsResponseSchema = z
 // --- the-odds-api (v4) ----------------------------------------------------------
 
 export const oddsApiOutcomeSchema = z.object({
-  name: z.string(), // team name, "Over"/"Under", etc.
+  name: z.string(), // team name, "Over"/"Under", "Yes"/"No", etc.
   price: z.number(), // decimal odds
   point: z.number().optional(), // the line, for totals/spreads
+  description: z.string().optional(), // team name on team totals, etc.
 });
 
 export const oddsApiMarketSchema = z.object({
-  key: z.enum(['h2h', 'totals', 'spreads']),
+  key: z.string(), // h2h, totals, spreads, btts, team_totals, alternate_totals_corners, ...
   outcomes: z.array(oddsApiOutcomeSchema),
 });
 

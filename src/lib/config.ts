@@ -1,80 +1,110 @@
 // Single source of truth for env-derived config. No other file reads these
 // process.env keys directly, and no model id or base URL is hardcoded elsewhere.
+//
+// Every env value is trimmed: a stray space in .env.local (the odds key had one)
+// turns a valid key into a 401 that looks like a dead account.
+
+function env(name: string): string {
+  return (process.env[name] ?? '').trim();
+}
 
 function required(name: string): string {
-  const value = process.env[name];
+  const value = env(name);
   if (!value) throw new Error(`Missing required env var: ${name}`);
   return value;
 }
 
+export interface LeagueConfig {
+  code: string; // football-data.org competition code
+  name: string;
+  oddsKey: string; // the-odds-api sport key (all verified live against GET /v4/sports)
+}
+
+// The 10 leagues the runner scans. Order = scan order.
+const LEAGUES: LeagueConfig[] = [
+  { code: 'PL', name: 'Premier League', oddsKey: 'soccer_epl' },
+  { code: 'PD', name: 'La Liga', oddsKey: 'soccer_spain_la_liga' },
+  { code: 'SA', name: 'Serie A', oddsKey: 'soccer_italy_serie_a' },
+  { code: 'BL1', name: 'Bundesliga', oddsKey: 'soccer_germany_bundesliga' },
+  { code: 'FL1', name: 'Ligue 1', oddsKey: 'soccer_france_ligue_one' },
+  { code: 'CL', name: 'Champions League', oddsKey: 'soccer_uefa_champs_league' },
+  { code: 'DED', name: 'Eredivisie', oddsKey: 'soccer_netherlands_eredivisie' },
+  { code: 'PPL', name: 'Primeira Liga', oddsKey: 'soccer_portugal_primeira_liga' },
+  { code: 'ELC', name: 'Championship', oddsKey: 'soccer_efl_champ' },
+  { code: 'BSA', name: 'Brasileirao Serie A', oddsKey: 'soccer_brazil_campeonato' },
+];
+
 export const config = {
   anthropic: {
-    apiKey: process.env.ANTHROPIC_API_KEY ?? '',
-    // Sonnet class is the default per the build brief. Opus class is an optional
-    // escalation only, never the default call.
-    modelDefault: process.env.ANTHROPIC_MODEL_DEFAULT ?? 'claude-sonnet-5',
-    modelEscalation: process.env.ANTHROPIC_MODEL_ESCALATION ?? 'claude-opus-5',
+    apiKey: env('ANTHROPIC_API_KEY'),
+    // Verified live against GET /v1/models. Override with ANTHROPIC_MODEL.
+    model: env('ANTHROPIC_MODEL') || 'claude-sonnet-5-5',
   },
-  // API-Football's client was removed entirely - its free plan has no access
-  // to any current season, on any endpoint (verified live), so it can never
-  // return real data for this app regardless of key or code. football-data.org
-  // is now the sole live data source.
+  gemini: {
+    apiKey: env('GEMINI_API_KEY'),
+    // Verified live against the model list. Override with GEMINI_MODEL_RESEARCH.
+    modelResearch: env('GEMINI_MODEL_RESEARCH') || 'gemini-3.5-flash',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta',
+  },
   footballDataOrg: {
-    apiKey: process.env.FOOTBALL_DATA_ORG_KEY ?? '',
+    apiKey: env('FOOTBALL_DATA_ORG_KEY'),
     baseUrl: 'https://api.football-data.org/v4',
     // 10 req/min on the free tier.
     requestsPerMinute: 10,
   },
   oddsApi: {
-    apiKey: process.env.ODDS_API_KEY ?? '',
+    apiKey: env('ODDS_API_KEY'),
     baseUrl: 'https://api.the-odds-api.com/v4',
-    // 500 credits/month on the free tier (AUDIT.md item 1/8).
-    monthlyCreditBudget: 480,
+    monthlyCreditBudget: 500,
+    // Extra markets (/events/{id}/odds) only while the month forecast stays under this.
+    extraMarketsForecastCeiling: 450,
+    regions: 'eu',
+    baseMarkets: 'h2h,totals,spreads',
+    creditsPerBaseCall: 3, // 3 markets x 1 region
+  },
+  resend: {
+    apiKey: env('RESEND_API_KEY'),
+    emailTo: env('APEX_EMAIL_TO'),
   },
   owner: {
-    email: process.env.APEX_OWNER_EMAIL ?? '',
+    email: env('APEX_OWNER_EMAIL'),
   },
-  // The single account allowed to trigger real (costed) Anthropic runs. Every
-  // other signed-in account is a guest and sees demo data - see
-  // /api/auth/sync-profile and lib/auth-role.ts.
+  // The single account allowed to trigger real runs. Every other signed-in
+  // account is a guest and sees demo data - see lib/auth-role.ts.
   admin: {
-    email: process.env.ADMIN_EMAIL ?? '',
+    email: env('ADMIN_EMAIL'),
   },
   supabase: {
-    url: process.env.NEXT_PUBLIC_SUPABASE_URL ?? '',
-    anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? '',
-    serviceKey: process.env.SUPABASE_SERVICE_KEY ?? '',
+    url: env('NEXT_PUBLIC_SUPABASE_URL'),
+    anonKey: env('NEXT_PUBLIC_SUPABASE_ANON_KEY'),
+    serviceKey: env('SUPABASE_SERVICE_KEY'),
   },
-  // Layer 2 in-app cost/rate caps (Layer 1, the console spend cap, is set outside the code).
+  leagues: LEAGUES,
+  // --- v5 engine knobs ------------------------------------------------------
+  engine: {
+    shrinkageK: 5, // lambda = (n*x_team + k*x_league) / (n + k)
+    softFactorCapPct: 12, // max lambda shift per team per stat from soft factors
+    softFactorPctPerPoint: 1.5, // one score point moves a lambda by this many percent
+    // P_final = w * P_apex + (1 - w) * P_bookie. Per market group, tuned by calibration (phase 4).
+    blendWeight: { default: 0.6 } as Record<string, number>,
+    bestLineMinOdds: 1.25, // best line needs odds >= this where odds exist
+    noOddsMaxP: 0.93, // a line with no odds above this is trivial, never "best"
+    tierT1: 0.8,
+    tierT2: 0.6,
+    lineMoveFlagPct: 5,
+    verdictTopMatches: 15, // Claude call B only for the top N matches by best-line probability
+    researchCacheHours: 12,
+    // Per-run cost guards (section 8 of the spec)
+    caps: { geminiCalls: 60, claudeCalls: 50, hardStopUsd: 1.5 },
+  },
+  // Legacy v4 knobs: still read by /api/run and /run until phases 2-3 rewrite them.
   limits: {
     maxRunsPerDay: 2,
     maxRunsPer5Days: 2,
     maxMatchesPerRun: 12,
     perRunCostGuardUsd: 1.5,
-    // Must match /api/run's `maxDuration`. Used to decide when a 'running'
-    // row is stale (its background execution died without ever reaching the
-    // catch block - a hard platform kill, a hung fetch with no timeout) and
-    // should stop blocking new runs, in both the actual enforcement and the
-    // dashboard's own "run in progress" display.
     runMaxDurationSeconds: 300,
     staleRunGraceSeconds: 300,
-  },
-  // Leagues covered, used to build the S1 fixture scan. football-data.org
-  // competition codes - 10 of the 12 on the free plan. World Cup and Euro
-  // Championship excluded: both are once-every-4-years national-team
-  // tournaments, not a weekly domestic schedule this pipeline's "scan the
-  // coming 7 days" model fits.
-  leagues: {
-    UCL: 'CL',
-    BUNDESLIGA: 'BL1',
-    EREDIVISIE: 'DED',
-    BRAZIL_SERIE_A: 'BSA',
-    LA_LIGA: 'PD',
-    LIGUE_1: 'FL1',
-    CHAMPIONSHIP: 'ELC',
-    LIGA_PORTUGAL: 'PPL',
-    SERIE_A: 'SA',
-    PREMIER_LEAGUE: 'PL',
   },
 } as const;
 
