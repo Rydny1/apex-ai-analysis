@@ -69,6 +69,15 @@ export const config = {
     apiKey: env('RESEND_API_KEY'),
     emailTo: env('APEX_EMAIL_TO'),
   },
+  // "Run now" button: dispatches the GitHub workflow. The token is a fine-grained PAT
+  // (Actions: read and write, this repo only) kept in Vercel env, never in client code.
+  github: {
+    dispatchToken: env('GITHUB_DISPATCH_TOKEN'),
+    repo: env('GITHUB_REPO') || 'Rydny1/apex-ai-analysis',
+    workflow: 'apex-run.yml',
+    ref: 'master',
+    manualRunsPerWeek: 2,
+  },
   owner: {
     email: env('APEX_OWNER_EMAIL'),
   },
