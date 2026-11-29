@@ -4,7 +4,7 @@
 // manual-only. Protected by a shared secret so only Vercel's own cron scheduler
 // (or the owner, manually, with the secret) can invoke it.
 import { NextResponse } from 'next/server';
-import { settleFinishedPicks } from '@/lib/engine/settle-picks';
+import { settleFinishedLines } from '@/lib/engine/settle-lines';
 
 export const maxDuration = 60;
 
@@ -14,6 +14,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: 'Unauthorized.' }, { status: 401 });
   }
 
-  const result = await settleFinishedPicks();
+  // bulk settlement runs in GitHub Actions (settle.yml); this call only does a few fixtures so it fits the time limit
+  const result = await settleFinishedLines({ maxFixtures: 6 });
   return NextResponse.json(result);
 }
