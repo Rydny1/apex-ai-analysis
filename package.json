@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "backtest": "tsx backtest/run.ts",
+    "backtest:final": "tsx backtest/final.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.115.0",

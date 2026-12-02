@@ -172,3 +172,18 @@ describe('soft factors and line movement', () => {
     expect(detectLineMove(null, 1.6, 0.65)).toBe(false);
   });
 });
+
+describe('ladder: optional goal grid (used by the backtest)', () => {
+  it('a custom grid drives every goals line; without it nothing changes', () => {
+    const grid = Array.from({ length: 11 }, () => new Array(11).fill(0));
+    grid[2][0] = 1; // the match always ends 2-0
+    const custom = generateLadder(model, 'Arsenal', 'Chelsea', { goalGrid: grid });
+    const get = (market: string, line: number | null, side: string) => custom.find((l) => l.market === market && l.line === line && l.side === side)!;
+    expect(get('1X2', null, 'home').pApex).toBe(1);
+    expect(get('OU', 1.5, 'over').pApex).toBe(1);
+    expect(get('OU', 2.5, 'over').pApex).toBe(0);
+    expect(get('BTTS', null, 'yes').pApex).toBe(0);
+    const plain = generateLadder(model, 'Arsenal', 'Chelsea');
+    expect(plain.map((l) => l.pApex)).toEqual(raw.map((l) => l.pApex));
+  });
+});

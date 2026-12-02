@@ -30,12 +30,15 @@ const STAT_LINES: Record<Exclude<StatKey, 'goals'>, { id: string; name: string; 
   sot: { id: 'SOT', name: 'shots on target', match: [5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 12.5], team: [2.5, 3.5, 4.5, 5.5, 6.5, 7.5], win: true },
 };
 
-export function generateLadder(model: MatchModel, homeName: string, awayName: string): RawLine[] {
+// `opts.goalGrid` lets a caller supply its own 11x11 score grid (home goals x away goals) instead of the
+// independent-Poisson one, for example with the Dixon-Coles low-score correction. Added for the backtest
+// (docs/BACKTEST_SPEC.md); the live run never passes it, so live behaviour is unchanged.
+export function generateLadder(model: MatchModel, homeName: string, awayName: string, opts: { goalGrid?: number[][] } = {}): RawLine[] {
   const lines: RawLine[] = [];
   const add = (market: string, line: number | null, side: string, label: string, p: number) => lines.push({ market, line, side, label, pApex: clamp01(p) });
 
   // ---- goals: one score grid ----
-  const grid = scoreGrid(model.lambda.goals.home, model.lambda.goals.away, 10);
+  const grid = opts.goalGrid ?? scoreGrid(model.lambda.goals.home, model.lambda.goals.away, 10);
   const P = (pred: (h: number, a: number) => boolean) => gridProbability(grid, pred);
 
   const pHome = P((h, a) => h > a);
