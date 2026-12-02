@@ -141,9 +141,9 @@ Generate every line from the S4 distributions:
 - Result: 1X2, double chance, draw no bet, Asian handicap -1.5 to +1.5, win + over 1.5,
   win + BTTS.
 - Goals: match over/under 0.5 to 4.5, each team over/under 0.5 to 2.5, BTTS yes/no.
-- Corners: match 6.5 to 12.5, each team 2.5 to 7.5, who wins corners.
-- Shots on target: match and each team, who wins SOT.
-- Cards: match and each team. Fouls: match.
+- Corners: match 6.5 to 12.5, each team 2.5 to 7.5, who wins corners (prop rules below).
+- Shots on target: match and each team, who wins SOT (prop rules below).
+- Cards: match and each team. (Fouls dropped 2026-11-30, see "Prop markets" below.)
 
 Blend with the bookie where odds exist:
 
@@ -155,6 +155,24 @@ Best line per match = highest `P_final` with odds >= 1.25 where odds exist. Line
 still be best, labelled "check odds". Also keep the next 2 alternatives.
 
 Tiers: **T1** = 80% and up. **T2** = 60 to 80%. Below 60 = tracked, not shown as a pick.
+
+**Prop markets (corners, shots on target, cards), UPDATED 2026-11-30.** These swing far more from
+match to match than goals and result markets, and bookies take a bigger cut on them. Rules:
+- **Fouls: dropped.** Mostly decided by the referee and game flow, thin odds coverage.
+- **Corners:** model each team's corners against the specific opponent (opponent's corners conceded,
+  not just the team's own average), and adjust for expected game state: the stronger side's corner
+  count drops when it is expected to lead early, both sides drop in tight big-team games. Use wide
+  negative binomial dispersion fitted from data, never Poisson. Recent streaks ("over 6 in last 6")
+  get no extra weight beyond the shrinkage formula.
+- **Cards:** only priced when the referee is known and Tavily finds the referee's cards-per-game
+  this season. No referee data = no card lines.
+- **Shots on target:** keep, same opponent adjustment as corners.
+- **Cap:** prop lines can reach **T2 at most** and get **half stake**, until tracking shows they
+  hit at the predicted rate (at least 50 settled prop lines with hit rate within 5 points of
+  predicted). Then the cap can be lifted per market.
+- When a prop line and a goals/result line have similar probability in the same match, prefer the
+  goals/result line.
+- Tracking reports props separately from goals/result markets.
 
 For every shown pick also show break-even % = 1 / odds, and the gap to `P_final`.
 
