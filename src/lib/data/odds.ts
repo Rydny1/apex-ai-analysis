@@ -100,7 +100,7 @@ function normaliseMarket(event: OddsEvent, book: string, market: { key: string; 
     if (odds > 1) out.push({ market: m, line, side, groupKey: group, odds, book });
   };
 
-  const family = key.includes('corners') ? 'CRN' : key.includes('cards') ? 'CRD' : key.includes('shots') ? 'SOT' : key.includes('fouls') ? 'FOUL' : null;
+  const family = key.includes('corners') ? 'CRN' : key.includes('shots') ? 'SOT' : null;
 
   for (const o of market.outcomes) {
     const lower = o.name.toLowerCase();

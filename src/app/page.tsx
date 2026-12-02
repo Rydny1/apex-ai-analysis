@@ -91,7 +91,7 @@ export default async function HomePage() {
                 <StatBlock label="Total picks" value={String(summary.totalPicks)} />
                 <StatBlock label="Hit rate" value={`${summary.hitRatePct.toFixed(1)}%`} />
                 <StatBlock label="ROI" value={`${summary.roiPct >= 0 ? '+' : ''}${summary.roiPct.toFixed(1)}%`} />
-                <StatBlock label="Units won" value={`${summary.cumulativeUnits >= 0 ? '+' : ''}${summary.cumulativeUnits.toFixed(1)}u`} />
+                <StatBlock label="Profit (% of bankroll)" value={`${summary.cumulativeUnits >= 0 ? '+' : ''}${summary.cumulativeUnits.toFixed(1)}%`} />
               </div>
             </Reveal>
           </div>
@@ -141,7 +141,7 @@ function HowItWorks() {
     {
       number: '02',
       title: 'Price every line',
-      body: "Each match gets about 170 priced lines: result, handicaps, goals, corners, shots on target, cards. Every probability comes from code, never from a language model. The bookmaker's odds are stripped of their margin and blended in. A line is a candidate only if its final probability sits above the break-even point of the price on offer.",
+      body: "Each match gets about 130 priced lines: result, handicaps, goals, corners, shots on target. Every probability comes from code, never from a language model. The bookmaker's odds are stripped of their margin and blended in. A line is a candidate only if its final probability sits above the break-even point of the price on offer.",
     },
     {
       number: '03',

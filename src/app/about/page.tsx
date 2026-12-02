@@ -9,7 +9,7 @@ const STAGES = [
   { n: 'S1', name: 'Scan', text: 'Fixtures for ten leagues from football-data.org. A Tuesday run covers Tuesday to Friday. A Friday run covers Friday to Monday.' },
   { n: 'S2', name: 'Odds', text: "One call per league to the-odds-api. Team names are matched by alias and by similarity score. A fixture that fails to match is logged, never guessed." },
   { n: 'S3', name: 'Research', text: 'For the top 15 matches, Tavily finds the pages and Gemini reads them into raw match numbers and soft-factor scores. Code cleans the rows. If research fails, the match runs on API data and is labelled "no research".' },
-  { n: 'S4', name: 'Models', text: "Each team's rate is pulled toward the league mean so a small sample cannot fool us. Goals come from a Poisson score grid. Corners, shots on target, cards and fouls come from negative binomials." },
+  { n: 'S4', name: 'Models', text: "Each team's rate is pulled toward the league mean so a small sample cannot fool us. Goals come from a Poisson score grid. Corners and shots on target come from negative binomials." },
   { n: 'S5', name: 'Verdict', text: 'Claude reads the top three lines and the evidence for the ten best matches. It answers BET or SKIP, gives three reasons and the strongest case against. The rest get a rule-made verdict, labelled as such.' },
   { n: 'S6', name: 'Ladder', text: "About 170 lines per match, each blended with the bookmaker's odds and tiered. The best line is the highest probability that has a real price." },
   { n: 'S7', name: 'Output', text: 'Everything is saved, then emailed. A partial run still sends the email, with a line saying exactly what was missing.' },
@@ -120,7 +120,7 @@ export default function AboutPage() {
                 <span className="text-accent" aria-hidden="true">
                   +
                 </span>
-                <span>It does not flatter itself. The public record counts only real scheduled or manual runs, settled against the final score. So far only goals markets can be settled. Corners, shots, cards and fouls are priced but not yet scored.</span>
+                <span>It does not flatter itself. The public record counts only real scheduled or manual runs, settled against the final score. So far only goals markets can be settled. Corners and shots are priced but not yet scored.</span>
               </li>
             </ul>
           </section>

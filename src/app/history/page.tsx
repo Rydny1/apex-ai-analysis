@@ -7,7 +7,7 @@ import { rigaDateTime } from '@/lib/format';
 export const dynamic = 'force-dynamic';
 
 // Past runs, simplest possible list. Click one for its BET list and every match at
-// /results/[runId]. The analytics (hit rate, units, calibration) live on /tracking.
+// /results/[runId]. The analytics (hit rate, profit, calibration) live on /tracking.
 export default async function HistoryPage() {
   const admin = await isAdmin();
   const runs = admin ? await getRunList() : [];

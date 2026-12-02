@@ -30,7 +30,7 @@ export const MARKET_GROUPS: Record<string, string> = {
   TT_AWAY: 'Goals',
   BTTS: 'Goals',
 };
-export const groupOf = (market: string): string => MARKET_GROUPS[market] ?? (market.startsWith('CRN') ? 'Corners' : market.startsWith('SOT') ? 'Shots on target' : market.startsWith('CRD') ? 'Cards' : market.startsWith('FOUL') ? 'Fouls' : 'Other');
+export const groupOf = (market: string): string => MARKET_GROUPS[market] ?? (market.startsWith('CRN') ? 'Corners' : market.startsWith('SOT') ? 'Shots on target' : 'Other');
 
 // The same fixture can be analysed in more than one run. Count each line once, from the newest run.
 export function dedupeLatest(rows: SettledLine[]): SettledLine[] {

@@ -14,7 +14,10 @@ import { getRunView, getSettledLines, sortBets } from '@/lib/run-data';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { summarise } from '@/lib/line-stats';
 import { summarizeTrackRecord, type TrackRecordRow } from '@/lib/track-record';
-import { rigaDateTime, units } from '@/lib/format';
+import { rigaDateTime } from '@/lib/format';
+import { BankrollSetting } from '@/components/BankrollSetting';
+import { getBankroll } from '@/lib/settings';
+import { plLabel } from '@/lib/bankroll';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,7 +36,8 @@ export default async function RunPage() {
 
 async function AdminRunView() {
   const db = createAdminClient();
-  const [state, { data: latestDone }, settled] = await Promise.all([
+  const [bankroll, state, { data: latestDone }, settled] = await Promise.all([
+    getBankroll(),
     loadRunState(),
     db.from('runs').select('id').eq('status', 'completed').order('started_at', { ascending: false }).limit(1).maybeSingle(),
     getSettledLines(),
@@ -45,6 +49,7 @@ async function AdminRunView() {
   return (
     <AppShell>
       <RunBar initial={state} />
+      <BankrollSetting initial={bankroll} />
 
       <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile
@@ -53,7 +58,7 @@ async function AdminRunView() {
           subtitle={record.picks.decided > 0 ? record.picks.wins + ' of ' + record.picks.decided + ' settled' : 'nothing settled yet'}
           progressPct={record.picks.hitRatePct ?? undefined}
         />
-        <StatTile label="Units" value={record.picks.staked > 0 ? units(record.picks.units) : '-'} tone={record.picks.units >= 0 ? 'accent' : 'loss'} subtitle={record.picks.roiPct === null ? 'priced picks only' : 'ROI ' + record.picks.roiPct.toFixed(1) + '%'} />
+        <StatTile label="Profit" value={record.picks.staked > 0 ? plLabel(record.picks.units, bankroll) : '-'} tone={record.picks.units >= 0 ? 'accent' : 'loss'} subtitle={record.picks.roiPct === null ? 'priced picks only' : 'ROI ' + record.picks.roiPct.toFixed(1) + '%'} />
         <StatTile label="Open picks" value={String(record.picks.open)} />
         <StatTile label="Lines settled" value={String(record.settledLines)} subtitle="goals markets" />
       </div>
@@ -73,7 +78,7 @@ async function AdminRunView() {
           <div className="space-y-4">
             {bets.slice(0, 5).map((m, i) => (
               <Reveal key={m.id} delay={i * 0.05}>
-                <BetCard match={m} line={m.chosen!} href={'/results/' + run!.id + '/match/' + m.id} />
+                <BetCard match={m} line={m.chosen!} href={'/results/' + run!.id + '/match/' + m.id} bankroll={bankroll} />
               </Reveal>
             ))}
             {bets.length > 5 ? (

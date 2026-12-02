@@ -2,7 +2,7 @@
 // and the calibration table (what APEX said would happen against what did happen).
 // Only goals markets settle so far, because the final score is all the data source gives.
 import type { CalibrationBucket, HitRecord, TrackSummary } from '@/lib/line-stats';
-import { units } from '@/lib/format';
+import { plLabel } from '@/lib/bankroll';
 
 const rate = (h: HitRecord) => (h.hitRatePct === null ? '-' : h.hitRatePct.toFixed(1) + '%');
 const record = (h: HitRecord) => (h.decided === 0 ? 'none settled' : h.wins + ' of ' + h.decided);
@@ -20,14 +20,14 @@ function CalRow({ b }: { b: CalibrationBucket }) {
   );
 }
 
-export function CalibrationPanel({ summary }: { summary: TrackSummary }) {
+export function CalibrationPanel({ summary, bankroll }: { summary: TrackSummary; bankroll: number }) {
   return (
     <section className="mt-8" aria-labelledby="calibration">
       <h2 id="calibration" className="mb-1 text-[11px] uppercase tracking-wide text-ink-muted">
         Calibration - every shown line, picked or not
       </h2>
       <p className="mb-3 max-w-2xl text-[12px] text-ink-muted">
-        {summary.settledLines} settled lines so far. Auto-tuning of the blend weight waits for about 200. Corners, shots, cards and fouls are not settled yet: the score does not contain them.
+        {summary.settledLines} settled lines so far. Auto-tuning of the blend weight waits for about 200. Corners and shots are not settled yet: the score does not contain them.
       </p>
       <div className="overflow-x-auto rounded-lg border border-hair">
         <table className="tabular w-full min-w-[480px] text-left font-mono text-[12px] text-ink-secondary">
@@ -56,7 +56,7 @@ export function CalibrationPanel({ summary }: { summary: TrackSummary }) {
               <th className="px-3 py-2 font-normal">Group</th>
               <th className="font-normal">Shown lines hit</th>
               <th className="font-normal">Picks hit</th>
-              <th className="font-normal">Pick units</th>
+              <th className="font-normal">Pick profit</th>
             </tr>
           </thead>
           <tbody>
@@ -76,7 +76,7 @@ export function CalibrationPanel({ summary }: { summary: TrackSummary }) {
                   <td>
                     {rate(g.picks)} <span className="text-ink-muted">({record(g.picks)})</span>
                   </td>
-                  <td className={g.units >= 0 ? 'text-accent' : 'text-loss'}>{units(g.units)}</td>
+                  <td className={g.units >= 0 ? 'text-accent' : 'text-loss'}>{plLabel(g.units, bankroll)}</td>
                 </tr>
               ))
             )}

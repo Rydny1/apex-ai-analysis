@@ -10,8 +10,6 @@ const baselines: LeagueBaselines = {
   goals: { homeMean: 1, awayMean: 1, phi: 1, n: 100, source: 'table' },
   corners: { homeMean: PRIORS.corners.home, awayMean: PRIORS.corners.away, phi: 1.25, n: 0, source: 'prior' },
   sot: { homeMean: PRIORS.sot.home, awayMean: PRIORS.sot.away, phi: 1.35, n: 0, source: 'prior' },
-  cards: { homeMean: PRIORS.cards.home, awayMean: PRIORS.cards.away, phi: 1.3, n: 0, source: 'prior' },
-  fouls: { homeMean: PRIORS.fouls.home, awayMean: PRIORS.fouls.away, phi: 1.2, n: 0, source: 'prior' },
 };
 
 // league-average teams with no rows -> lambda is exactly the league venue mean (goals 1 v 1)
@@ -63,15 +61,15 @@ describe('ladder: goals markets come from one score grid', () => {
 });
 
 describe('ladder: stat markets and size', () => {
-  it('prices corners, shots on target, cards and fouls, over + under = 1', () => {
-    for (const market of ['CRN_OU', 'SOT_OU', 'CRD_OU', 'FOUL_OU']) {
+  it('prices corners and shots on target, over + under = 1', () => {
+    for (const market of ['CRN_OU', 'SOT_OU']) {
       const over = raw.find((l) => l.market === market && l.side === 'over')!;
       const under = raw.find((l) => l.market === market && l.side === 'under' && l.line === over.line)!;
       expect(over.pApex + under.pApex).toBeCloseTo(1, 9);
     }
   });
-  it('prices a full ladder (well over 150 lines) with every probability in 0..1', () => {
-    expect(raw.length).toBeGreaterThan(150);
+  it('prices a full ladder (over 120 lines) with every probability in 0..1', () => {
+    expect(raw.length).toBeGreaterThan(120);
     for (const l of raw) {
       expect(l.pApex).toBeGreaterThanOrEqual(0);
       expect(l.pApex).toBeLessThanOrEqual(1);

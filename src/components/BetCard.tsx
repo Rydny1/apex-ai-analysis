@@ -4,6 +4,7 @@
 import type { LineView, MatchView } from '@/lib/run-data';
 import { pct, price, rigaTime } from '@/lib/format';
 import { TierBadge } from './TierBadge';
+import { stakeLabel } from '@/lib/bankroll';
 
 function Small({ label, value, tone }: { label: string; value: string; tone?: 'win' | 'loss' }) {
   return (
@@ -14,7 +15,7 @@ function Small({ label, value, tone }: { label: string; value: string; tone?: 'w
   );
 }
 
-export function BetCard({ match, line, href }: { match: MatchView; line: LineView; href: string }) {
+export function BetCard({ match, line, href, bankroll }: { match: MatchView; line: LineView; href: string; bankroll: number }) {
   const bet = line.verdict === 'BET';
   const gap = line.breakeven !== null ? line.pFinal - line.breakeven : null;
   const labels = [...new Set([...match.labels, ...line.labels])];
@@ -33,7 +34,7 @@ export function BetCard({ match, line, href }: { match: MatchView; line: LineVie
         </div>
         <div className="flex items-center gap-2">
           {line.tier ? <TierBadge tier={line.tier} /> : null}
-          <span className={`tabular rounded px-2 py-0.5 font-mono text-[12px] font-medium ${bet ? 'bg-accent/10 text-accent' : 'bg-inset text-ink-muted'}`}>{bet ? 'BET ' + line.stake + 'u' : 'SKIP'}</span>
+          <span className={`tabular rounded px-2 py-0.5 font-mono text-[12px] font-medium ${bet ? 'bg-accent/10 text-accent' : 'bg-inset text-ink-muted'}`}>{bet ? 'BET ' + stakeLabel(line.stake ?? 0, bankroll) : 'SKIP'}</span>
         </div>
       </div>
 

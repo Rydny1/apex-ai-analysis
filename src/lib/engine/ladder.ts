@@ -23,13 +23,11 @@ export interface RawLine {
 const clamp01 = (p: number) => Math.min(1, Math.max(0, p));
 const fmtLine = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 
-// Spec ranges. cards/fouls/sot ranges the spec leaves open use sensible bands around
+// Spec ranges. The sot ranges the spec leaves open use sensible bands around
 // the typical mean so no line is trivially certain.
 const STAT_LINES: Record<Exclude<StatKey, 'goals'>, { id: string; name: string; match: number[]; team: number[]; win: boolean }> = {
   corners: { id: 'CRN', name: 'corners', match: [6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 12.5], team: [2.5, 3.5, 4.5, 5.5, 6.5, 7.5], win: true },
   sot: { id: 'SOT', name: 'shots on target', match: [5.5, 6.5, 7.5, 8.5, 9.5, 10.5, 11.5, 12.5], team: [2.5, 3.5, 4.5, 5.5, 6.5, 7.5], win: true },
-  cards: { id: 'CRD', name: 'cards', match: [2.5, 3.5, 4.5, 5.5, 6.5], team: [0.5, 1.5, 2.5, 3.5], win: false },
-  fouls: { id: 'FOUL', name: 'fouls', match: [18.5, 20.5, 22.5, 23.5, 24.5, 25.5, 26.5, 28.5], team: [], win: false },
 };
 
 export function generateLadder(model: MatchModel, homeName: string, awayName: string): RawLine[] {
@@ -97,8 +95,8 @@ export function generateLadder(model: MatchModel, homeName: string, awayName: st
   add('BTTS', null, 'yes', 'Both teams to score', btts);
   add('BTTS', null, 'no', 'Both teams not to score', 1 - btts);
 
-  // ---- corners, shots on target, cards, fouls: negative binomials ----
-  for (const stat of ['corners', 'sot', 'cards', 'fouls'] as const) {
+  // ---- corners, shots on target: negative binomials ----
+  for (const stat of ['corners', 'sot'] as const) {
     const cfg = STAT_LINES[stat];
     const homePmf = negBinPmfArray(model.lambda[stat].home, model.phi[stat]);
     const awayPmf = negBinPmfArray(model.lambda[stat].away, model.phi[stat]);

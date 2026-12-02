@@ -1,5 +1,5 @@
 // S4 Stat models. Pure code, no AI, no network. For each team and each stat
-// (goals, corners, shots on target, cards, fouls):
+// (goals, corners, shots on target):
 //   1. league baseline per stat per venue
 //   2. shrink each team's own average toward the league (k = 5)
 //   3. expectation = venue league mean x team attack x opponent concede
@@ -26,8 +26,6 @@ export const PRIORS: Record<StatKey, { home: number; away: number; phi: number }
   goals: { home: 1.5, away: 1.2, phi: 1 },
   corners: { home: 5.4, away: 4.7, phi: 1.25 },
   sot: { home: 4.6, away: 3.8, phi: 1.35 },
-  cards: { home: 1.9, away: 2.1, phi: 1.3 },
-  fouls: { home: 11.8, away: 12.0, phi: 1.2 },
 };
 const PRIOR_WEIGHT = 20;
 const MIN_POOL_FOR_PHI = 40;

@@ -1,6 +1,6 @@
 // Settles finished matches' ladder lines in the `lines` table (spec section 4).
 // Goals markets only, from football-data.org final scores. Stat markets stay open (null):
-// the score does not contain corners, shots, cards or fouls, and a guess is never recorded.
+// the score does not contain corners or shots, and a guess is never recorded.
 // Postponed or cancelled matches are voided. Runs from GitHub Actions (scripts/settle.ts),
 // because 60 matches at football-data's 10 requests a minute do not fit in a web request.
 import 'server-only';

@@ -30,11 +30,20 @@ markets, add research and judgment, automate it, email it.
 
 ## 2. Pipeline
 
+> **Changed 2026-12-02 (docs/BACKTEST_SPEC.md section 0).** (1) Brazil Serie A (`BSA`) is dropped, so
+> the scan covers 9 leagues. (2) Fouls and cards are dropped everywhere: no ladder lines, no
+> research extraction, no settlement, no UI. Corners and shots on target stay until the backtest
+> decides. (3) Stakes are no longer units. The admin sets a `bankroll` in the app (stored in
+> `app_settings`, edited on `/run`, seeded with 100 only so the field is not empty). A stake is a
+> percent of the bankroll (0.5 to 3) and is always shown as money plus percent, for example
+> `€10 (2%)` on a €500 bankroll. The word "unit" is gone from the app and the email. Anything below
+> that still says cards, fouls, units or Brazil is superseded by this note.
+
 Runs as a Node script (`scripts/run-apex.ts`, run with `tsx`) on GitHub Actions. No time limit
 pressure, so calls can be spaced politely. Every stage writes progress to `runs`.
 
 ### S1 Scan
-- football-data.org fixtures for the 10 leagues in `config.leagues`.
+- football-data.org fixtures for the 9 leagues in `config.leagues`.
 - Window: Tuesday run covers Tue to Fri. Friday run covers Fri to Mon. Manual run covers next 4 days.
 - Standings cached 24h. Respect 10 req/min.
 
@@ -42,12 +51,12 @@ pressure, so calls can be spaced politely. Every stage writes progress to `runs`
 - League to the-odds-api key map in config, for example `PL: soccer_epl`, `PD: soccer_spain_la_liga`,
   `SA: soccer_italy_serie_a`, `BL1: soccer_germany_bundesliga`, `FL1: soccer_france_ligue_one`,
   `CL: soccer_uefa_champs_league`, `DED: soccer_netherlands_eredivisie`,
-  `PPL: soccer_portugal_primeira_liga`, `ELC: soccer_efl_champ`, `BSA: soccer_brazil_campeonato`.
+  `PPL: soccer_portugal_primeira_liga`, `ELC: soccer_efl_champ`.
   Verify every key live against `GET /v4/sports` (free call) before hardcoding.
 - One call per league per run: region `eu`, markets `h2h,totals,spreads`. Budget is 500
   credits/month (cost = markets x regions per call). Check `x-requests-remaining` on every response
   and log it.
-- Extra markets (team totals, BTTS, corners, cards) only through `/events/{id}/odds` for the top
+- Extra markets (team totals, BTTS, corners) only through `/events/{id}/odds` for the top
   matches, and only while the monthly budget forecast stays under 450. Verify live which of these
   the plan actually returns. No odds = still scored, labelled "no odds".
 - **Fuzzy team matching:** normalise (lowercase, strip accents, strip FC/CF/AFC/SC/CD/AC, `&` to
@@ -60,7 +69,7 @@ pressure, so calls can be spaced politely. Every stage writes progress to `runs`
 Gemini is on the **free tier**: no Google Search grounding (tested: 429). So search and reading
 are split:
 - **Search = Tavily** (`TAVILY_API_KEY`, 1,000 free credits/month). APEX writes the queries, not
-  the model. Per match about 4 searches: each team's recent stats (corners, SOT, cards, fouls,
+  the model. Per match about 4 searches: each team's recent stats (corners, SOT,
   goals), team news/injuries, and match preview/motivation. Use `search_depth: "basic"` with
   `include_raw_content` (advanced costs more credits, verify live; use it only as a retry when basic
   returns nothing usable), `topic: "news"` with a 3-day window for news.
@@ -88,7 +97,7 @@ are split:
 
 Extraction target per match. Ask for **raw per-match data, not averages**: for each team's last
   10 matches: date, competition, opponent, home/away, goals for/against, corners for/against,
-  shots on target for/against, yellow/red cards, fouls. Each match row with a source URL.
+  shots on target for/against. Each match row with a source URL.
 - Also: injuries and suspensions (player, role, importance 1-3), expected lineup news, manager
   situation, morale and dressing room, motivation context (title, relegation, Europe, cup
   priority), fixture congestion, travel, derby, weather if extreme, public betting % if any site
@@ -99,7 +108,7 @@ Extraction target per match. Ask for **raw per-match data, not averages**: for e
 - Cache research per match for 12h. Gemini free tier is used, so prompts and page text go to Google for training: fine for public football data, never send secrets.
 
 ### S4 Stat models (code)
-For each team and each stat (goals, corners, SOT, cards, fouls):
+For each team and each stat (goals, corners, SOT):
 - League baseline from cached data (per league, per stat, home and away).
 - Shrinkage so small samples do not fool us:
 
@@ -109,7 +118,7 @@ $$\lambda_{\text{team}} = \frac{n \cdot \bar{x}_{\text{team}} + k \cdot \bar{x}_
   advantage from league data.
 - Soft factor adjustment from S5: multiply each lambda, capped at +/-12% per team per stat.
 - Distributions: goals = Poisson score grid (keep `poisson.ts`, add a small low-score draw
-  correction later if calibration says so). Corners, SOT, cards, fouls = negative binomial (they
+  correction later if calibration says so). Corners and SOT = negative binomial (they
   spread wider than Poisson). Dispersion per league, default from data, documented.
 - Match totals come from the two team distributions. No extra model.
 
@@ -124,7 +133,7 @@ model in the chain fails for a match, fall back to Claude for that match only.
 **Verdict = Claude Sonnet** (env `ANTHROPIC_MODEL`, default `claude-sonnet-5-5`), only for the top
 10 matches by best-line probability. A second, different model checking Gemini's read catches
 shared blind spots. Input = top 3 lines + numbers + Gemini's factor scores and evidence (not the raw
-pages, keep input short). Output: `BET` or `SKIP`, stake 0.5 to 3 units, 3 reasons, strongest case
+pages, keep input short). Output: `BET` or `SKIP`, stake 0.5 to 3 percent of the bankroll, 3 reasons, strongest case
 against, final confidence 0-100. Cap output with `max_tokens` 600. Prompt-cache the rules block.
 Matches 11 and below get a code-made verdict: BET if T1 and no volatility label, else SKIP, labelled
 "auto verdict".
@@ -143,7 +152,7 @@ Generate every line from the S4 distributions:
 - Goals: match over/under 0.5 to 4.5, each team over/under 0.5 to 2.5, BTTS yes/no.
 - Corners: match 6.5 to 12.5, each team 2.5 to 7.5, who wins corners (prop rules below).
 - Shots on target: match and each team, who wins SOT (prop rules below).
-- Cards: match and each team. (Fouls dropped 2026-11-30, see "Prop markets" below.)
+- Cards and fouls: dropped (2026-12-02).
 
 Blend with the bookie where odds exist:
 
@@ -156,16 +165,14 @@ still be best, labelled "check odds". Also keep the next 2 alternatives.
 
 Tiers: **T1** = 80% and up. **T2** = 60 to 80%. Below 60 = tracked, not shown as a pick.
 
-**Prop markets (corners, shots on target, cards), UPDATED 2026-11-30.** These swing far more from
+**Prop markets (corners, shots on target), UPDATED 2026-12-02.** These swing far more from
 match to match than goals and result markets, and bookies take a bigger cut on them. Rules:
-- **Fouls: dropped.** Mostly decided by the referee and game flow, thin odds coverage.
+- **Fouls and cards: dropped 2026-12-02.** Mostly decided by the referee and game flow, thin odds coverage.
 - **Corners:** model each team's corners against the specific opponent (opponent's corners conceded,
   not just the team's own average), and adjust for expected game state: the stronger side's corner
   count drops when it is expected to lead early, both sides drop in tight big-team games. Use wide
   negative binomial dispersion fitted from data, never Poisson. Recent streaks ("over 6 in last 6")
   get no extra weight beyond the shrinkage formula.
-- **Cards:** only priced when the referee is known and Tavily finds the referee's cards-per-game
-  this season. No referee data = no card lines.
 - **Shots on target:** keep, same opponent adjustment as corners.
 - **Cap:** prop lines can reach **T2 at most** and get **half stake**, until tracking shows they
   hit at the predicted rate (at least 50 settled prop lines with hit rate within 5 points of
@@ -237,7 +244,7 @@ settled_at.
 - `/run`: next scheduled runs, manual button with "1 of 2 left this week", live progress.
 - `/results/[runId]`: BET list, SKIP list, then every match expandable to the full ladder, research
   summary, soft factor scores, sources.
-- `/tracking`: hit rate and units by tier and by market, calibration table.
+- `/tracking`: hit rate and profit (money and %) by tier and by market, calibration table.
 - Guests still see demo data only.
 
 ## 8. Cost guards (per run)

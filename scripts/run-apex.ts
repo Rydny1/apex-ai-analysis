@@ -90,7 +90,8 @@ async function main() {
   if (replay || flag('dry') || flag('no-email')) {
     console.log('Email skipped (--dry / --no-email).');
   } else {
-    const sent = await sendEmail(renderRunEmail(report, { appUrl: process.env.APP_URL }));
+    const { getBankroll } = await import('../src/lib/settings');
+    const sent = await sendEmail(renderRunEmail(report, { appUrl: process.env.APP_URL, bankroll: await getBankroll() }));
     console.log(sent.ok ? `Email sent (${sent.id}).` : `Email NOT sent: ${sent.error}`);
     // the run itself is saved, but a run whose email never arrived must not look green in GitHub
     if (!sent.ok) process.exitCode = 1;

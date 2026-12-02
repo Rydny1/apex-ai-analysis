@@ -1,14 +1,14 @@
 // Shared shapes for the v5 engine (S1-S7). Everything numeric is plain data so it
 // can be unit-tested and written to Supabase as-is.
 
-export type StatKey = 'goals' | 'corners' | 'sot' | 'cards' | 'fouls';
-export const STAT_KEYS: StatKey[] = ['goals', 'corners', 'sot', 'cards', 'fouls'];
+// Cards and fouls were dropped on 2026-12-02 (see docs/BACKTEST_SPEC.md section 0).
+export type StatKey = 'goals' | 'corners' | 'sot';
+export const STAT_KEYS: StatKey[] = ['goals', 'corners', 'sot'];
 
 export type Venue = 'H' | 'A';
 
 // One past match of one team, already cleaned. "for" = this team's own count,
-// "against" = what the opponent got in that match. For cards, "for" is cards this
-// team received, "against" is cards the opponent received.
+// "against" = what the opponent got in that match.
 export interface StatRow {
   date: string; // YYYY-MM-DD
   opponent: string;
@@ -72,7 +72,7 @@ export interface LadderLine {
 
 export interface Verdict {
   verdict: 'BET' | 'SKIP';
-  stake: number; // units, 0 when SKIP
+  stake: number; // percent of the bankroll (0.5 to 3), 0 when SKIP
   reasons: string[];
   caseAgainst: string;
   confidence: number; // 0..100

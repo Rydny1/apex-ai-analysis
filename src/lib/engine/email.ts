@@ -3,6 +3,7 @@
 import type { LadderLine } from './apex-types';
 import { rigaTime } from './evidence';
 import type { MatchReport, RunReport } from './run';
+import { DEFAULT_BANKROLL, stakeLabel } from '../bankroll';
 
 // Same tokens as the app (globals.css, phase 4 palette). Hex, because email clients have no CSS variables.
 const C = { canvas: '#1b2b23', panel: '#243a30', line: '#35503f', ink: '#f4f8f2', mute: '#aebfb3', accent: '#5fd790', neon: '#c4ff4a', loss: '#f5a99d', warn: '#f0cf80' };
@@ -47,7 +48,8 @@ export interface RenderedEmail {
   text: string;
 }
 
-export function renderRunEmail(report: RunReport, opts: { appUrl?: string | null; now?: Date } = {}): RenderedEmail {
+export function renderRunEmail(report: RunReport, opts: { appUrl?: string | null; now?: Date; bankroll?: number } = {}): RenderedEmail {
+  const bankroll = opts.bankroll ?? DEFAULT_BANKROLL;
   const bets = betsOf(report);
   const skips = report.matches.filter((m) => m.verdict?.verdict === 'SKIP');
   const subject = subjectFor(report, opts.now);
@@ -64,7 +66,7 @@ export function renderRunEmail(report: RunReport, opts: { appUrl?: string | null
 <div style="font:13px ${FONT};color:${C.mute};margin-top:2px">${esc(rigaTime(m.fixture.kickoff))} Riga - ${esc(m.fixture.leagueCode)}</div>
 <div style="font:600 18px ${FONT};color:${C.accent};margin-top:10px">${esc(l.label)}</div>
 <div style="font:14px ${MONO};color:${C.ink};margin-top:6px">APEX ${pct(l.pApex)} | bookie ${pct(l.pBookie)} | final ${pct(l.pFinal)}</div>
-<div style="font:14px ${MONO};color:${C.ink};margin-top:2px">odds ${l.odds ? l.odds.toFixed(2) : 'check odds'} | break-even ${pct(l.breakEven)} | ${esc(l.tier)} | stake <b style="color:${C.accent}">${v.stake}u</b></div>
+<div style="font:14px ${MONO};color:${C.ink};margin-top:2px">odds ${l.odds ? l.odds.toFixed(2) : 'check odds'} | break-even ${pct(l.breakEven)} | ${esc(l.tier)} | stake <b style="color:${C.accent}">${esc(stakeLabel(v.stake, bankroll))}</b></div>
 <div style="font:14px ${FONT};color:${C.ink};margin-top:8px">${esc(v.reasons[0] ?? '')}</div>
 ${labels.length ? `<div style="font:12px ${FONT};color:${C.warn};margin-top:6px">${labels.map(esc).join(' - ')}</div>` : ''}
 </td></tr>`;
@@ -97,7 +99,7 @@ ${notes ? `<tr><td style="padding:16px;border-top:1px solid ${C.line}"><div styl
     '',
     ...bets.map((m) => {
       const l = chosenLine(m)!;
-      return `${m.fixture.home.name} v ${m.fixture.away.name} (${rigaTime(m.fixture.kickoff)})\n  ${l.label} | APEX ${pct(l.pApex)} | odds ${l.odds ? l.odds.toFixed(2) : 'check odds'} | ${l.tier} | ${m.verdict!.stake}u\n  ${m.verdict!.reasons[0] ?? ''}`;
+      return `${m.fixture.home.name} v ${m.fixture.away.name} (${rigaTime(m.fixture.kickoff)})\n  ${l.label} | APEX ${pct(l.pApex)} | odds ${l.odds ? l.odds.toFixed(2) : 'check odds'} | ${l.tier} | stake ${stakeLabel(m.verdict!.stake, bankroll)}\n  ${m.verdict!.reasons[0] ?? ''}`;
     }),
     '',
     skips.length ? `Skipped: ${skips.map((m) => `${m.fixture.home.name} v ${m.fixture.away.name}`).join('; ')}` : '',

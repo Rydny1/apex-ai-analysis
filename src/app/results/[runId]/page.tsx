@@ -6,6 +6,7 @@ import { BetCard } from '@/components/BetCard';
 import { Reveal } from '@/components/Reveal';
 import { TierBadge } from '@/components/TierBadge';
 import { requireAdmin } from '@/lib/require-admin';
+import { getBankroll } from '@/lib/settings';
 import { getRunView, sortBets, type MatchView } from '@/lib/run-data';
 import { pct, price, rigaDateTime, rigaTime } from '@/lib/format';
 import { isHttpUrl } from '@/lib/engine/research';
@@ -45,7 +46,7 @@ function hostOf(url: string): string {
 export default async function ResultsPage({ params }: { params: Promise<{ runId: string }> }) {
   await requireAdmin();
   const { runId } = await params;
-  const run = await getRunView(runId);
+  const [run, bankroll] = await Promise.all([getRunView(runId), getBankroll()]);
   if (!run) notFound();
 
   const withLine = run.matches.filter((m) => chosen(m));
@@ -85,7 +86,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
           <div className="space-y-4">
             {bets.map((m, i) => (
               <Reveal key={m.id} delay={Math.min(i, 6) * 0.05}>
-                <BetCard match={m} line={m.chosen!} href={href(m)} />
+                <BetCard match={m} line={m.chosen!} href={href(m)} bankroll={bankroll} />
               </Reveal>
             ))}
           </div>

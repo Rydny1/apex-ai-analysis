@@ -1,6 +1,6 @@
 'use client';
 
-// The cumulative-units area chart shared by the homepage and the tracking
+// The cumulative-profit area chart shared by the homepage and the tracking
 // page. Single series, single hue (--accent) - this is the one place in the
 // app where a chart carries the whole "does this actually work" argument, so
 // it stays plain: no second color, no legend needed for one line.

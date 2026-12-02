@@ -18,7 +18,7 @@ for (const line of fs.readFileSync('.env.local', 'utf8').split(/\r?\n/)) {
 }
 const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_KEY!, { auth: { persistSession: false } });
 
-const SPORT_KEY: Record<string, string> = { PL: 'soccer_epl', PD: 'soccer_spain_la_liga', SA: 'soccer_italy_serie_a', BL1: 'soccer_germany_bundesliga', FL1: 'soccer_france_ligue_one', CL: 'soccer_uefa_champs_league', DED: 'soccer_netherlands_eredivisie', PPL: 'soccer_portugal_primeira_liga', ELC: 'soccer_efl_champ', BSA: 'soccer_brazil_campeonato' };
+const SPORT_KEY: Record<string, string> = { PL: 'soccer_epl', PD: 'soccer_spain_la_liga', SA: 'soccer_italy_serie_a', BL1: 'soccer_germany_bundesliga', FL1: 'soccer_france_ligue_one', CL: 'soccer_uefa_champs_league', DED: 'soccer_netherlands_eredivisie', PPL: 'soccer_portugal_primeira_liga', ELC: 'soccer_efl_champ' };
 
 interface Snap { fixture_id: string; market: string; line: number | null; side: string; odds: number; book: string | null }
 interface OutcomeOut { name: string; price: number; point?: number }

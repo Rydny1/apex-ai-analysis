@@ -39,7 +39,7 @@ export function Ticker({ items }: { items: TickerItem[] }) {
             </span>
             <span className={`tabular font-mono ${item.unitsPl >= 0 ? 'text-accent' : 'text-loss'}`}>
               {item.unitsPl >= 0 ? '+' : ''}
-              {item.unitsPl.toFixed(2)}u
+              {item.unitsPl.toFixed(2)}%
             </span>
             <span className="text-ink-faint">·</span>
 

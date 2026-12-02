@@ -20,7 +20,7 @@ export interface LeagueConfig {
   oddsKey: string; // the-odds-api sport key (all verified live against GET /v4/sports)
 }
 
-// The 10 leagues the runner scans. Order = scan order.
+// The 9 leagues the runner scans. Order = scan order.
 const LEAGUES: LeagueConfig[] = [
   { code: 'PL', name: 'Premier League', oddsKey: 'soccer_epl' },
   { code: 'PD', name: 'La Liga', oddsKey: 'soccer_spain_la_liga' },
@@ -31,7 +31,6 @@ const LEAGUES: LeagueConfig[] = [
   { code: 'DED', name: 'Eredivisie', oddsKey: 'soccer_netherlands_eredivisie' },
   { code: 'PPL', name: 'Primeira Liga', oddsKey: 'soccer_portugal_primeira_liga' },
   { code: 'ELC', name: 'Championship', oddsKey: 'soccer_efl_champ' },
-  { code: 'BSA', name: 'Brasileirao Serie A', oddsKey: 'soccer_brazil_campeonato' },
 ];
 
 export const config = {

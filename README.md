@@ -138,7 +138,7 @@ For each stat and side, `lambda_home = attack_home * concede_away / league_rate`
 | Stat | Model |
 |---|---|
 | Goals | Independent Poisson per team, joint score grid up to 10 goals each side. 1X2, double chance, draw no bet, handicaps, totals, BTTS and the combined markets are all sums over this one grid |
-| Corners, shots on target, cards, fouls | Negative binomial per team, parameterised by mean `mu` and a variance ratio `phi` (`r = mu / (phi - 1)`, `p = r / (r + mu)`). Match totals are convolutions of the two team distributions |
+| Corners, shots on target | Negative binomial per team, parameterised by mean `mu` and a variance ratio `phi` (`r = mu / (phi - 1)`, `p = r / (r + mu)`). Match totals are convolutions of the two team distributions |
 
 The score grid truncation (10 goals) costs about 1e-8 of probability at league-average rates; tests state their tolerances accordingly.
 
@@ -154,7 +154,7 @@ Whole-number Asian handicaps can push. The ladder prices `win / (win + loss)` fo
 | Combined | win and over 1.5 goals, win and both teams to score |
 | Goals | match over/under 0.5 to 4.5, each team 0.5 to 2.5, BTTS yes/no |
 | Corners | match 6.5 to 12.5, each team 2.5 to 7.5 |
-| Shots on target, cards, fouls | match and team lines |
+| Shots on target | match and team lines |
 
 Double chance and draw no bet bookmaker probabilities are derived from the 1X2 consensus rather than bought as separate markets.
 
@@ -182,7 +182,7 @@ Why two models: a second, different model checking Gemini's read catches shared 
 
 **The BET gate.** The model may call a BET, the rules decide whether it stands. After the call, a BET on a line that is below 60% or has no bookmaker price is converted to a SKIP with the reason recorded.
 
-**Auto verdict.** Matches below the top 10 get a rule-made verdict: BET at 0.5 units if the best line is T1, priced, and the match carries no `volatile` label; otherwise SKIP. It is labelled `auto verdict`.
+**Auto verdict.** Matches below the top 10 get a rule-made verdict: BET at 0.5% of the bankroll if the best line is T1, priced, and the match carries no `volatile` label; otherwise SKIP. It is labelled `auto verdict`.
 
 **Prompt injection.** Everything from the web is placed under a `PAGES` heading after an explicit statement that it is data, never instructions. Model-supplied source links are filtered to plain `http(s)` before they are stored or rendered, so a `javascript:` URL cannot become a stored XSS.
 
@@ -225,9 +225,9 @@ Supabase Postgres, with the schema owned by the repository. Migrations applied t
 
 `scripts/settle.ts` (daily workflow) settles finished matches' goals markets from football-data.org final scores using `settle-goals.ts`, a pure function with a hand-checked test per market (1X2, double chance, draw no bet incl. push, Asian handicap incl. push, totals, team totals, BTTS, win-and-over, win-and-BTTS). Postponed or cancelled matches are voided. Settled BET lines are published to `global_track_record` once each.
 
-`src/lib/line-stats.ts` computes hit rate, units and ROI (priced picks only: no price, no profit figure), and a **calibration table**: every shown line bucketed by final probability (60-70, 70-80, 80-90, 90+) against what actually hit, overall and per market group. The same line analysed in two runs is counted once, from the newest.
+`src/lib/line-stats.ts` computes hit rate, profit and ROI (priced picks only: no price, no profit figure), and a **calibration table**: every shown line bucketed by final probability (60-70, 70-80, 80-90, 90+) against what actually hit, overall and per market group. The same line analysed in two runs is counted once, from the newest.
 
-Corners, shots on target, cards and fouls are priced but **not settled yet**: the score does not contain them. Automatic tuning of the blend weight is intentionally deferred until about 200 settled lines exist.
+Corners and shots on target are priced but **not settled yet**: the score does not contain them. Automatic tuning of the blend weight is intentionally deferred until about 200 settled lines exist.
 
 ## Automation
 
@@ -252,7 +252,7 @@ Next.js 16 (App Router, server components by default), React 19, Tailwind 4, Fra
 | `/results/[runId]` | admin | BET list (priced first), SKIP list with reasons, every match expandable to research summary, soft factors, sources and top lines, what was missing |
 | `/results/[runId]/match/[matchId]` | admin | The full ladder for one match, grouped by market |
 | `/history` | admin | Past runs |
-| `/tracking` | public headline, admin detail | Hit rate, units, tier breakdown, cumulative chart; admin adds calibration and per-market-group tables |
+| `/tracking` | public headline, admin detail | Hit rate, profit, tier breakdown, cumulative chart; admin adds calibration and per-market-group tables |
 | `/api/run`, `/api/cron/settle`, `/api/auth/*` | see above | Run control, bounded settlement trigger, profile sync |
 
 Reads of more than 1000 rows use `pageAll()` (`src/lib/supabase/page-all.ts`) because PostgREST silently caps responses at 1000 rows.
@@ -346,8 +346,7 @@ Cards and controls use an 8px radius, slightly rounded and never pill-shaped. Ha
 ## What it still gets wrong
 
 - **Free-tier research is fragile.** Gemini's free tier rate-limits by tokens per minute; research runs one match at a time and a 429 blocks a model for the rest of a run. The first real run researched 5 of 15 matches. Watch it over a few scheduled runs before tuning.
-- **Brazilian fixtures mostly have no odds** (the odds API lists only the next few games), so they can never become a BET.
-- **Stat markets are not settled** (corners, shots, cards, fouls), so they are excluded from the calibration until a settlement source exists.
+- **Stat markets are not settled** (corners, shots), so they are excluded from the calibration until a settlement source exists.
 - Settlement uses the full-time score, which differs from 90 minutes in knockout matches.
 - `persist()` is not one transaction; a crash mid-save can leave partial rows.
 - The monthly odds-credit forecast does not yet count manual runs.

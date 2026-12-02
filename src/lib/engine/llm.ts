@@ -43,7 +43,7 @@ export function estimateClaudeUsd(cost: LlmCost): number {
 
 // --- schemas ---------------------------------------------------------------------------
 
-const statEnum = z.enum(['goals', 'corners', 'sot', 'cards', 'fouls']);
+const statEnum = z.enum(['goals', 'corners', 'sot']);
 const factorEnum = z.enum(['motivation', 'injuries', 'morale', 'manager', 'fatigue', 'tactical']);
 
 const factorScoreSchema = z.object({

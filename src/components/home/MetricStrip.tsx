@@ -18,7 +18,7 @@ export function MetricStrip({
     { label: 'Hit rate', value: hitRatePct, decimals: 1, suffix: '%' },
     { label: 'ROI', value: roiPct, decimals: 1, suffix: '%', signed: true },
     { label: 'Picks settled', value: settled, decimals: 0, suffix: '' },
-    { label: 'Units won', value: bankrollUnits, decimals: 1, suffix: 'u', signed: true },
+    { label: 'Profit, % of bankroll', value: bankrollUnits, decimals: 1, suffix: '%', signed: true },
   ];
 
   return (

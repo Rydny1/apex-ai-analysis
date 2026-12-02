@@ -18,7 +18,7 @@ const page = (n: number) => ({ url: `https://example.com/p${n}`, title: `p${n}`,
 const geminiReply = (obj: unknown) => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(obj) }] } }], usageMetadata: { promptTokenCount: 1000, candidatesTokenCount: 300 } });
 
 const goodResearch = {
-  home_matches: [{ date: '2026-11-22', opponent: 'Spurs', venue: 'H', goals_for: 2, goals_against: 0, corners_for: 7, corners_against: 3, sot_for: 6, sot_against: 1, yellow_for: 1, red_for: 0, yellow_against: 2, red_against: 0, fouls_for: 9, fouls_against: 12 }],
+  home_matches: [{ date: '2026-11-22', opponent: 'Spurs', venue: 'H', goals_for: 2, goals_against: 0, corners_for: 7, corners_against: 3, sot_for: 6, sot_against: 1 }],
   away_matches: [],
   injuries: [{ team: 'home', player: 'A Player', role: 'striker', importance: 3, status: 'out' }],
   sources: ['https://example.com/p1', 'javascript:alert(1)', 'data:text/html,x'],

@@ -31,12 +31,6 @@ const rowSchema = z.object({
   corners_against: num.optional(),
   sot_for: num.optional(),
   sot_against: num.optional(),
-  yellow_for: num.optional(),
-  red_for: num.optional(),
-  yellow_against: num.optional(),
-  red_against: num.optional(),
-  fouls_for: num.optional(),
-  fouls_against: num.optional(),
   source_url: z.string().nullish(),
 });
 
@@ -133,13 +127,11 @@ export function isHttpUrl(value: string): boolean {
 // --- cleaning -----------------------------------------------------------------------
 
 // Hard ceilings per team per match. Anything above is a scrape error, not a record.
-const MAX_VALUE: Record<StatKey, number> = { goals: 12, corners: 25, sot: 20, cards: 10, fouls: 40 };
+const MAX_VALUE: Record<StatKey, number> = { goals: 12, corners: 25, sot: 20 };
 
-// First day of the season a fixture belongs to. Brazil plays a calendar-year
-// season; Europe starts around 1 July.
+// First day of the season a fixture belongs to. Every league we cover starts around 1 July.
 export function seasonStart(leagueCode: string, today: Date): Date {
   const year = today.getUTCFullYear();
-  if (leagueCode === 'BSA') return new Date(Date.UTC(year, 0, 1));
   return new Date(Date.UTC(today.getUTCMonth() >= 6 ? year : year - 1, 6, 1));
 }
 
@@ -181,15 +173,9 @@ export function cleanRows(rows: z.infer<typeof rowSchema>[], opts: { leagueCode:
     const goals = pairOk('goals', row.goals_for, row.goals_against);
     const corners = pairOk('corners', row.corners_for, row.corners_against);
     const sot = pairOk('sot', row.sot_for, row.sot_against);
-    const fouls = pairOk('fouls', row.fouls_for, row.fouls_against);
-    const ownCards = row.yellow_for === null || row.yellow_for === undefined ? null : row.yellow_for + (row.red_for ?? 0);
-    const oppCards = row.yellow_against === null || row.yellow_against === undefined ? null : row.yellow_against + (row.red_against ?? 0);
-    const cards = pairOk('cards', ownCards, oppCards);
     if (goals) values.goals = goals;
     if (corners) values.corners = corners;
     if (sot) values.sot = sot;
-    if (cards) values.cards = cards;
-    if (fouls) values.fouls = fouls;
 
     if (Object.keys(values).length === 0) {
       dropped += 1;
@@ -354,8 +340,8 @@ export function buildSearchPlan(fixture: FixtureInfo, today: Date): SearchPlan[]
   const year = today.getUTCFullYear();
   const season = today.getUTCMonth() >= 6 ? `${year}/${year + 1}` : `${year - 1}/${year}`;
   return [
-    { query: `${fixture.home.name} last matches stats corners shots on target cards fouls ${season}`, kind: 'stats' },
-    { query: `${fixture.away.name} last matches stats corners shots on target cards fouls ${season}`, kind: 'stats' },
+    { query: `${fixture.home.name} last matches stats corners shots on target ${season}`, kind: 'stats' },
+    { query: `${fixture.away.name} last matches stats corners shots on target ${season}`, kind: 'stats' },
     { query: `${fixture.home.name} vs ${fixture.away.name} team news injuries suspensions lineup`, kind: 'news' },
     { query: `${fixture.home.name} vs ${fixture.away.name} preview ${fixture.leagueName} motivation form`, kind: 'stats' },
   ];
@@ -390,10 +376,10 @@ export function buildResearchPrompt(fixture: FixtureInfo, today: Date, pages: { 
 
 Match: ${fixture.home.name} (home) vs ${fixture.away.name} (away), ${fixture.leagueName}, kickoff ${fixture.kickoff}.
 
-TASK 1 - raw data. From the PAGES only, list each team's recent competitive matches this season (up to 10 each) as RAW per-match numbers, NOT averages. Use ONLY numbers that appear in the pages. Never estimate or invent a number; skip a match you cannot find, use null for a single missing stat. Per row: date (YYYY-MM-DD), competition, opponent, venue ("H" or "A"), goals_for, goals_against, corners_for, corners_against, sot_for, sot_against (shots on target), yellow_for, red_for, yellow_against, red_against, fouls_for (committed by this team), fouls_against (committed by the opponent), source_url.
+TASK 1 - raw data. From the PAGES only, list each team's recent competitive matches this season (up to 10 each) as RAW per-match numbers, NOT averages. Use ONLY numbers that appear in the pages. Never estimate or invent a number; skip a match you cannot find, use null for a single missing stat. Per row: date (YYYY-MM-DD), competition, opponent, venue ("H" or "A"), goals_for, goals_against, corners_for, corners_against, sot_for, sot_against (shots on target), source_url.
 Also from the pages: injuries and suspensions (team "home" or "away", player, role, importance 1-3 where 3 = key starter), lineup news, manager situation, morale, motivation context (title, relegation, Europe, cup priority), congestion, travel, derby, extreme weather, public betting percentages (null if absent).
 
-TASK 2 - soft factors. Score each team on motivation, injuries, morale, manager, fatigue, tactical (matchup vs this opponent), from -3 to +3, where the score is the effect on THAT team's own output (+3 strongly helps it, -3 strongly hurts it). One line of evidence from the pages per score, plus which stats it moves from: goals, corners, sot, cards, fouls. Leave out a factor with no evidence. Also volatility 0-3 for the match (0 routine, 1 some uncertainty, 2 volatile: derby, new manager, big rotation, decider; 3 chaos). If the pages say little, keep scores near 0 and say so in the evidence.
+TASK 2 - soft factors. Score each team on motivation, injuries, morale, manager, fatigue, tactical (matchup vs this opponent), from -3 to +3, where the score is the effect on THAT team's own output (+3 strongly helps it, -3 strongly hurts it). One line of evidence from the pages per score, plus which stats it moves from: goals, corners, sot. Leave out a factor with no evidence. Also volatility 0-3 for the match (0 routine, 1 some uncertainty, 2 volatile: derby, new manager, big rotation, decider; 3 chaos). If the pages say little, keep scores near 0 and say so in the evidence.
 
 PAGES
 ${source || '(no pages found)'}

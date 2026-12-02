@@ -14,9 +14,9 @@ describe.skipIf(!have)('full run on replayed fixtures', async () => {
   const report = await runApex({ trigger: 'manual', save: false, research: true, ai: true, extraMarkets: true, now: new Date(replay.capturedAt) });
 
   it('scans, models and prices every fixture', () => {
-    expect(report.counts.fixtures).toBeGreaterThanOrEqual(50);
+    expect(report.counts.fixtures).toBeGreaterThanOrEqual(40);
     expect(report.counts.modelled).toBe(report.counts.fixtures);
-    expect(report.matches.every((m) => m.lines.length > 150)).toBe(true);
+    expect(report.matches.every((m) => m.lines.length > 120)).toBe(true);
   });
   it('matches odds for most fixtures and prices them from the bookmaker', () => {
     expect(report.counts.withOdds).toBeGreaterThan(40);
@@ -27,7 +27,7 @@ describe.skipIf(!have)('full run on replayed fixtures', async () => {
     expect(report.costs.claude + report.costs.gemini).toBe(0);
     expect(report.oddsCreditsLeft).toBe(999);
   });
-  it('every match with a best line gets a verdict, and BET stakes are 0.5 to 3 units', () => {
+  it('every match with a best line gets a verdict, and BET stakes are 0.5 to 3 percent of the bankroll', () => {
     for (const m of report.matches.filter((x) => x.best)) {
       expect(m.verdict).not.toBeNull();
       if (m.verdict!.verdict === 'BET') expect(m.verdict!.stake).toBeGreaterThanOrEqual(0.5);

@@ -47,3 +47,14 @@ alter table public.manual_runs add column if not exists status text not null def
 alter table public.manual_runs add column if not exists claimed_at timestamptz;
 update public.manual_runs set status = 'done';
 create index if not exists manual_runs_status_idx on public.manual_runs(status, created_at);
+
+-- 7. NOT YET APPLIED (2026-12-02). Admin settings (the bankroll). Read and written by the server only.
+-- Until this is applied the app falls back to a bankroll of 100.
+create table if not exists public.app_settings (
+  key text primary key,
+  value text not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.app_settings enable row level security;
+revoke all on public.app_settings from anon, authenticated;
+grant select, insert, update, delete on public.app_settings to service_role;

@@ -50,7 +50,9 @@ describe('run email', () => {
     const { html, text } = renderRunEmail(r, { appUrl: 'https://apex.example/' });
     expect(html).toContain('1.32');
     expect(html).toContain('76.0%');
-    expect(html).toContain('1.5u');
+    expect(html).toContain('€1.50 (1.5%)');
+    expect(html).not.toMatch(/\d u|\du</);
+    expect(renderRunEmail(r, { bankroll: 500 }).html).toContain('€7.50 (1.5%)');
     expect(html).toContain('no research');
     expect(html).toContain('Price too short.');
     expect(html).toContain('research off: quota');

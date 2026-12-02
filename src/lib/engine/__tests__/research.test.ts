@@ -14,22 +14,15 @@ const row = (over: Record<string, unknown>) => ({
   corners_against: 4,
   sot_for: 5,
   sot_against: 3,
-  yellow_for: 2,
-  red_for: 0,
-  yellow_against: 1,
-  red_against: 0,
-  fouls_for: 11,
-  fouls_against: 13,
   ...over,
 });
 const parse = (rows: Record<string, unknown>[]) => researchSchema.parse({ home_matches: rows }).home_matches;
-const empty = { goals_for: null, goals_against: null, corners_for: null, corners_against: null, sot_for: null, sot_against: null, yellow_for: null, yellow_against: null, fouls_for: null, fouls_against: null };
+const empty = { goals_for: null, goals_against: null, corners_for: null, corners_against: null, sot_for: null, sot_against: null };
 
 describe('research cleaning', () => {
-  it('keeps a good row and builds card totals (yellow + red)', () => {
-    const { rows, dropped } = cleanRows(parse([row({ red_for: 1 })]), { leagueCode: 'PL', today, kickoff });
+  it('keeps a good row', () => {
+    const { rows, dropped } = cleanRows(parse([row({})]), { leagueCode: 'PL', today, kickoff });
     expect(dropped).toBe(0);
-    expect(rows[0].values.cards).toEqual({ for: 3, against: 1 });
     expect(rows[0].values.corners).toEqual({ for: 6, against: 4 });
     expect(rows[0].venue).toBe('H');
   });
@@ -38,9 +31,6 @@ describe('research cleaning', () => {
     const { rows, dropped } = cleanRows(parse([row({ date: '2026-05-10' })]), { leagueCode: 'PL', today, kickoff });
     expect(rows).toHaveLength(0);
     expect(dropped).toBe(1);
-  });
-  it('Brazil is a calendar-year season', () => {
-    expect(seasonStart('BSA', today).toISOString().slice(0, 10)).toBe('2026-01-01');
   });
   it('drops impossible values (keeping the rest of the row) and a row with nothing usable', () => {
     const { rows } = cleanRows(parse([row({ corners_for: 90, date: '2026-11-20' }), row({ date: '2026-11-18', ...empty })]), { leagueCode: 'PL', today, kickoff });

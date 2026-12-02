@@ -9,7 +9,7 @@ const pad = (s: string, n: number) => (s.length >= n ? s.slice(0, n) : s + ' '.r
 
 function verdictCell(m: MatchReport): string {
   if (!m.verdict) return 'tracked';
-  return m.verdict.verdict === 'BET' ? `BET ${m.verdict.stake}u` : 'SKIP';
+  return m.verdict.verdict === 'BET' ? `BET ${m.verdict.stake}% of bankroll` : 'SKIP';
 }
 
 function chosenLine(m: MatchReport): LadderLine | null {
@@ -47,7 +47,7 @@ export function formatReport(report: RunReport): string {
     out.push('BET reasons:');
     for (const m of bets) {
       const l = chosenLine(m)!;
-      out.push(`  ${m.fixture.home.name} v ${m.fixture.away.name} - ${l.label} (${m.verdict!.stake}u, confidence ${m.verdict!.confidence}${m.verdict!.source === 'code' ? ', code verdict' : ''})`);
+      out.push(`  ${m.fixture.home.name} v ${m.fixture.away.name} - ${l.label} (${m.verdict!.stake}% of bankroll, confidence ${m.verdict!.confidence}${m.verdict!.source === 'code' ? ', code verdict' : ''})`);
       m.verdict!.reasons.forEach((r) => out.push(`    + ${r}`));
       out.push(`    - against: ${m.verdict!.caseAgainst}`);
     }

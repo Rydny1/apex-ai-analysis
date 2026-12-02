@@ -1,4 +1,4 @@
-// Corners, shots on target, cards and fouls spread wider than a Poisson: busy
+// Corners and shots on target spread wider than a Poisson: busy
 // matches and quiet ones are both more common than the Poisson thinks. The
 // negative binomial adds that extra spread.
 //
@@ -8,7 +8,7 @@
 // and the probabilities come from a stable recurrence:
 //   P(0) = p^r,   P(k+1) = P(k) * (k + r) / (k + 1) * (1 - p)
 
-export const MAX_PMF_SIZE = 61; // 0..60 events covers every stat we model (fouls top out ~40)
+export const MAX_PMF_SIZE = 61; // 0..60 events covers every stat we model (corners top out ~25)
 
 export function poissonPmfArray(mu: number, maxK = MAX_PMF_SIZE - 1): number[] {
   const out: number[] = new Array(maxK + 1).fill(0);

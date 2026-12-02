@@ -508,7 +508,7 @@ export async function runApex(options: RunOptions): Promise<RunReport> {
 // Provider market keys requested on /events/{id}/odds, in priority order, 1 credit each per
 // event. Probed live 2026-11-29: all three return books. Dropped: double_chance and draw_no_bet
 // (the ladder derives both from the 1X2 consensus, so they would cost credits for nothing),
-// and totals_corners / totals_cards (invalid keys). alternate_totals comes first because it
+// and totals_corners (invalid key). alternate_totals comes first because it
 // prices the 0.5, 1.5, 3.5 and 4.5 lines the base totals market skips.
 const EXTRA_MARKETS = ['alternate_totals', 'btts', 'team_totals'];
 

@@ -8,6 +8,7 @@ import { createClient } from '@/lib/supabase/server';
 import { CalibrationPanel } from '@/components/CalibrationPanel';
 import { isAdmin } from '@/lib/require-admin';
 import { getSettledLines } from '@/lib/run-data';
+import { getBankroll } from '@/lib/settings';
 import { summarise } from '@/lib/line-stats';
 import { buildCumulativeSeries, summarizeTrackRecord, type TrackRecordRow } from '@/lib/track-record';
 
@@ -39,6 +40,7 @@ export default async function TrackingPage() {
   const summary = summarizeTrackRecord(rows);
   const admin = await isAdmin();
   const detail = admin ? summarise(await getSettledLines()) : null;
+  const bankroll = admin ? await getBankroll() : 100;
   const series = buildCumulativeSeries(rows);
 
   const tierBreakdown = TIER_ORDER.map((tier) => {
@@ -80,14 +82,14 @@ export default async function TrackingPage() {
         <StatTile label="Pushes" value={String(rows.filter((r) => r.result === 'push').length)} subtitle="stake returned" />
         <StatTile
           label="Bankroll"
-          value={`${summary.cumulativeUnits >= 0 ? '+' : ''}${summary.cumulativeUnits.toFixed(1)}u`}
+          value={`${summary.cumulativeUnits >= 0 ? '+' : ''}${summary.cumulativeUnits.toFixed(1)}%`}
           tone={summary.cumulativeUnits >= 0 ? 'accent' : 'loss'}
           subtitle="since start"
         />
       </Reveal>
 
       <Reveal className="mt-8" delay={0.1}>
-        <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Cumulative units</h2>
+        <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Cumulative profit (% of bankroll)</h2>
         <TrackRecordChart points={series} />
       </Reveal>
 
@@ -106,7 +108,7 @@ export default async function TrackingPage() {
               </div>
               <div className="mt-1 text-[11px] text-ink-muted">
                 {t.wins} of {t.decided} · {t.unitsPL >= 0 ? '+' : ''}
-                {t.unitsPL.toFixed(1)}u
+                {t.unitsPL.toFixed(1)}% of bankroll
               </div>
               <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-hair">
                 <div
@@ -119,7 +121,7 @@ export default async function TrackingPage() {
         </div>
       </Reveal>
 
-      {detail ? <CalibrationPanel summary={detail} /> : null}
+      {detail ? <CalibrationPanel summary={detail} bankroll={bankroll} /> : null}
 
       <Reveal className="mt-8" delay={0.1}>
         <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Settlement ledger</h2>

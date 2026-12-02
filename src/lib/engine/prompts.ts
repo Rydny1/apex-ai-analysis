@@ -25,8 +25,7 @@ export function buildSoftFactorsPrompt(dataBlock: string): string {
 Score each team on these factors from -3 to +3, where the score is the effect on THAT team's own output:
 +3 means strongly helps it do more (attack harder, win more corners, take more shots), -3 means strongly hurts it, 0 means no effect.
 Factors: motivation, injuries, morale (morale and dressing-room dynamics), manager, fatigue (congestion, rest, travel), tactical (matchup vs this opponent).
-For every score give one line of evidence from the data, and the stats it should move, from: goals, corners, sot, cards, fouls.
-Use "cards" and "fouls" with a positive score only when the factor makes the team MORE aggressive or undisciplined.
+For every score give one line of evidence from the data, and the stats it should move, from: goals, corners, sot.
 Only list factors that have evidence. A factor with no evidence is left out, not scored 0.
 
 Also give volatility 0 to 3 for the match: 0 = routine, 1 = some uncertainty, 2 = volatile (derby, new manager, big rotation, decider),
@@ -42,7 +41,7 @@ export function buildVerdictPrompt(dataBlock: string): string {
 You are shown the top 3 lines the code found for this match, best first (index 0 to 2). Decide:
 - line_index: which of the 3 lines you back (default 0, the highest final probability; pick another only with a reason).
 - verdict: BET or SKIP.
-- stake: 0.5 to 3 units in steps of 0.5 (higher = more confident and a cleaner edge). 0 if SKIP.
+- stake: 0.5 to 3 percent of the bankroll in steps of 0.5 (higher = more confident and a cleaner edge). 0 if SKIP.
 - reasons: exactly 3 short reasons, each citing a number or fact from the data.
 - case_against: the single strongest argument against this bet.
 - confidence: 0 to 100, your own final confidence in the call.

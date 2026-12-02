@@ -6,13 +6,15 @@ import { requireAdmin } from '@/lib/require-admin';
 import { getMatchLadder, type LineView } from '@/lib/run-data';
 import { pct, price, rigaTime } from '@/lib/format';
 import { groupOf } from '@/lib/line-stats';
+import { getBankroll } from '@/lib/settings';
+import { stakeLabel } from '@/lib/bankroll';
 
 export const dynamic = 'force-dynamic';
 
 export default async function LadderPage({ params }: { params: Promise<{ runId: string; matchId: string }> }) {
   await requireAdmin();
   const { runId, matchId } = await params;
-  const data = await getMatchLadder(runId, matchId);
+  const [data, bankroll] = await Promise.all([getMatchLadder(runId, matchId), getBankroll()]);
   if (!data) notFound();
   const { match, lines } = data;
 
@@ -54,7 +56,7 @@ export default async function LadderPage({ params }: { params: Promise<{ runId: 
                   <tr key={l.id} className={`border-t border-hair ${l.verdict === 'BET' ? 'bg-accent/5' : ''}`}>
                     <td className="px-3 py-1.5 font-sans text-ink">
                       {l.label}
-                      {l.verdict === 'BET' ? <span className="ml-2 text-accent">BET {l.stake}u</span> : null}
+                      {l.verdict === 'BET' ? <span className="ml-2 text-accent">BET {stakeLabel(l.stake ?? 0, bankroll)}</span> : null}
                     </td>
                     <td>{pct(l.pApex)}</td>
                     <td>{pct(l.pBookie)}</td>

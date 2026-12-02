@@ -1,5 +1,5 @@
 // Settles one ladder line against a final score. Pure code, no AI, no network.
-// Goals-based markets only: stat markets (corners, shots on target, cards, fouls) return
+// Goals-based markets only: stat markets (corners, shots on target) return
 // null, because football-data.org does not give those numbers. null means "cannot settle
 // from the score", never a guess.
 export type LineResult = 'win' | 'loss' | 'push';
@@ -52,11 +52,11 @@ export function settleGoalLine(line: { market: string; line: number | null; side
     case 'WIN_BTTS':
       return ((line.side === 'home' && homeWon) || (line.side === 'away' && awayWon)) && home >= 1 && away >= 1 ? 'win' : 'loss';
     default:
-      return null; // corners, shots on target, cards, fouls
+      return null; // corners, shots on target
   }
 }
 
-// Profit in units for a settled line at the stake and odds it was backed with.
+// Profit in % of the bankroll (stake is also % of the bankroll) for a settled line at the stake and odds it was backed with.
 export function unitsFor(result: LineResult, stake: number, odds: number | null): number | null {
   if (result === 'push') return 0;
   if (result === 'loss') return -stake;
