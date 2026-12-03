@@ -55,6 +55,7 @@ export const EXPERIMENTS: Experiment[] = [
   { id: 25, parent: 13, change: 'Bets placed at the best pre-match price across bookmakers instead of Bet365, pick rule (a)', patch: (s) => edit(s, (c) => { c.eval.price = 'best'; }) },
   { id: 26, parent: 25, change: 'Shin de-vig for the bookie probability (was proportional)', patch: (s) => edit(s, (c) => { c.model.devig = 'shin'; }) },
   { id: 27, parent: 25, change: 'Power de-vig for the bookie probability (was proportional)', patch: (s) => edit(s, (c) => { c.model.devig = 'power'; }) },
+  { id: 28, parent: 27, change: 'Pick rule (b) (odds 1.45 to 2.00, probability at least 60%, best profit per euro) instead of rule (a), best price, power de-vig', patch: (s) => edit(s, (c) => { c.eval.pick.rule = 'b'; }) },
 ];
 
 // ---- diffing: how many settings differ between parent and child ---------------------------

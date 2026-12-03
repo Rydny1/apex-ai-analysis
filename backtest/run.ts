@@ -13,6 +13,7 @@ import { EXPERIMENTS, MAX_EXPERIMENTS, settingsFor, type Settings } from './src/
 import { scoreSeason, toRecords, type BlendConfig, type LineRec, type SeasonResult } from './src/evaluate';
 import { Predictor, type Prediction } from './src/model';
 import { learnWeights } from './src/learn';
+import { FinalRefused, runFinal } from './final';
 
 const ROOT = __dirname;
 const RESULTS = path.join(ROOT, 'results');
@@ -184,8 +185,16 @@ function main() {
     return;
   }
   if (args.includes('--final')) {
-    console.error('Use: npm run backtest:final  (see backtest/final.ts)');
-    process.exit(2);
+    try {
+      runFinal(args);
+    } catch (e) {
+      if (e instanceof FinalRefused) {
+        console.error(e.message);
+        process.exit(6);
+      }
+      throw e;
+    }
+    return;
   }
   const log = loadLog();
   if (args.includes('--check')) {
