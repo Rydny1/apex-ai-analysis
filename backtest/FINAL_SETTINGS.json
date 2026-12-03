@@ -1,0 +1,83 @@
+{
+ "note": "Frozen 2026-12-03 before the single locked run. Chosen by the rule in DECISIONS.md D2.",
+ "configs": [
+  {
+   "label": "candidate: market probability (power de-vig) at the best price, pick rule (a), flat 2%",
+   "experiment": 27,
+   "settings": {
+    "model": {
+     "kind": "ratings",
+     "ratings": {
+      "halfLifeDays": 180,
+      "priorWeight": 4,
+      "newTeamStrength": 0.12,
+      "iterations": 30
+     },
+     "dc": "off",
+     "phiScale": 1,
+     "devig": "power",
+     "statRatings": true,
+     "proxies": {
+      "restDays": 0,
+      "form": 0,
+      "lateSeason": 0,
+      "refereeCorners": 0
+     }
+    },
+    "eval": {
+     "price": "best",
+     "blend": {
+      "mode": "linear",
+      "weights": {},
+      "defaultWeight": 0.6
+     },
+     "pick": {
+      "rule": "a",
+      "minEdge": 0
+     },
+     "staking": "flat",
+     "learnBlend": true
+    }
+   }
+  },
+  {
+   "label": "APEX v5 as built (last 10 matches, fixed blend 0.6, Bet365 price, pick rule (a), flat 2%)",
+   "experiment": 2,
+   "settings": {
+    "model": {
+     "kind": "apex-v5",
+     "ratings": {
+      "halfLifeDays": 180,
+      "priorWeight": 4,
+      "newTeamStrength": 0.12,
+      "iterations": 30
+     },
+     "dc": "off",
+     "phiScale": 1,
+     "devig": "proportional",
+     "statRatings": true,
+     "proxies": {
+      "restDays": 0,
+      "form": 0,
+      "lateSeason": 0,
+      "refereeCorners": 0
+     }
+    },
+    "eval": {
+     "price": "b365",
+     "blend": {
+      "mode": "linear",
+      "weights": {},
+      "defaultWeight": 0.6
+     },
+     "pick": {
+      "rule": "a",
+      "minEdge": 0
+     },
+     "staking": "flat",
+     "learnBlend": false
+    }
+   }
+  }
+ ]
+}
