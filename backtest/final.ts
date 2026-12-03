@@ -122,7 +122,7 @@ export function runFinal(args: string[]): void {
 
   const predictor = new Predictor(store, settings.model);
   const preds = locked.map((m) => predictor.predict(m));
-  const records = toRecords(preds, blend);
+  const records = toRecords(preds, blend, settings.eval.price);
   const seasons: SeasonResult[] = [];
   const bets: FinalResult['bets'] = [];
   const evalCfg = { ...settings.eval, blend };

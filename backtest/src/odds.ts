@@ -25,23 +25,25 @@ function put(map: Map<string, Consensus>, market: string, line: number | null, s
   map.set(lineKey(market, line, side), { market, line, side, pBookie, bestOdds: price, bestBook: 'b365', medianOdds: price, nBooks: 1 });
 }
 
-function addGroup(map: Map<string, Consensus>, entries: { market: string; line: number | null; side: string }[], avg: (number | null)[], b365: (number | null)[]) {
+function addGroup(map: Map<string, Consensus>, entries: { market: string; line: number | null; side: string }[], avg: (number | null)[], b365: (number | null)[], best?: (number | null)[]) {
   const p = devig(avg) ?? devig(b365);
   if (p === null) return;
-  entries.forEach((e, i) => put(map, e.market, e.line, e.side, p[i], b365[i] ?? avg[i]));
+  // the price is Bet365's by default; with `best` it is the best price across bookmakers (the probability is the same)
+  entries.forEach((e, i) => put(map, e.market, e.line, e.side, p[i], (best ? best[i] : null) ?? b365[i] ?? avg[i]));
 }
 
-export function consensusFor(m: Match): Map<string, Consensus> {
+export function consensusFor(m: Match, price: 'b365' | 'max' = 'b365'): Map<string, Consensus> {
   const map = new Map<string, Consensus>();
-  const { b365, avg } = m.pre;
-  addGroup(map, [{ market: '1X2', line: null, side: 'home' }, { market: '1X2', line: null, side: 'draw' }, { market: '1X2', line: null, side: 'away' }], [avg.h, avg.d, avg.a] as Triple, [b365.h, b365.d, b365.a] as Triple);
-  addGroup(map, [{ market: 'OU', line: 2.5, side: 'over' }, { market: 'OU', line: 2.5, side: 'under' }], [avg.o25, avg.u25], [b365.o25, b365.u25]);
+  const { b365, avg, max } = m.pre;
+  const best = price === 'max';
+  addGroup(map, [{ market: '1X2', line: null, side: 'home' }, { market: '1X2', line: null, side: 'draw' }, { market: '1X2', line: null, side: 'away' }], [avg.h, avg.d, avg.a] as Triple, [b365.h, b365.d, b365.a] as Triple, best ? [max.h, max.d, max.a] : undefined);
+  addGroup(map, [{ market: 'OU', line: 2.5, side: 'over' }, { market: 'OU', line: 2.5, side: 'under' }], [avg.o25, avg.u25], [b365.o25, b365.u25], best ? [max.o25, max.u25] : undefined);
   const L = b365.ahLine;
   if (L !== null && (L * 2) % 1 === 0) {
     if (L === 0) {
-      addGroup(map, [{ market: 'DNB', line: null, side: 'home' }, { market: 'DNB', line: null, side: 'away' }], [avg.ahH, avg.ahA], [b365.ahH, b365.ahA]);
+      addGroup(map, [{ market: 'DNB', line: null, side: 'home' }, { market: 'DNB', line: null, side: 'away' }], [avg.ahH, avg.ahA], [b365.ahH, b365.ahA], best ? [max.ahH, max.ahA] : undefined);
     } else {
-      addGroup(map, [{ market: 'AH', line: L, side: 'home' }, { market: 'AH', line: -L, side: 'away' }], [avg.ahH, avg.ahA], [b365.ahH, b365.ahA]);
+      addGroup(map, [{ market: 'AH', line: L, side: 'home' }, { market: 'AH', line: -L, side: 'away' }], [avg.ahH, avg.ahA], [b365.ahH, b365.ahA], best ? [max.ahH, max.ahA] : undefined);
     }
   }
   return map;

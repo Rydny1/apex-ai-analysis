@@ -12,6 +12,7 @@ import { buildMatchModel, poolBaselines, type MatchModel } from '../../src/lib/e
 import type { StandingRow } from '../../src/lib/data/football-data-org';
 import { DataStore, type Match } from './data';
 import { consensusFor } from './odds';
+import { lineKey } from '../../src/lib/data/odds';
 import { dixonColesGrid, expectedCounts, fitRatings, fitRho, pickCorners, pickGoals, pickSot, type Fitted, type RatingParams } from './ratings';
 
 const DAY_MS = 86_400_000;
@@ -51,6 +52,7 @@ export interface PredLine {
   pApex: number;
   pBookie: number | null;
   odds: number | null;
+  oddsBest: number | null; // best price across bookmakers (Football-Data Max columns), same line
 }
 export interface Prediction {
   match: Match;
@@ -117,9 +119,10 @@ export class Predictor {
     const grid = this.cfg.kind === 'ratings' ? this.goalGrid(m, history, asOf, model) : undefined;
     const raw = generateLadder(model, m.home, m.away, grid ? { goalGrid: grid } : {});
     const blended = blendLines(raw, consensusFor(m));
+    const bestPrices = consensusFor(m, 'max');
     return {
       match: m,
-      lines: blended.map((l) => ({ market: l.market, line: l.line, side: l.side, label: l.label, pApex: l.pApex, pBookie: l.pBookie, odds: l.odds })),
+      lines: blended.map((l) => ({ market: l.market, line: l.line, side: l.side, label: l.label, pApex: l.pApex, pBookie: l.pBookie, odds: l.odds, oddsBest: bestPrices.get(lineKey(l.market, l.line, l.side))?.bestOdds ?? null })),
     };
   }
 

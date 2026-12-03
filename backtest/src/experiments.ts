@@ -51,6 +51,8 @@ export const EXPERIMENTS: Experiment[] = [
   { id: 21, parent: 3, change: 'Proxy: late-season mid-table teams with nothing to play for score 10% less', patch: (s) => edit(s, (c) => { c.model.proxies.lateSeason = 0.1; }) },
   { id: 22, parent: 3, change: 'Proxy: referee corners tendency (shrunk toward 1 with 10 matches), full strength', patch: (s) => edit(s, (c) => { c.model.proxies.refereeCorners = 1; }) },
   { id: 23, parent: 3, change: 'Fixed blend weight 0.2 on APEX instead of 0.6', patch: (s) => edit(s, (c) => { c.eval.blend.defaultWeight = 0.2; }) },
+  { id: 24, parent: 16, change: 'Bets placed at the best pre-match price across bookmakers instead of Bet365 (probabilities unchanged), with pick rule (b)', patch: (s) => edit(s, (c) => { c.eval.price = 'best'; }) },
+  { id: 25, parent: 13, change: 'Bets placed at the best pre-match price across bookmakers instead of Bet365, pick rule (a)', patch: (s) => edit(s, (c) => { c.eval.price = 'best'; }) },
 ];
 
 // ---- diffing: how many settings differ between parent and child ---------------------------

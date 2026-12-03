@@ -11,7 +11,7 @@ import { lineKey } from '../../src/lib/data/odds';
 const emptyPre = {
   b365: { h: null, d: null, a: null, o25: null, u25: null, ahLine: null, ahH: null, ahA: null },
   avg: { h: null, d: null, a: null, o25: null, u25: null, ahH: null, ahA: null },
-  max: { h: null, d: null, a: null, o25: null, u25: null },
+  max: { h: null, d: null, a: null, o25: null, u25: null, ahH: null, ahA: null },
 };
 const emptyClose = { ps: { h: null, d: null, a: null, o25: null, u25: null, ahLine: null, ahH: null, ahA: null }, avg: { h: null, d: null, a: null } };
 

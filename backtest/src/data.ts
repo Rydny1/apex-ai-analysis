@@ -21,7 +21,7 @@ const RAW_DIR = path.join(__dirname, '..', 'data', 'raw');
 export interface Prices {
   b365: { h: number | null; d: number | null; a: number | null; o25: number | null; u25: number | null; ahLine: number | null; ahH: number | null; ahA: number | null };
   avg: { h: number | null; d: number | null; a: number | null; o25: number | null; u25: number | null; ahH: number | null; ahA: number | null };
-  max: { h: number | null; d: number | null; a: number | null; o25: number | null; u25: number | null };
+  max: { h: number | null; d: number | null; a: number | null; o25: number | null; u25: number | null; ahH: number | null; ahA: number | null };
 }
 export interface ClosingPrices {
   ps: { h: number | null; d: number | null; a: number | null; o25: number | null; u25: number | null; ahLine: number | null; ahH: number | null; ahA: number | null };
@@ -106,7 +106,7 @@ export function rowToMatch(r: Record<string, string>, season: string, league: Le
     pre: {
       b365: { h: odd(r.B365H), d: odd(r.B365D), a: odd(r.B365A), o25: odd(r['B365>2.5']), u25: odd(r['B365<2.5']), ahLine: num(r.AHh), ahH: odd(r.B365AHH), ahA: odd(r.B365AHA) },
       avg: { h: odd(r.AvgH), d: odd(r.AvgD), a: odd(r.AvgA), o25: odd(r['Avg>2.5']), u25: odd(r['Avg<2.5']), ahH: odd(r.AvgAHH), ahA: odd(r.AvgAHA) },
-      max: { h: odd(r.MaxH), d: odd(r.MaxD), a: odd(r.MaxA), o25: odd(r['Max>2.5']), u25: odd(r['Max<2.5']) },
+      max: { h: odd(r.MaxH), d: odd(r.MaxD), a: odd(r.MaxA), o25: odd(r['Max>2.5']), u25: odd(r['Max<2.5']), ahH: odd(r.MaxAHH), ahA: odd(r.MaxAHA) },
     },
     close: {
       ps: { h: odd(r.PSCH), d: odd(r.PSCD), a: odd(r.PSCA), o25: odd(r['PC>2.5']), u25: odd(r['PC<2.5']), ahLine: num(r.AHCh), ahH: odd(r.PCAHH), ahA: odd(r.PCAHA) },

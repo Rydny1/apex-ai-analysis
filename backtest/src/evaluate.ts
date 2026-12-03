@@ -22,13 +22,17 @@ export interface PickConfig {
 }
 export type Staking = 'flat' | 'kelly';
 
+export type PriceSource = 'b365' | 'best';
+
 export interface EvalConfig {
+  price: PriceSource; // the price bets are placed at: Bet365 pre-match, or the best pre-match price across bookmakers
   blend: BlendConfig;
   pick: PickConfig;
   staking: Staking;
 }
 
 export const DEFAULT_EVAL: EvalConfig = {
+  price: 'b365',
   blend: { mode: 'linear', weights: {}, defaultWeight: 0.6 },
   pick: { rule: 'a', minEdge: 0 },
   staking: 'flat',
@@ -84,13 +88,13 @@ export function weightFor(cfg: BlendConfig, group: string): number {
   return cfg.weights[group] ?? cfg.defaultWeight;
 }
 
-export function toRecords(preds: Prediction[], blend: BlendConfig): LineRec[] {
+export function toRecords(preds: Prediction[], blend: BlendConfig, price: PriceSource = 'b365'): LineRec[] {
   const out: LineRec[] = [];
   for (const pr of preds) {
     for (const l of pr.lines) {
       const group = groupOf(l.market);
       const p = blendP(l.pApex, l.pBookie, weightFor(blend, group), blend.mode);
-      out.push({ match: pr.match, market: l.market, line: l.line, side: l.side, label: l.label, group, p, pApex: l.pApex, pBookie: l.pBookie, odds: l.odds, outcome: settle(pr.match, l) });
+      out.push({ match: pr.match, market: l.market, line: l.line, side: l.side, label: l.label, group, p, pApex: l.pApex, pBookie: l.pBookie, odds: price === 'best' ? l.oddsBest : l.odds, outcome: settle(pr.match, l) });
     }
   }
   if (blend.mode === 'logit') renormalise1X2(out);

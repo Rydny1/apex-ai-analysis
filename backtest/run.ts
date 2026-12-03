@@ -68,7 +68,7 @@ export function evaluateSettings(settings: Settings, preds: Prediction[]): { sea
       learned[season] = w;
       blend = { ...blend, weights: w };
     }
-    const recs = toRecords(bySeason(season), blend);
+    const recs = toRecords(bySeason(season), blend, settings.eval.price);
     seasons.push(scoreSeason(season, recs, { ...settings.eval, blend }));
   }
   return { seasons, learned: settings.eval.learnBlend ? learned : null };
