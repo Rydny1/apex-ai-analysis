@@ -80,7 +80,7 @@ export function flagsFor(seasons: SeasonResult[]): string[] {
   for (const s of seasons) {
     const a = s.accuracy;
     if (a.pinnacle !== null && a.blendOnPinnacleItems !== null && a.blendOnPinnacleItems < a.pinnacle - 0.002) flags.push(`TOO GOOD ${seasonLabel(s.season)}: blend log loss ${a.blendOnPinnacleItems.toFixed(4)} beats Pinnacle closing ${a.pinnacle.toFixed(4)} by more than 0.002`);
-    if (s.picks.n >= 300 && (s.picks.growthPct > 10 || (s.picks.roiPct ?? 0) > 10)) flags.push(`TOO GOOD ${seasonLabel(s.season)}: ${s.picks.n} bets, growth ${f1(s.picks.growthPct)}%, ROI ${f1(s.picks.roiPct)}%`);
+    if (s.picks.n >= 300 && (s.picks.roiPct ?? 0) > 10) flags.push(`TOO GOOD ${seasonLabel(s.season)}: ${s.picks.n} bets, ROI ${f1(s.picks.roiPct)}%`);
   }
   return flags;
 }
@@ -106,6 +106,9 @@ Columns with two numbers read **2023/24 / 2024/25**. "Growth" is % growth of a 1
 items that also have a Pinnacle closing price, with Pinnacle closing as a third number.
 "Odds v close" is the average odds of the picks against the average Pinnacle closing odds of the same picks.
 Corners and SOT columns are the calibration pass mark (10-point bands with 100+ lines within 3 points).
+
+Guard wording (spec section 3.6, fixed 2026-12-03, approved by Rydny): "too good" means ROI (profit per euro staked) above +10%
+over 300+ bets, or beating Pinnacle closing log loss by more than 0.002. Growth of a 100 bankroll is reported but is not a trigger.
 
 Engine change logged here (spec section 3.1): \`generateLadder()\` in src/lib/engine/ladder.ts gained an optional
 \`goalGrid\` argument so the Dixon-Coles score grid can be used. Default behaviour is unchanged and tested.

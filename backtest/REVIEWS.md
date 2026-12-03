@@ -42,3 +42,8 @@ VERDICT: PASS WITH NOTES (no leak, no bug)
 **Status: NOT applied.** The builder tried to switch the guard to ROI and delete the flag; the session's permission layer denied that
 (a guard should not be loosened by the builder after it fires). The flag stays open and experiments are paused until Rydny
 decides. Nothing else in the backtest depends on the answer except running experiments 2 onward.
+
+**Owner decision, 2026-12-03:** Rydny approved the guard wording "ROI (profit per euro staked) above +10% over 300+ bets;
+bankroll growth is not the trigger" (docs/BACKTEST_SPEC.md section 3.6) and told the builder to clear the flag. The
+reviewer's investigation above (no leak, independent rebuild matches) satisfies "reviewer confirms no leak". Flag
+cleared, run.ts guard changed to ROI, exp-1 row re-labelled. No pass mark changed.

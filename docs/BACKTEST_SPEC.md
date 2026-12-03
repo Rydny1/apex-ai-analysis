@@ -67,14 +67,13 @@ Answer with real past data, before more money is risked:
    match with an absurd score and assert that no prediction changes.
 4. **Locked season guard.** `2025/26` and `2026/27` files are only loaded by
    `npm run backtest -- --final`. That command can run once: it writes `backtest/FINAL_LOCK` with
-   the timestamp and a hash of the code. A second `--final` run is refused unless Rydny approves,
-   and any re-run is reported.
+   the timestamp and a hash of the code. A second `--final` run is refused, with one exception
+   (approved by Rydny 2026-12-03): if a bug is found after `--final`, it is fixed and the final run
+   is repeated once. Both results are then reported side by side, and the re-run is logged.
 5. **One change per experiment.** Every run appends one row to `backtest/EXPERIMENTS.md`: number,
    date, the one thing changed, settings, all section 6 numbers. Max 60 experiments on the tuning
    seasons. If the cap is hit, stop and report.
-6. **Too good = bug.** If any experiment beats the Pinnacle closing odds on accuracy by a clear
-   margin, or shows profit above +10% over 300+ bets, stop and look for a leak before continuing.
-   Real models rarely do this.
+6. **Too good = bug.** If any experiment beats the Pinnacle closing odds on accuracy by a clear margin, or shows profit per euro staked (ROI) above +10% over 300+ bets, stop and look for a leak before continuing. Bankroll growth over a whole season is NOT the trigger. (Wording fixed 2026-12-03, approved by Rydny.)
 7. Same random seed everywhere. Re-running an experiment must give the same numbers.
 
 ## 4. What to test, in order (one at a time)
@@ -114,6 +113,20 @@ surprises you (a big jump in profit or accuracy from one change). Paste its verd
 4. On the finished report (every claim matches a number in `backtest/results/`).
 If you disagree with a BLOCKER, write why in `REVIEWS.md` and ask the reviewer again. Two
 disagreements on the same point = stop and leave it for Rydny.
+
+## 4c. Decisions without Rydny (added 2026-12-03, approved by Rydny)
+
+Rydny does not answer questions during the backtest. Every decision goes to a separate subagent,
+`apex-lead` (`.claude/agents/apex-lead.md`, a senior quant lead, read-only). It decides, the builder
+carries it out, and the builder logs each one in `backtest/DECISIONS.md` (question, options,
+decision, reason). Two reviewer disagreements on the same point also go to the lead.
+
+The lead may decide anything EXCEPT these four, which are the only things allowed to stop the work:
+1. Changing the section 6 pass marks.
+2. Loosening a guard without the reviewer confirming there is no leak.
+3. Re-running the locked seasons (one exception: a bug found after `--final` is fixed and re-run
+   once, both results reported side by side).
+4. Adding a paid service, or deleting real data.
 
 ## 5. Final run
 
