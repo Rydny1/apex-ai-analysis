@@ -14,6 +14,7 @@ import { scoreSeason, toRecords, type BlendConfig, type LineRec, type SeasonResu
 import { Predictor, type Prediction } from './src/model';
 import { learnWeights } from './src/learn';
 import { FinalRefused, runFinal } from './final';
+import { flagsFor } from './src/flags';
 
 const ROOT = __dirname;
 const RESULTS = path.join(ROOT, 'results');
@@ -77,16 +78,6 @@ export function evaluateSettings(settings: Settings, preds: Prediction[]): { sea
 
 const f1 = (x: number | null | undefined, d = 1) => (x === null || x === undefined || !Number.isFinite(x) ? '-' : x.toFixed(d));
 const pair = (f: (s: SeasonResult) => string, r: SeasonResult[]) => r.map(f).join(' / ');
-
-export function flagsFor(seasons: SeasonResult[]): string[] {
-  const flags: string[] = [];
-  for (const s of seasons) {
-    const a = s.accuracy;
-    if (a.pinnacle !== null && a.blendOnPinnacleItems !== null && a.blendOnPinnacleItems < a.pinnacle - 0.002) flags.push(`TOO GOOD ${seasonLabel(s.season)}: blend log loss ${a.blendOnPinnacleItems.toFixed(4)} beats Pinnacle closing ${a.pinnacle.toFixed(4)} by more than 0.002`);
-    if (s.picks.placed >= 300 && (s.picks.roiPct ?? 0) > 10) flags.push(`TOO GOOD ${seasonLabel(s.season)}: ${s.picks.n} bets, ROI ${f1(s.picks.roiPct)}%`);
-  }
-  return flags;
-}
 
 export function rowFor(r: ExperimentResult): string {
   const flat = (s: SeasonResult) => (r.settings.eval.staking === 'flat' ? s.picks : s.alt);

@@ -109,7 +109,7 @@ export function rowToMatch(r: Record<string, string>, season: string, league: Le
       max: { h: odd(r.MaxH), d: odd(r.MaxD), a: odd(r.MaxA), o25: odd(r['Max>2.5']), u25: odd(r['Max<2.5']), ahH: odd(r.MaxAHH), ahA: odd(r.MaxAHA) },
     },
     close: {
-      ps: { h: odd(r.PSCH), d: odd(r.PSCD), a: odd(r.PSCA), o25: odd(r['PC>2.5']), u25: odd(r['PC<2.5']), ahLine: num(r.AHCh), ahH: odd(r.PCAHH), ahA: odd(r.PCAHA) },
+      ps: { h: odd(r.PSCH ?? r.PCH), d: odd(r.PSCD ?? r.PCD), a: odd(r.PSCA ?? r.PCA), o25: odd(r['PC>2.5']), u25: odd(r['PC<2.5']), ahLine: num(r.AHCh), ahH: odd(r.PCAHH), ahA: odd(r.PCAHA) },
       avg: { h: odd(r.AvgCH), d: odd(r.AvgCD), a: odd(r.AvgCA) },
     },
   };

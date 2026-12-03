@@ -47,3 +47,34 @@ decides. Nothing else in the backtest depends on the answer except running exper
 bankroll growth is not the trigger" (docs/BACKTEST_SPEC.md section 3.6) and told the builder to clear the flag. The
 reviewer's investigation above (no leak, independent rebuild matches) satisfies "reviewer confirms no leak". Flag
 cleared, run.ts guard changed to ROI, exp-1 row re-labelled. No pass mark changed.
+
+## Review 3 - after 15 experiments (checkpoint 2 of spec 4b; covers experiments 1-15, logged late), 2026-12-03
+
+VERDICT: PASS WITH NOTES (no BLOCKER). Full list as returned by the reviewer, with the builder's response:
+- Pass marks unchanged in git history; tests pass; `--check` re-ran all 15, same numbers; no locked data loaded; sandbox refuses with a key set. OK.
+- One change per experiment enforced and logged (15 rows). OK.
+- Exps 13/14 learning weight 0 is a real result, not a bug (the model's moves away from the market lean the wrong way). Exp 14 equals exp 13 equals exp 1: reported as one finding.
+- NOTE flat staking had no ruin stop. **Fixed:** the bankroll path stops at 0; hit rate, ROI and losing runs still count every bet (test added).
+- NOTE corners/SOT: one side per line is right, but lines are correlated; every failure is 3.0-3.5 points and flips with unrelated changes. **Response:** report the worst gap, do not tune phi toward the line (lead decision D2: corners and SOT dropped).
+- NOTE duplicate launch cleanup acceptable; no lock against two runs. **Fixed:** pid lock with signal handling.
+- NOTE codeVersion not reliable. **Fixed:** commit plus "+uncommitted" flag (the flag itself had a path bug, fixed after review 4).
+- NOTE "no bets" should not show as 0%. **Fixed.**
+- NOTE coverage limits (AH lines beyond +-1.5 have no item; DC/DNB lines count 1X2 outcomes several times). **Response:** stated in the report limits.
+
+## Review 4 - after experiments 16-25, 2026-12-03
+
+VERDICT: BLOCKED for the final run only (tuning experiments could continue). BLOCKERs and fixes:
+- stale `run.lock` from an interrupted run, signals not handled: **fixed** (pid-based lock, stale lock taken over, SIGINT/SIGTERM handled).
+- final.ts could run only one configuration: **fixed** (list of frozen configurations, one invocation).
+- final.ts must refuse a dirty tree, store the git commit, hash more files: **fixed.**
+- locked CSVs must be checked against CHECKSUMS.txt before reading: **fixed** (done before the lock so a bad copy does not burn the run).
+- lock must be created atomically: **fixed** (`wx`).
+- two entry points: **fixed** (`backtest:final` script removed; `npm run backtest -- --final` is the only route).
+- Notes accepted: best price is a maximum across bookmakers and beating the close at that price is mechanical (stated in FINAL_SETTINGS.md and the report); Kelly flags use placed bets (fixed); rebuild note added to EXPERIMENTS.md; proxy limits stated in the report.
+
+## Review 5 - checkpoint before --final, 2026-12-03
+
+VERDICT: BLOCKED. One BLOCKER, and notes:
+- BLOCKER: Pinnacle closing columns are read under one name set and the run had no header check before the lock; missing or renamed columns would silently turn "Beating the final price" into a fail and cost the one re-run. **Fixed:** alternate names accepted (PCH/PCD/PCA for PSCH/PSCD/PSCA), a header check (column names only) before the lock refuses on missing core columns and records Pinnacle warnings in FINAL_LOCK, and what the report does if Pinnacle closing is absent is written down in FINAL_SETTINGS.md and DECISIONS.md D6 before the run.
+- NOTE code hash misses line-stats.ts, data/odds.ts, config.ts: **fixed.** NOTE re-run could change settings: **fixed** (settings hash in the lock; the re-run refuses if it differs). NOTE too-good guard not applied to locked results: **fixed** (`flags` in final.json). NOTE no dry run of the real settings: **added** (all four configurations through runFinal on stub data). NOTE pass per season vs pooled: **decided** in D5 (2025/26 judges; 2026/27 bonus, not pooled). NOTE REVIEWS.md incomplete: **fixed** (this file).
+- Confirmed by the reviewer: frozen settings equal the registry; locked CSVs appear in exactly one commit (the download); `loadLockedSeasons` is called only from final.ts; de-vig maths correct (checked by hand); best price does not leak into probabilities.

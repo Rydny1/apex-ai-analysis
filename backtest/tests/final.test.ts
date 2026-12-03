@@ -28,6 +28,7 @@ function setup(experiments = [2]) {
       return fakeLocked();
     },
     verifyLockedChecksums: () => [],
+    checkLockedHeaders: () => ({ problems: [], warnings: [] }),
     gitCommit: () => 'abc123',
     gitDirty: () => [],
     codeHash: () => hash,

@@ -19,3 +19,17 @@ Every decision made during the backtest without asking Rydny (docs/BACKTEST_SPEC
 - Question: after experiments 26 (Shin), 27 (power) and 28 (rule b, best price, power) which configuration is frozen?
 - Results (2023/24 / 2024/25): bookie log loss proportional 0.7357/0.7481, Shin 0.7347/0.7476, power 0.7344/0.7475 (power best in both seasons, so power wins). Exp 27 ROI +3.9 / -0.7 (1225 / 1325 bets); exp 28 ROI +2.8 / -6.7 (367 / 322 bets).
 - Decision (following apex-lead D2, no new question needed): no configuration has ROI above 0% in both seasons, so freeze the honest candidate (experiment 27) plus the as-built v5 (experiment 2), both in one final run. See FINAL_SETTINGS.md.
+
+## D4 - accumulators on locked data, 2026-12-03
+- Question: rule (b) and (c) picks are not produced by the two frozen configs. Where do accumulator numbers come from?
+- Options: tuning seasons only; add report-only configs to the same single final run.
+- Decision (apex-lead): add exp 28 (rule b) and a new exp 29 (rule c, one change from exp 27, run on both tuning seasons first) to the same single final run as report-only configurations, frozen before FINAL_LOCK. Pass marks are still judged on exp 27 only. Accumulators on tuning AND locked seasons; if rule c has too few legs for a 10-leg slip, the report says so.
+- Reason: accumulator numbers that never touch the locked data would be a tuning result dressed up as final; freezing before the lock keeps it one run with nothing tuned on locked data. Uses one of the 2 reserve experiments (29 of 60).
+
+## D5 - which locked season judges the profit mark, 2026-12-03
+- Decision (apex-lead): the mark "profit above 0% on the locked season with 300+ bets" is judged on 2025/26 alone. 2026/27 is the bonus forward check, reported separately, never pooled. If 2026/27 has fewer than 300 bets: report ROI and bet count and say "too few bets to judge", no pass or fail. If 2025/26 itself has fewer than 300 bets the mark is a FAIL.
+- Reason: section 2 names 2025/26 the locked test season; pooling a partial season would change the pass mark.
+
+## D6 - if Pinnacle closing odds are missing or renamed in the locked files, 2026-12-03
+- Decision (apex-lead): accepted Pinnacle closing column names are written into the code before the run (PSCH/PSCD/PSCA, PC>2.5/PC<2.5, PCAHH/PCAHA; the builder also accepts PCH/PCD/PCA for the same bookmaker). Only picks that have a Pinnacle close are measured, and the report states how many picks that covered. If no pick has one, "Beating the final price" is reported as "NOT MEASURED, not a pass". Market-average closing (AvgC*) may be shown as information only and never replaces the mark. A header check before the lock refuses only if core columns are missing; absent Pinnacle columns are a warning, written into FINAL_LOCK.
+- Reason: swapping the benchmark would quietly change a section 6 pass mark; fixing the names in advance stops choosing after the files are opened.

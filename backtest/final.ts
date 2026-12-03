@@ -14,9 +14,10 @@
 // must differ from the first run (a fix was made). Both results are kept side by side.
 import { createHash } from 'node:crypto';
 import { execSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { LOCKED_SEASONS, loadLockedSeasons, loadTuningData, DataStore, type Match } from './src/data';
+import { flagsFor } from './src/flags';
 import { closingOddsFor, scoreSeason, selectBets, toRecords, type LineRec, type SeasonResult } from './src/evaluate';
 import { settingsFor, type Settings } from './src/experiments';
 import { learnWeights } from './src/learn';
@@ -64,6 +65,8 @@ export interface FinalResult {
   codeHash: string;
   run: 'first' | 'bugfix-rerun';
   bugfixReason: string | null;
+  headerWarnings: string[];
+  flags: string[]; // the 'too good' guard applied to the locked results: check by hand if not empty
   configs: ConfigResult[];
 }
 
@@ -72,6 +75,7 @@ export interface Deps {
   root: string;
   loadLocked: () => Match[];
   verifyLockedChecksums: () => string[]; // returns the problems found (empty = fine)
+  checkLockedHeaders: () => { problems: string[]; warnings: string[] }; // column names only, no data rows
   gitCommit: () => string;
   gitDirty: () => string[]; // changed or untracked files that matter (empty = clean)
   codeHash: () => string;
@@ -102,6 +106,9 @@ export function realCodeHash(): string {
     path.join(ROOT, 'data', 'raw', 'CHECKSUMS.txt'),
     path.join(REPO, 'package.json'),
     path.join(REPO, 'package-lock.json'),
+    path.join(REPO, 'src', 'lib', 'line-stats.ts'),
+    path.join(REPO, 'src', 'lib', 'data', 'odds.ts'),
+    path.join(REPO, 'src', 'lib', 'config.ts'),
     ...filesUnder(path.join(REPO, 'src', 'lib', 'engine'), (f) => f.endsWith('.ts') && !f.includes('__tests__')),
   ];
   const h = createHash('sha256');
@@ -127,6 +134,41 @@ function realVerifyLockedChecksums(): string[] {
   return problems;
 }
 
+// Reads only the first line (the column names) of each locked file. Core columns missing = refuse before the lock;
+// Pinnacle closing columns missing = warning (the mark is then reported as NOT MEASURED, decision D6).
+const CORE = ['Date', 'HomeTeam', 'AwayTeam', 'FTHG', 'FTAG'];
+const PRICE_SETS: string[][] = [['B365H', 'B365D', 'B365A'], ['AvgH', 'AvgD', 'AvgA'], ['B365>2.5', 'B365<2.5'], ['Avg>2.5', 'Avg<2.5'], ['AHh', 'B365AHH', 'B365AHA']];
+const PINNACLE_CLOSE: string[][] = [['PSCH', 'PCH'], ['PSCD', 'PCD'], ['PSCA', 'PCA'], ['PC>2.5'], ['PC<2.5'], ['AHCh'], ['PCAHH'], ['PCAHA']];
+
+export function headerReport(columns: string[], file: string): { problems: string[]; warnings: string[] } {
+  const has = (c: string) => columns.includes(c);
+  const problems: string[] = [];
+  const warnings: string[] = [];
+  for (const c of CORE) if (!has(c)) problems.push(`${file}: core column ${c} is missing`);
+  for (const set of PRICE_SETS) if (!set.every(has)) warnings.push(`${file}: price columns ${set.filter((c) => !has(c)).join(',')} missing (falls back or no price)`);
+  if (!['B365H', 'AvgH'].some(has)) problems.push(`${file}: no 1X2 prices at all (B365H / AvgH)`);
+  for (const alt of PINNACLE_CLOSE) if (!alt.some(has)) warnings.push(`${file}: Pinnacle closing column ${alt.join('/')} missing`);
+  return { problems, warnings };
+}
+
+function realCheckLockedHeaders(): { problems: string[]; warnings: string[] } {
+  const out = { problems: [] as string[], warnings: [] as string[] };
+  for (const season of LOCKED_SEASONS) {
+    for (const league of ['E0', 'E1', 'D1', 'I1', 'SP1', 'F1', 'N1', 'P1']) {
+      const name = `${season}_${league}.csv`;
+      const fd = openSync(path.join(ROOT, 'data', 'raw', name), 'r');
+      const buf = Buffer.alloc(8192);
+      const n = readSync(fd, buf, 0, 8192, 0);
+      closeSync(fd);
+      const first = buf.subarray(0, n).toString('utf8').replace(/^\uFEFF/, '').split(/\r?\n/)[0];
+      const r = headerReport(first.split(',').map((c) => c.trim()), name);
+      out.problems.push(...r.problems);
+      out.warnings.push(...r.warnings);
+    }
+  }
+  return out;
+}
+
 function git(cmd: string): string {
   return execSync(`git ${cmd}`, { cwd: REPO, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
 }
@@ -135,6 +177,7 @@ export const REAL_DEPS: Deps = {
   root: ROOT,
   loadLocked: loadLockedSeasons,
   verifyLockedChecksums: realVerifyLockedChecksums,
+  checkLockedHeaders: realCheckLockedHeaders,
   gitCommit: () => git('rev-parse HEAD'),
   gitDirty: () => {
     const tracked = git('status --porcelain -uno').split('\n').filter(Boolean);
@@ -186,10 +229,17 @@ export function runFinal(args: string[], deps: Deps = REAL_DEPS): FinalResult {
   // the locked files are hashed (bytes only, nothing is parsed) BEFORE the lock, so a bad copy does not burn the one run
   const problems = deps.verifyLockedChecksums();
   if (problems.length > 0) refuse('locked data does not match the download: ' + problems.join('; '));
+  const headers = deps.checkLockedHeaders();
+  if (headers.problems.length > 0) refuse('locked files lack core columns: ' + headers.problems.slice(0, 5).join('; '));
+  const settingsHash = createHash('sha256').update(readFileSync(settingsJson)).digest('hex');
+  if (rerun) {
+    const first = JSON.parse(readFileSync(lockPath, 'utf8')) as { settingsHash?: string };
+    if (first.settingsHash !== settingsHash) refuse('the frozen settings differ from the first final run; only code bugs may be fixed in the re-run.');
+  }
   const stamp = deps.now();
   // the atomic create is the guard: two runs at once cannot both get past this line
   try {
-    writeFileSync(rerun ? rerunPath : lockPath, JSON.stringify({ at: stamp, gitCommit: deps.gitCommit(), codeHash: hash, reason: reason || null }, null, 1), { flag: 'wx' });
+    writeFileSync(rerun ? rerunPath : lockPath, JSON.stringify({ at: stamp, gitCommit: deps.gitCommit(), codeHash: hash, settingsHash, headerWarnings: headers.warnings, reason: reason || null }, null, 1), { flag: 'wx' });
   } catch {
     refuse('the lock file could not be created (another final run?).');
   }
@@ -225,7 +275,7 @@ export function runFinal(args: string[], deps: Deps = REAL_DEPS): FinalResult {
     configs.push({ label: cfg.label, experiment: cfg.experiment, blendWeights: weights, seasons, bets });
     for (const s of seasons) deps.log(`[${cfg.label}] ${s.season}: ${s.matches} matches, ${s.picks.n} picks, hit ${s.picks.hitRatePct?.toFixed(1)}%, ROI ${s.picks.roiPct?.toFixed(2)}%, log loss blend ${s.accuracy.apexBlend.toFixed(4)} vs bookie ${s.accuracy.bookie.toFixed(4)}`);
   }
-  const result: FinalResult = { ranAt: stamp, gitCommit: deps.gitCommit(), codeHash: hash, run: rerun ? 'bugfix-rerun' : 'first', bugfixReason: reason || null, configs };
+  const result: FinalResult = { ranAt: stamp, gitCommit: deps.gitCommit(), codeHash: hash, run: rerun ? 'bugfix-rerun' : 'first', bugfixReason: reason || null, headerWarnings: headers.warnings, flags: configs.flatMap((c) => flagsFor(c.seasons).map((f) => `[${c.label}] ${f}`)), configs };
   const out = path.join(deps.root, 'results', rerun ? 'final-rerun.json' : 'final.json');
   writeFileSync(out + '.tmp', JSON.stringify(result, null, 1));
   renameSync(out + '.tmp', out);

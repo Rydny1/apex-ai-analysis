@@ -56,6 +56,7 @@ export const EXPERIMENTS: Experiment[] = [
   { id: 26, parent: 25, change: 'Shin de-vig for the bookie probability (was proportional)', patch: (s) => edit(s, (c) => { c.model.devig = 'shin'; }) },
   { id: 27, parent: 25, change: 'Power de-vig for the bookie probability (was proportional)', patch: (s) => edit(s, (c) => { c.model.devig = 'power'; }) },
   { id: 28, parent: 27, change: 'Pick rule (b) (odds 1.45 to 2.00, probability at least 60%, best profit per euro) instead of rule (a), best price, power de-vig', patch: (s) => edit(s, (c) => { c.eval.pick.rule = 'b'; }) },
+  { id: 29, parent: 27, change: 'Pick rule (c) safe list (odds 1.20 to 1.45, probability at least 80%) instead of rule (a), best price, power de-vig', patch: (s) => edit(s, (c) => { c.eval.pick.rule = 'c'; }) },
 ];
 
 // ---- diffing: how many settings differ between parent and child ---------------------------

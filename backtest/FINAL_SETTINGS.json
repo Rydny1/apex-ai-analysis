@@ -1,5 +1,5 @@
 {
- "note": "Frozen 2026-12-03 before the single locked run. Chosen by the rule in DECISIONS.md D2.",
+ "note": "Frozen 2026-12-03 before the single locked run. Chosen by the rules in DECISIONS.md D2 to D6. Only the first configuration judges the pass marks.",
  "configs": [
   {
    "label": "candidate: market probability (power de-vig) at the best price, pick rule (a), flat 2%",
@@ -76,6 +76,84 @@
      },
      "staking": "flat",
      "learnBlend": false
+    }
+   }
+  },
+  {
+   "label": "report-only: rule (b) odds 1.45-2.00, power de-vig, best price (for 4-leg slips)",
+   "experiment": 28,
+   "settings": {
+    "model": {
+     "kind": "ratings",
+     "ratings": {
+      "halfLifeDays": 180,
+      "priorWeight": 4,
+      "newTeamStrength": 0.12,
+      "iterations": 30
+     },
+     "dc": "off",
+     "phiScale": 1,
+     "devig": "power",
+     "statRatings": true,
+     "proxies": {
+      "restDays": 0,
+      "form": 0,
+      "lateSeason": 0,
+      "refereeCorners": 0
+     }
+    },
+    "eval": {
+     "price": "best",
+     "blend": {
+      "mode": "linear",
+      "weights": {},
+      "defaultWeight": 0.6
+     },
+     "pick": {
+      "rule": "b",
+      "minEdge": 0
+     },
+     "staking": "flat",
+     "learnBlend": true
+    }
+   }
+  },
+  {
+   "label": "report-only: rule (c) safe list odds 1.20-1.45, power de-vig, best price (for 10-leg slips)",
+   "experiment": 29,
+   "settings": {
+    "model": {
+     "kind": "ratings",
+     "ratings": {
+      "halfLifeDays": 180,
+      "priorWeight": 4,
+      "newTeamStrength": 0.12,
+      "iterations": 30
+     },
+     "dc": "off",
+     "phiScale": 1,
+     "devig": "power",
+     "statRatings": true,
+     "proxies": {
+      "restDays": 0,
+      "form": 0,
+      "lateSeason": 0,
+      "refereeCorners": 0
+     }
+    },
+    "eval": {
+     "price": "best",
+     "blend": {
+      "mode": "linear",
+      "weights": {},
+      "defaultWeight": 0.6
+     },
+     "pick": {
+      "rule": "c",
+      "minEdge": 0
+     },
+     "staking": "flat",
+     "learnBlend": true
     }
    }
   }
