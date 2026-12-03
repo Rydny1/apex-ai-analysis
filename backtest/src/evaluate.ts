@@ -181,6 +181,8 @@ export interface SimResult {
   growthPct: number; // % growth of a 100 bankroll
   finalBankroll: number;
   longestLosingRun: number;
+  placed: number; // bets actually staked (Kelly can decide to place none)
+  busted: boolean; // the bankroll reached 0 and betting stopped
   maxDrawdownPct: number;
   path: { t: number; bankroll: number }[];
 }
@@ -199,6 +201,8 @@ export function simulate(bets: LineRec[], staking: Staking, start = 100): SimRes
   let staked = 0;
   let run = 0;
   let longest = 0;
+  let placed = 0;
+  let busted = false;
   const path: { t: number; bankroll: number }[] = [];
   const byDay = new Map<number, LineRec[]>();
   for (const b of bets) {
@@ -218,7 +222,13 @@ export function simulate(bets: LineRec[], staking: Staking, start = 100): SimRes
         const f = (0.25 * (b.p * odds - 1)) / (odds - 1);
         stake = Math.max(0, Math.min(0.02, f)) * base;
       }
+      if (bankroll + delta <= 0) {
+        busted = true;
+        continue;
+      }
+      stake = Math.min(stake, bankroll + delta); // cannot stake more than is left
       if (stake <= 0) continue;
+      placed++;
       if (b.outcome === 'win') {
         delta += stake * (odds - 1);
         wins++;
@@ -250,6 +260,8 @@ export function simulate(bets: LineRec[], staking: Staking, start = 100): SimRes
     growthPct: ((bankroll - start) / start) * 100,
     finalBankroll: bankroll,
     longestLosingRun: longest,
+    placed,
+    busted,
     maxDrawdownPct: maxDd * 100,
     path,
   };

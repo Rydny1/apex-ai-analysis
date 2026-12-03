@@ -16,6 +16,7 @@ const models: Record<string, ModelConfig> = {
   'apex-v5': { ...DEFAULT_MODEL, kind: 'apex-v5' },
   ratings: { ...DEFAULT_MODEL, kind: 'ratings' },
   'ratings+dc(auto)': { ...DEFAULT_MODEL, kind: 'ratings', dc: 'auto' },
+  'ratings+all proxies': { ...DEFAULT_MODEL, kind: 'ratings', proxies: { restDays: 0.01, form: 0.05, lateSeason: 0.1, refereeCorners: 1 } },
 };
 
 function fake(base: Match, over: Partial<Match> & { kickoffMs: number }): Match {

@@ -5,7 +5,7 @@
 //   npm run backtest -- --check          re-run every logged experiment and confirm the numbers repeat
 //   npm run backtest -- --final          run ONCE on 2025/26 + 2026/27 (see final.ts)
 import './src/sandbox'; // must stay the first import: clears secrets, switches the network off
-import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { loadTuningData, TUNING_SEASONS, seasonLabel } from './src/data';
@@ -35,7 +35,9 @@ export interface ExperimentResult {
 
 function gitHead(): string {
   try {
-    return execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    const head = execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    const dirty = execSync('git status --porcelain -- backtest/src backtest/run.ts src/lib/engine', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    return dirty ? head + '+uncommitted' : head;
   } catch {
     return 'unknown';
   }
@@ -88,13 +90,14 @@ export function flagsFor(seasons: SeasonResult[]): string[] {
 export function rowFor(r: ExperimentResult): string {
   const flat = (s: SeasonResult) => (r.settings.eval.staking === 'flat' ? s.picks : s.alt);
   const kelly = (s: SeasonResult) => (r.settings.eval.staking === 'flat' ? s.alt : s.picks);
+  const growth = (x: SeasonResult['picks']) => (x.placed === 0 ? 'no bets' : x.busted ? `${f1(x.growthPct)} (bust)` : f1(x.growthPct));
   const ss = r.seasons;
   const ll = (s: SeasonResult) => `${f1(s.accuracy.apexBlend, 4)}:${f1(s.accuracy.bookie, 4)}`;
   const llPs = (s: SeasonResult) => `${f1(s.accuracy.blendOnPinnacleItems, 4)}:${f1(s.accuracy.bookieOnPinnacleItems, 4)}:${f1(s.accuracy.pinnacle, 4)}`;
   const cal = (s: SeasonResult) => (s.pickCalVerdict.pass ? 'pass' : `fail(${f1(s.pickCalVerdict.worstGap)})`);
   const close = (s: SeasonResult) => `${f1(s.close.avgPickOdds, 3)}v${f1(s.close.avgCloseOdds, 3)}`;
   const stat = (v: { verdict: { pass: boolean; worstGap: number | null } }) => (v.verdict.pass ? 'pass' : `fail(${f1(v.verdict.worstGap)})`);
-  return `| ${r.id} | ${r.date} | ${r.parent ?? '-'} | ${r.change} | ${pair((s) => String(s.picks.n), ss)} | ${pair((s) => f1(s.picks.hitRatePct), ss)} | ${pair((s) => f1(s.picks.roiPct), ss)} | ${pair((s) => f1(flat(s).growthPct), ss)} | ${pair((s) => f1(kelly(s).growthPct), ss)} | ${pair(ll, ss)} | ${pair(llPs, ss)} | ${pair(cal, ss)} | ${pair(close, ss)} | ${pair((s) => stat(s.corners), ss)} | ${pair((s) => stat(s.sot), ss)} | ${r.flags.length ? r.flags.join('; ') : '-'} |`;
+  return `| ${r.id} | ${r.date} | ${r.parent ?? '-'} | ${r.change} | ${pair((s) => String(s.picks.n), ss)} | ${pair((s) => f1(s.picks.hitRatePct), ss)} | ${pair((s) => f1(s.picks.roiPct), ss)} | ${pair((s) => growth(flat(s)), ss)} | ${pair((s) => growth(kelly(s)), ss)} | ${pair(ll, ss)} | ${pair(llPs, ss)} | ${pair(cal, ss)} | ${pair(close, ss)} | ${pair((s) => stat(s.corners), ss)} | ${pair((s) => stat(s.sot), ss)} | ${r.flags.length ? r.flags.join('; ') : '-'} |`;
 }
 
 const HEADER = `# Experiment log
@@ -121,6 +124,24 @@ function loadLog(): ExperimentResult[] {
   return existsSync(LOG_JSON) ? (JSON.parse(readFileSync(LOG_JSON, 'utf8')) as ExperimentResult[]) : [];
 }
 
+const LOCK = path.join(RESULTS, 'run.lock');
+function takeLock() {
+  try {
+    closeSync(openSync(LOCK, 'wx')); // fails if another run holds it
+  } catch {
+    console.error('Another backtest run is in progress (backtest/results/run.lock). Wait for it, or delete the lock if no run is active.');
+    process.exit(5);
+  }
+  const drop = () => {
+    try {
+      unlinkSync(LOCK);
+    } catch {
+      /* already gone */
+    }
+  };
+  process.on('exit', drop);
+}
+
 export function runExperiment(id: number, data = loadTuningData()): ExperimentResult {
   const { settings, changed, parent } = settingsFor(id);
   const exp = EXPERIMENTS.find((e) => e.id === id)!;
@@ -133,6 +154,14 @@ export function runExperiment(id: number, data = loadTuningData()): ExperimentRe
 function main() {
   const args = process.argv.slice(2);
   mkdirSync(RESULTS, { recursive: true });
+  if (!args.includes('--list')) takeLock();
+  if (args.includes('--rebuild')) {
+    // same experiments, re-run with the current code, log rewritten from scratch (used after a code fix)
+    for (const f of [LOG_MD, LOG_JSON]) if (existsSync(f)) unlinkSync(f);
+    const data = loadTuningData();
+    for (const e of EXPERIMENTS) if (!one(e.id, data, [])) return;
+    return;
+  }
   if (args.includes('--list')) {
     for (const e of EXPERIMENTS) console.log(`${e.id}\tparent ${e.parent ?? '-'}\t${e.change}`);
     return;

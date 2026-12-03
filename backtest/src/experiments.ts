@@ -43,6 +43,14 @@ export const EXPERIMENTS: Experiment[] = [
   { id: 13, parent: 3, change: 'Blend weight learned per market group (linear blend, fitted on the other tuning season) instead of fixed 0.6', patch: (s) => edit(s, (c) => { c.eval.learnBlend = true; }) },
   { id: 14, parent: 13, change: 'Learned blend done on log-odds (logistic) instead of probabilities', patch: (s) => edit(s, (c) => { c.eval.blend.mode = 'logit'; }) },
   { id: 15, parent: 3, change: 'Corners and shots from the v5 last-10 shrinkage instead of the ratings fitter', patch: (s) => edit(s, (c) => { c.model.statRatings = false; }) },
+  { id: 16, parent: 13, change: 'Pick rule (b): odds 1.45 to 2.00, probability at least 60%, best profit per euro (was rule a)', patch: (s) => edit(s, (c) => { c.eval.pick.rule = 'b'; }) },
+  { id: 17, parent: 13, change: 'Pick rule (c) safe list: odds 1.20 to 1.45, probability at least 80% (was rule a)', patch: (s) => edit(s, (c) => { c.eval.pick.rule = 'c'; }) },
+  { id: 18, parent: 13, change: 'Quarter Kelly staking capped at 2% of the current bankroll instead of flat 2% (pick rule a)', patch: (s) => edit(s, (c) => { c.eval.staking = 'kelly'; }) },
+  { id: 19, parent: 3, change: 'Proxy: rest-days gap, 1% of expected goals per day of rest difference (capped at 3 days)', patch: (s) => edit(s, (c) => { c.model.proxies.restDays = 0.01; }) },
+  { id: 20, parent: 3, change: 'Proxy: recent form (last 5 results beyond the ratings), strength 0.05', patch: (s) => edit(s, (c) => { c.model.proxies.form = 0.05; }) },
+  { id: 21, parent: 3, change: 'Proxy: late-season mid-table teams with nothing to play for score 10% less', patch: (s) => edit(s, (c) => { c.model.proxies.lateSeason = 0.1; }) },
+  { id: 22, parent: 3, change: 'Proxy: referee corners tendency (shrunk toward 1 with 10 matches), full strength', patch: (s) => edit(s, (c) => { c.model.proxies.refereeCorners = 1; }) },
+  { id: 23, parent: 3, change: 'Fixed blend weight 0.2 on APEX instead of 0.6', patch: (s) => edit(s, (c) => { c.eval.blend.defaultWeight = 0.2; }) },
 ];
 
 // ---- diffing: how many settings differ between parent and child ---------------------------

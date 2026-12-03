@@ -232,5 +232,45 @@ export function proxyMultipliers(px: ProxyParams, m: Match, history: Match[], as
     out.goals.home *= 1 + px.form * pts(m.home);
     out.goals.away *= 1 + px.form * pts(m.away);
   }
+  if (px.lateSeason !== 0) {
+    // Late in the season (75%+ of the league's matches played) a team in the middle of the table has little to
+    // play for: title, Europe and relegation fights sit at the top 3 and the bottom 4 places.
+    const season = history.filter((h) => h.kickoffMs >= seasonStartMs(m.kickoffMs));
+    const teams = new Set<string>();
+    for (const h of season) {
+      teams.add(h.home);
+      teams.add(h.away);
+    }
+    const nTeams = Math.max(teams.size, m.league === 'E1' ? 24 : 18);
+    const total = (nTeams * (nTeams - 1)) / 2 / 1; // matches per half = n(n-1)/2 ... a full season is n(n-1)
+    if (season.length >= 0.75 * 2 * total) {
+      const pts = new Map<string, number>();
+      for (const h of season) {
+        const hp = h.hg > h.ag ? 3 : h.hg === h.ag ? 1 : 0;
+        pts.set(h.home, (pts.get(h.home) ?? 0) + hp);
+        pts.set(h.away, (pts.get(h.away) ?? 0) + (h.ag > h.hg ? 3 : h.hg === h.ag ? 1 : 0));
+      }
+      const ranked = [...pts.entries()].sort((x, y) => y[1] - x[1]).map((e) => e[0]);
+      const idle = (team: string) => {
+        const r = ranked.indexOf(team);
+        return r >= 3 && r < ranked.length - 4;
+      };
+      if (idle(m.home)) out.goals.home *= 1 - px.lateSeason;
+      if (idle(m.away)) out.goals.away *= 1 - px.lateSeason;
+    }
+  }
+  if (px.refereeCorners !== 0 && m.referee) {
+    // this referee's average total corners in past matches, against the league average, shrunk toward 1 with 10 matches
+    const rows = history.filter((h) => h.hc !== null && h.ac !== null);
+    const mine = rows.filter((h) => h.referee === m.referee);
+    if (mine.length > 0 && rows.length > 0) {
+      const avg = (xs: Match[]) => xs.reduce((t, h) => t + (h.hc as number) + (h.ac as number), 0) / xs.length;
+      const rel = avg(mine) / avg(rows);
+      const shrunk = 1 + ((rel - 1) * mine.length) / (mine.length + 10);
+      const f = 1 + px.refereeCorners * (shrunk - 1);
+      out.corners.home *= f;
+      out.corners.away *= f;
+    }
+  }
   return out;
 }
