@@ -1,0 +1,20 @@
+{
+ "candidate": {
+  "calibration": "PASS: all tested bands within 3 points (worst gap -1.6 points)",
+  "accuracy": "NOT APPLICABLE: the model weight is 0, so the blend equals the bookie (log loss 0.7580)",
+  "profit": "FAIL: 1230 bets, ROI -2.75%",
+  "finalPrice": "PASS: average pick odds 1.498 against Pinnacle close 1.497 on 610 of 1230 picks",
+  "corners": "FAIL (dropped): tuning pass / fail, locked pass (worst gap +1.9)",
+  "sot": "FAIL (dropped): tuning pass / fail, locked pass (worst gap +1.7)",
+  "passed": 2
+ },
+ "apexV5AsBuilt": {
+  "calibration": "FAIL: off in 60-70%, 70-80% (worst gap -9.2 points)",
+  "accuracy": "FAIL: blend 0.7768 against bookie 0.7585 (lower is better)",
+  "profit": "FAIL: 1321 bets, ROI -10.45%",
+  "finalPrice": "FAIL: average pick odds 1.605 against Pinnacle close 1.634 on 634 of 1321 picks",
+  "corners": "FAIL (dropped): tuning pass / pass, locked fail (worst gap -3.1)",
+  "sot": "PASS: tuning pass / pass, locked pass (worst gap +1.9)",
+  "passed": 1
+ }
+}

@@ -274,6 +274,7 @@ Notes: the candidate's "beating the final price" uses the best price across book
 | 4 | The as-built APEX model is worse than the bookmaker on accuracy | exp 2 log loss 0.7582 / 0.7673 against bookie 0.7357 / 0.7481 |
 | 5 | Dixon-Coles, rating priors, form, rest days, late-season and referee proxies: no improvement that held in both seasons | exp 8 to 12, 19 to 22 |
 | 6 | Corners and shots on target are not calibrated well enough in both seasons, so they are dropped | exp 3 onward: gaps of 3.0 to 3.5 points in 2024/25 |
+| 8 | The as-built APEX was clearly worse on the locked season than in tuning: hit rate ${f1(v5Locked?.picks.hitRatePct)}% against ${f1(exp(2).seasons[0].picks.hitRatePct)}% / ${f1(exp(2).seasons[1].picks.hitRatePct)}% and profit per euro ${sgn(v5Locked?.picks.roiPct, 2)}% against ${sgn(exp(2).seasons[0].picks.roiPct, 2)}% / ${sgn(exp(2).seasons[1].picks.roiPct, 2)}%; the market-based candidate moved far less (${sgn(candLocked?.picks.roiPct, 2)}% against ${sgn(candTune.seasons[0].picks.roiPct, 2)}% / ${sgn(candTune.seasons[1].picks.roiPct, 2)}%) | locked 2025/26 against tuning, same code |
 | 7 | Betting on value only (rule b) or only on very safe picks (rule c) gave too few bets or lost in 2024/25 | exp 16, 17, 28, 29 |
 
 ## 4. Profit and calibration tables
@@ -333,6 +334,7 @@ ${accaRows.join('\n')}
 - **Injuries, morale, manager news, lineups, weather** and the AI research and judgment layer: no historical data to replay without leaking the future. They can only be judged by live tracking.
 - **Markets without prices in the files** (both teams to score, team totals, corners, shots on target, other lines): tested for accuracy only, not profit.
 - **Asian handicap:** only the main line when it is a whole or half line; quarter lines are skipped.
+- **2026/27 so far has no Pinnacle closing prices** in the files (the columns are missing), so "beating the final price" can only be measured on 2025/26; the 2026/27 numbers are for profit and accuracy only.
 - **Prices:** profit uses Bet365 pre-match odds or the best pre-match price across bookmakers. Files record one snapshot before the match, not the price you would really get at the moment you place the bet.
 - **Corners and shots on target calibration** counts about 20 correlated lines per match, so "100 per band" is easier to reach than 100 independent events.
 - The blend weight was learned on one tuning season and used on the other (cross-fitted); with only two tuning seasons it could not be learned strictly forward in time.

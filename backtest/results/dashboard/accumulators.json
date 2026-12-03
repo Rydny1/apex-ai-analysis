@@ -1,0 +1,90 @@
+[
+ {
+  "label": "4-leg slips, rule (b)",
+  "season": "2023/24",
+  "kind": "tuning",
+  "legs": 4,
+  "slips": 192,
+  "won": 31,
+  "hitPct": 16.145833333333336,
+  "roiPct": 17.860179062499995,
+  "note": "768 bets in order, 192 slips of 4, 0 left over"
+ },
+ {
+  "label": "4-leg slips, rule (b)",
+  "season": "2024/25",
+  "kind": "tuning",
+  "legs": 4,
+  "slips": 193,
+  "won": 21,
+  "hitPct": 10.880829015544041,
+  "roiPct": -18.955349590673578,
+  "note": "772 bets in order, 193 slips of 4, 0 left over"
+ },
+ {
+  "label": "4-leg slips, rule (b)",
+  "season": "2025/26",
+  "kind": "locked",
+  "legs": 4,
+  "slips": 26,
+  "won": 2,
+  "hitPct": 7.6923076923076925,
+  "roiPct": -51.190075000000014,
+  "note": "105 bets in order, 26 slips of 4, 1 left over"
+ },
+ {
+  "label": "4-leg slips, rule (b)",
+  "season": "2026/27",
+  "kind": "bonus",
+  "legs": 4,
+  "slips": 9,
+  "won": 1,
+  "hitPct": 11.11111111111111,
+  "roiPct": -43.41466666666667,
+  "note": "39 bets in order, 9 slips of 4, 3 left over"
+ },
+ {
+  "label": "10-leg slips, safe list rule (c)",
+  "season": "2023/24",
+  "kind": "tuning",
+  "legs": 10,
+  "slips": 3,
+  "won": 0,
+  "hitPct": 0,
+  "roiPct": -100,
+  "note": "31 bets in order, 3 slips of 10, 1 left over"
+ },
+ {
+  "label": "10-leg slips, safe list rule (c)",
+  "season": "2024/25",
+  "kind": "tuning",
+  "legs": 10,
+  "slips": 3,
+  "won": 0,
+  "hitPct": 0,
+  "roiPct": -100,
+  "note": "32 bets in order, 3 slips of 10, 2 left over"
+ },
+ {
+  "label": "10-leg slips, safe list rule (c)",
+  "season": "2025/26",
+  "kind": "locked",
+  "legs": 10,
+  "slips": 7,
+  "won": 0,
+  "hitPct": 0,
+  "roiPct": -100,
+  "note": "79 bets in order, 7 slips of 10, 9 left over"
+ },
+ {
+  "label": "10-leg slips, safe list rule (c)",
+  "season": "2026/27",
+  "kind": "bonus",
+  "legs": 10,
+  "slips": 4,
+  "won": 0,
+  "hitPct": 0,
+  "roiPct": -100,
+  "note": "40 bets in order, 4 slips of 10, 0 left over"
+ }
+]
