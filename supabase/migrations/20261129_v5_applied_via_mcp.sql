@@ -48,8 +48,8 @@ alter table public.manual_runs add column if not exists claimed_at timestamptz;
 update public.manual_runs set status = 'done';
 create index if not exists manual_runs_status_idx on public.manual_runs(status, created_at);
 
--- 7. NOT YET APPLIED (2026-12-02). Admin settings (the bankroll). Read and written by the server only.
--- Until this is applied the app falls back to a bankroll of 100.
+-- 7. APPLIED 2026-12-03 via the Supabase MCP (additive only). Admin settings (the bankroll). Read and written by the server only.
+-- The app falls back to a bankroll of 100 until the admin saves one.
 create table if not exists public.app_settings (
   key text primary key,
   value text not null,
