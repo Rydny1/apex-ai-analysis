@@ -59,6 +59,9 @@ export function pinnacleClosing(m: Match): Map<string, { p: number; odds: number
   add('1X2', null, ['home', 'draw', 'away'], [c.h, c.d, c.a]);
   add('OU', 2.5, ['over', 'under'], [c.o25, c.u25]);
   // the closing handicap line can differ from the pre-match one; it is keyed by its own line
-  if (c.ahLine !== null && (c.ahLine * 2) % 1 === 0 && c.ahLine !== 0) add('AH', null, ['home', 'away'], [c.ahH, c.ahA], [c.ahLine, -c.ahLine]);
+  if (c.ahLine !== null && (c.ahLine * 2) % 1 === 0) {
+    if (c.ahLine === 0) add('DNB', null, ['home', 'away'], [c.ahH, c.ahA]); // AH 0 is draw no bet
+    else add('AH', null, ['home', 'away'], [c.ahH, c.ahA], [c.ahLine, -c.ahLine]);
+  }
   return out;
 }

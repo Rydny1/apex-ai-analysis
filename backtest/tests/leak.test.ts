@@ -115,3 +115,20 @@ describe('sandbox guard', () => {
     expect(findForbiddenEnv({ PATH: '/bin', HOME: '/h' })).toEqual([]);
   });
 });
+
+describe('the 3 hour rule in the store itself', () => {
+  it('a match that kicked off 1h before is not history; one that kicked off 3h before is', () => {
+    const t = targets[0];
+    const asOf = t.kickoffMs;
+    const store = new DataStore([fake(t, { kickoffMs: asOf - HOUR, id: 'F1' }), fake(t, { kickoffMs: asOf - 3 * HOUR, id: 'F3' }), fake(t, { kickoffMs: asOf - 2 * HOUR - 59 * 60_000, id: 'F2' })]);
+    const ids = store.finishedBefore(t.league, asOf).map((m) => m.id);
+    expect(ids).toEqual(['F3']);
+  });
+  it('a match with no kickoff time is history only from the next day', () => {
+    const t = targets[0];
+    const dayStart = Math.floor(t.kickoffMs / DAY) * DAY;
+    const store = new DataStore([fake(t, { kickoffMs: dayStart, hasTime: false, id: 'ND' })]);
+    expect(store.finishedBefore(t.league, dayStart + 20 * HOUR)).toHaveLength(0);
+    expect(store.finishedBefore(t.league, dayStart + DAY)).toHaveLength(1);
+  });
+});

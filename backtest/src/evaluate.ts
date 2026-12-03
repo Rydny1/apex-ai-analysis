@@ -93,7 +93,18 @@ export function toRecords(preds: Prediction[], blend: BlendConfig): LineRec[] {
       out.push({ match: pr.match, market: l.market, line: l.line, side: l.side, label: l.label, group, p, pApex: l.pApex, pBookie: l.pBookie, odds: l.odds, outcome: settle(pr.match, l) });
     }
   }
+  if (blend.mode === 'logit') renormalise1X2(out);
   return out;
+}
+
+// The logit blend is applied to each outcome alone, so the three 1X2 probabilities no longer add to 1.
+function renormalise1X2(recs: LineRec[]) {
+  const trio = new Map<string, LineRec[]>();
+  for (const r of recs) if (r.market === '1X2' && r.pBookie !== null) trio.set(r.match.id, [...(trio.get(r.match.id) ?? []), r]);
+  for (const t of trio.values()) {
+    const sum = t.reduce((s, r) => s + r.p, 0);
+    if (t.length === 3 && sum > 0) for (const r of t) r.p /= sum;
+  }
 }
 
 // Markets that have a real price in the files.
@@ -152,7 +163,7 @@ export function selectBets(records: LineRec[], pick: PickConfig): LineRec[] {
 }
 
 export function closingOddsFor(r: LineRec): number | null {
-  const ps = pinnacleClosing(r.match).get(lineKey(r.market === 'DNB' ? 'AH' : r.market, r.market === 'DNB' ? 0 : r.line, r.side));
+  const ps = pinnacleClosing(r.match).get(lineKey(r.market, r.line, r.side));
   return ps ? ps.odds : null;
 }
 
@@ -323,7 +334,7 @@ export function accuracyItems(records: LineRec[]): AccItem[] {
     if (ou && ou.outcome !== 'push') out.push({ match: m, market: 'OU2.5', pFinal: ou.outcome === 'win' ? ou.p : 1 - ou.p, pApex: ou.outcome === 'win' ? ou.pApex : 1 - ou.pApex, pBookie: ou.outcome === 'win' ? (ou.pBookie as number) : 1 - (ou.pBookie as number), pPinnacle: (() => { const q = ps.get(lineKey('OU', 2.5, 'over')); return q ? (ou.outcome === 'win' ? q.p : 1 - q.p) : null; })() });
     const ah = list.find((r) => (r.market === 'AH' || r.market === 'DNB') && r.side === 'home');
     if (ah && ah.outcome !== 'push') {
-      const key = lineKey('AH', ah.market === 'DNB' ? 0 : ah.line, 'home');
+      const key = lineKey(ah.market, ah.market === 'DNB' ? null : ah.line, 'home');
       const q = ps.get(key);
       out.push({ match: m, market: 'AH', pFinal: ah.outcome === 'win' ? ah.p : 1 - ah.p, pApex: ah.outcome === 'win' ? ah.pApex : 1 - ah.pApex, pBookie: ah.outcome === 'win' ? (ah.pBookie as number) : 1 - (ah.pBookie as number), pPinnacle: q ? (ah.outcome === 'win' ? q.p : 1 - q.p) : null });
     }
@@ -434,7 +445,8 @@ export function scoreSeason(season: string, records: LineRec[], cfg: EvalConfig)
   const alt = simulate(bets, cfg.staking === 'flat' ? 'kelly' : 'flat');
   const pickCal = calibration(bets.filter((b) => b.outcome !== 'push').map((b) => ({ p: b.p, hit: b.outcome === 'win' })));
   const stat = (prefix: string) => {
-    const rows = inSeason.filter((r) => r.market.startsWith(prefix) && r.outcome !== null && r.outcome !== 'push');
+    // one side per line: the other side is its mirror image and would count the same event twice
+    const rows = inSeason.filter((r) => r.market.startsWith(prefix) && (r.side === 'over' || r.side === 'home') && r.outcome !== null && r.outcome !== 'push');
     const bands = calibration(rows.map((r) => ({ p: r.p, hit: r.outcome === 'win' })));
     return { bands, verdict: calibrationVerdict(bands) };
   };

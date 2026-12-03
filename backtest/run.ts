@@ -7,6 +7,7 @@
 import './src/sandbox'; // must stay the first import: clears secrets, switches the network off
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import { execSync } from 'node:child_process';
 import { loadTuningData, TUNING_SEASONS, seasonLabel } from './src/data';
 import { EXPERIMENTS, MAX_EXPERIMENTS, settingsFor, type Settings } from './src/experiments';
 import { scoreSeason, toRecords, type BlendConfig, type LineRec, type SeasonResult } from './src/evaluate';
@@ -29,6 +30,15 @@ export interface ExperimentResult {
   learnedWeights: Record<string, Record<string, number>> | null; // per evaluated season
   seasons: SeasonResult[];
   flags: string[];
+  codeVersion: string; // git commit the numbers were produced with
+}
+
+function gitHead(): string {
+  try {
+    return execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+  } catch {
+    return 'unknown';
+  }
 }
 
 const predCache = new Map<string, Prediction[]>();
@@ -114,7 +124,7 @@ export function runExperiment(id: number, data = loadTuningData()): ExperimentRe
   if (parent === null ? changed.length > 1 : changed.length !== 1) throw new Error(`Experiment ${id} changes ${changed.length} settings (${changed.join(', ') || 'none'}). One change per experiment.`);
   const preds = predictionsFor(settings.model, data.tuning, data.store);
   const { seasons, learned } = evaluateSettings(settings, preds);
-  return { id, date: new Date().toISOString().slice(0, 10), parent, change: exp.change, changedSettings: changed, settings, learnedWeights: learned, seasons, flags: flagsFor(seasons) };
+  return { id, date: new Date().toISOString().slice(0, 10), parent, change: exp.change, changedSettings: changed, settings, learnedWeights: learned, seasons, flags: flagsFor(seasons), codeVersion: gitHead() };
 }
 
 function main() {
