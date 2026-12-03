@@ -51,8 +51,8 @@
     "pushes": 0,
     "hitRatePct": 70.92069279854147,
     "staked": 2194,
-    "profit": 24.000000000000085,
-    "roiPct": 1.0938924339106693,
+    "profit": 24.000000000000128,
+    "roiPct": 1.0938924339106713,
     "growthPct": 24.000000000000085,
     "finalBankroll": 124.00000000000009,
     "longestLosingRun": 4,
@@ -2063,8 +2063,8 @@
     "pushes": 0,
     "hitRatePct": 67.29131175468484,
     "staked": 2348,
-    "profit": -88.19999999999999,
-    "roiPct": -3.756388415672913,
+    "profit": -88.20000000000032,
+    "roiPct": -3.7563884156729266,
     "growthPct": -88.19999999999999,
     "finalBankroll": 11.800000000000017,
     "longestLosingRun": 6,
@@ -4067,5 +4067,5 @@
   }
  ],
  "flags": [],
- "codeVersion": "41ca1e5"
+ "codeVersion": "fc754e8"
 }
