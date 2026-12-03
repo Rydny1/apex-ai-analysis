@@ -155,28 +155,32 @@ function main() {
   }
   const i = args.indexOf('--exp');
   if (i < 0) {
-    console.log('usage: --exp N | --list | --check');
+    console.log('usage: --exp N[,M,...] | --list | --check');
     return;
   }
-  const id = Number(args[i + 1]);
+  const data = loadTuningData();
+  for (const id of args[i + 1].split(',').map(Number)) if (!one(id, data, log)) return;
+}
+
+function one(id: number, data: ReturnType<typeof loadTuningData>, log: ExperimentResult[]): boolean {
   if (existsSync(TOO_GOOD)) {
     console.error('A TOO GOOD flag is open (backtest/TOO_GOOD.flag). Find the leak, write what you found in EXPERIMENTS.md, delete the flag, then continue (spec section 3.6).');
     process.exit(3);
   }
-  const done = log.find((r) => r.id === id);
-  const result = runExperiment(id);
+  const done = log.find((r) => r.id === id) ?? loadLog().find((r) => r.id === id);
+  const result = runExperiment(id, data);
   if (done) {
     const same = JSON.stringify(done.seasons) === JSON.stringify(result.seasons);
     console.log(`Experiment ${id} was already logged. Re-run gives ${same ? 'the same numbers (reproducible).' : 'DIFFERENT numbers: something is not deterministic.'}`);
     if (!same) process.exit(1);
   } else {
-    if (log.length >= MAX_EXPERIMENTS) {
+    if (loadLog().length >= MAX_EXPERIMENTS) {
       console.error(`Experiment cap (${MAX_EXPERIMENTS}) reached. Stop and report (spec section 3.5).`);
       process.exit(4);
     }
     if (!existsSync(LOG_MD)) writeFileSync(LOG_MD, HEADER);
     appendFileSync(LOG_MD, rowFor(result) + '\n');
-    writeFileSync(LOG_JSON, JSON.stringify([...log, result], null, 1));
+    writeFileSync(LOG_JSON, JSON.stringify([...loadLog(), result], null, 1));
     writeFileSync(path.join(RESULTS, `exp-${id}.json`), JSON.stringify(result, null, 1));
     console.log(`logged experiment ${id}`);
   }
@@ -186,6 +190,7 @@ function main() {
     console.error('\nSTOP: ' + result.flags.join('\n'));
     process.exit(3);
   }
+  return true;
 }
 
 if (require.main === module) main();
