@@ -56,6 +56,8 @@
     "growthPct": 17.21999999999997,
     "finalBankroll": 117.21999999999997,
     "longestLosingRun": 5,
+    "placed": 1321,
+    "busted": false,
     "maxDrawdownPct": 41.09825821034439,
     "path": [
      {
@@ -848,6 +850,8 @@
     "growthPct": -25.843745113015558,
     "finalBankroll": 74.15625488698444,
     "longestLosingRun": 5,
+    "placed": 474,
+    "busted": false,
     "maxDrawdownPct": 40.44645517678563,
     "path": [
      {
@@ -2104,17 +2108,19 @@
    "matches": 2916,
    "picks": {
     "n": 1371,
-    "wins": 889,
-    "losses": 466,
-    "pushes": 16,
-    "hitRatePct": 65.60885608856088,
-    "staked": 2710,
-    "profit": -77.99999999999994,
-    "roiPct": -2.8782287822878208,
-    "growthPct": -77.99999999999994,
-    "finalBankroll": 22.000000000000057,
+    "wins": 709,
+    "losses": 390,
+    "pushes": 13,
+    "hitRatePct": 64.51319381255686,
+    "staked": 2196.46,
+    "profit": -100,
+    "roiPct": -4.552780382979886,
+    "growthPct": -100,
+    "finalBankroll": 0,
     "longestLosingRun": 6,
-    "maxDrawdownPct": 106.67999999999995,
+    "placed": 1112,
+    "busted": true,
+    "maxDrawdownPct": 100,
     "path": [
      {
       "t": 1723161600000,
@@ -2758,139 +2764,139 @@
      },
      {
       "t": 1743811200000,
-      "bankroll": -6.519999999999946
+      "bankroll": 0
      },
      {
       "t": 1743897600000,
-      "bankroll": -5.6399999999999455
+      "bankroll": 0
      },
      {
       "t": 1743984000000,
-      "bankroll": -6.6799999999999455
+      "bankroll": 0
      },
      {
       "t": 1744070400000,
-      "bankroll": -5.419999999999945
+      "bankroll": 0
      },
      {
       "t": 1744329600000,
-      "bankroll": -1.0599999999999454
+      "bankroll": 0
      },
      {
       "t": 1744416000000,
-      "bankroll": 4.680000000000055
+      "bankroll": 0
      },
      {
       "t": 1744502400000,
-      "bankroll": 9.080000000000055
+      "bankroll": 0
      },
      {
       "t": 1744588800000,
-      "bankroll": 10.740000000000055
+      "bankroll": 0
      },
      {
       "t": 1744934400000,
-      "bankroll": 10.320000000000055
+      "bankroll": 0
      },
      {
       "t": 1745020800000,
-      "bankroll": 9.840000000000057
+      "bankroll": 0
      },
      {
       "t": 1745107200000,
-      "bankroll": 11.180000000000057
+      "bankroll": 0
      },
      {
       "t": 1745193600000,
-      "bankroll": 6.860000000000056
+      "bankroll": 0
      },
      {
       "t": 1745280000000,
-      "bankroll": 5.920000000000057
+      "bankroll": 0
      },
      {
       "t": 1745366400000,
-      "bankroll": 9.280000000000058
+      "bankroll": 0
      },
      {
       "t": 1745452800000,
-      "bankroll": 10.260000000000058
+      "bankroll": 0
      },
      {
       "t": 1745539200000,
-      "bankroll": 12.06000000000006
+      "bankroll": 0
      },
      {
       "t": 1745625600000,
-      "bankroll": 18.320000000000057
+      "bankroll": 0
      },
      {
       "t": 1745712000000,
-      "bankroll": 23.42000000000006
+      "bankroll": 0
      },
      {
       "t": 1745798400000,
-      "bankroll": 22.620000000000058
+      "bankroll": 0
      },
      {
       "t": 1746144000000,
-      "bankroll": 26.140000000000057
+      "bankroll": 0
      },
      {
       "t": 1746230400000,
-      "bankroll": 29.340000000000057
+      "bankroll": 0
      },
      {
       "t": 1746316800000,
-      "bankroll": 33.040000000000056
+      "bankroll": 0
      },
      {
       "t": 1746748800000,
-      "bankroll": 34.040000000000056
+      "bankroll": 0
      },
      {
       "t": 1746835200000,
-      "bankroll": 24.06000000000006
+      "bankroll": 0
      },
      {
       "t": 1746921600000,
-      "bankroll": 23.92000000000006
+      "bankroll": 0
      },
      {
       "t": 1747180800000,
-      "bankroll": 26.38000000000006
+      "bankroll": 0
      },
      {
       "t": 1747267200000,
-      "bankroll": 27.780000000000058
+      "bankroll": 0
      },
      {
       "t": 1747353600000,
-      "bankroll": 25.780000000000058
+      "bankroll": 0
      },
      {
       "t": 1747440000000,
-      "bankroll": 31.56000000000006
+      "bankroll": 0
      },
      {
       "t": 1747526400000,
-      "bankroll": 28.660000000000057
+      "bankroll": 0
      },
      {
       "t": 1747612800000,
-      "bankroll": 29.540000000000056
+      "bankroll": 0
      },
      {
       "t": 1747699200000,
-      "bankroll": 30.640000000000057
+      "bankroll": 0
      },
      {
       "t": 1748044800000,
-      "bankroll": 33.120000000000054
+      "bankroll": 0
      },
      {
       "t": 1748131200000,
-      "bankroll": 22.000000000000057
+      "bankroll": 0
      }
     ]
    },
@@ -2906,6 +2912,8 @@
     "growthPct": -8.566567421575385,
     "finalBankroll": 91.43343257842461,
     "longestLosingRun": 5,
+    "placed": 440,
+    "busted": false,
     "maxDrawdownPct": 25.751009137575064,
     "path": [
      {
@@ -4159,5 +4167,5 @@
   }
  ],
  "flags": [],
- "codeVersion": "72f8474"
+ "codeVersion": "41ca1e5"
 }

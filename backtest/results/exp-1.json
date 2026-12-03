@@ -56,6 +56,8 @@
     "growthPct": 24.000000000000085,
     "finalBankroll": 124.00000000000009,
     "longestLosingRun": 4,
+    "placed": 1097,
+    "busted": false,
     "maxDrawdownPct": 28.635583146215797,
     "path": [
      {
@@ -832,6 +834,8 @@
     "growthPct": 0,
     "finalBankroll": 100,
     "longestLosingRun": 0,
+    "placed": 0,
+    "busted": false,
     "maxDrawdownPct": 0,
     "path": [
      {
@@ -2064,6 +2068,8 @@
     "growthPct": -88.19999999999999,
     "finalBankroll": 11.800000000000017,
     "longestLosingRun": 6,
+    "placed": 1174,
+    "busted": false,
     "maxDrawdownPct": 93.16723291808229,
     "path": [
      {
@@ -2840,6 +2846,8 @@
     "growthPct": 0,
     "finalBankroll": 100,
     "longestLosingRun": 0,
+    "placed": 0,
+    "busted": false,
     "maxDrawdownPct": 0,
     "path": [
      {
@@ -4059,5 +4067,5 @@
   }
  ],
  "flags": [],
- "codeVersion": "47fba1f"
+ "codeVersion": "41ca1e5"
 }

@@ -203,6 +203,7 @@ export function simulate(bets: LineRec[], staking: Staking, start = 100): SimRes
   let longest = 0;
   let placed = 0;
   let busted = false;
+  let nominalProfit = 0;
   const path: { t: number; bankroll: number }[] = [];
   const byDay = new Map<number, LineRec[]>();
   for (const b of bets) {
@@ -222,24 +223,25 @@ export function simulate(bets: LineRec[], staking: Staking, start = 100): SimRes
         const f = (0.25 * (b.p * odds - 1)) / (odds - 1);
         stake = Math.max(0, Math.min(0.02, f)) * base;
       }
-      if (bankroll + delta <= 0) {
-        busted = true;
-        continue;
-      }
-      stake = Math.min(stake, bankroll + delta); // cannot stake more than is left
       if (stake <= 0) continue;
       placed++;
+      // hit rate, ROI and losing runs count EVERY bet at its nominal stake; only the bankroll path stops at 0
+      const live = bankroll + delta > 0;
+      if (!live) busted = true;
+      const real = live ? Math.min(stake, bankroll + delta) : 0;
       if (b.outcome === 'win') {
-        delta += stake * (odds - 1);
+        delta += real * (odds - 1);
         wins++;
         run = 0;
         staked += stake;
+        nominalProfit += stake * (odds - 1);
       } else if (b.outcome === 'loss') {
-        delta -= stake;
+        delta -= real;
         losses++;
         run++;
         longest = Math.max(longest, run);
         staked += stake;
+        nominalProfit -= stake;
       } else pushes++;
     }
     bankroll += delta;
@@ -255,8 +257,8 @@ export function simulate(bets: LineRec[], staking: Staking, start = 100): SimRes
     pushes,
     hitRatePct: decided > 0 ? (wins / decided) * 100 : null,
     staked,
-    profit: bankroll - start,
-    roiPct: staked > 0 ? ((bankroll - start) / staked) * 100 : null,
+    profit: nominalProfit,
+    roiPct: staked > 0 ? (nominalProfit / staked) * 100 : null,
     growthPct: ((bankroll - start) / start) * 100,
     finalBankroll: bankroll,
     longestLosingRun: longest,

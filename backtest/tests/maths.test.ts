@@ -187,6 +187,21 @@ describe('staking (hand-checked)', () => {
   });
 });
 
+describe('bust handling', () => {
+  it('flat 2% stops at zero, but hit rate and ROI still count every bet', () => {
+    const bets = Array.from({ length: 70 }, (_, i) => rec(2.0, i < 5 ? 'win' : 'loss', 1 + i));
+    const r = simulate(bets, 'flat');
+    expect(r.busted).toBe(true);
+    expect(r.finalBankroll).toBeCloseTo(0, 9);
+    expect(r.growthPct).toBeCloseTo(-100, 6);
+    expect(r.n).toBe(70);
+    expect(r.wins + r.losses).toBe(70);
+    // nominal profit: 5 wins of +2, 65 losses of -2 = -120 on 140 staked
+    expect(r.profit).toBeCloseTo(-120, 9);
+    expect(r.roiPct).toBeCloseTo((-120 / 140) * 100, 6);
+  });
+});
+
 describe('calibration (hand-checked)', () => {
   it('100 items at 65% where 70 hit: one band, actual 70, gap +5, fails the 3 point test', () => {
     const bands = calibration(Array.from({ length: 100 }, (_, i) => ({ p: 0.65, hit: i < 70 })));
