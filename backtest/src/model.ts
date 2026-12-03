@@ -29,6 +29,7 @@ export interface ModelConfig {
   ratings: RatingParams;
   dc: 'off' | 'auto' | number; // Dixon-Coles rho
   phiScale: number; // multiplies the fitted over-dispersion of corners and shots
+  devig: 'proportional' | 'power' | 'shin'; // how the bookie margin is removed to get the bookie probability
   statRatings: boolean; // corners and shots from the ratings fitter (else the v5 shrinkage rows)
   proxies: ProxyParams;
 }
@@ -40,6 +41,7 @@ export const DEFAULT_MODEL: ModelConfig = {
   ratings: { halfLifeDays: 180, priorWeight: 4, newTeamStrength: 0.12, iterations: 30 },
   dc: 'off',
   phiScale: 1,
+  devig: 'proportional',
   statRatings: true,
   proxies: NO_PROXIES,
 };
@@ -118,8 +120,8 @@ export class Predictor {
     const model = this.cfg.kind === 'apex-v5' ? this.v5Model(m, history) : this.ratingsModel(m, history, asOf);
     const grid = this.cfg.kind === 'ratings' ? this.goalGrid(m, history, asOf, model) : undefined;
     const raw = generateLadder(model, m.home, m.away, grid ? { goalGrid: grid } : {});
-    const blended = blendLines(raw, consensusFor(m));
-    const bestPrices = consensusFor(m, 'max');
+    const blended = blendLines(raw, consensusFor(m, 'b365', this.cfg.devig));
+    const bestPrices = consensusFor(m, 'max', this.cfg.devig);
     return {
       match: m,
       lines: blended.map((l) => ({ market: l.market, line: l.line, side: l.side, label: l.label, pApex: l.pApex, pBookie: l.pBookie, odds: l.odds, oddsBest: bestPrices.get(lineKey(l.market, l.line, l.side))?.bestOdds ?? null })),

@@ -5,7 +5,7 @@
 //   npm run backtest -- --check          re-run every logged experiment and confirm the numbers repeat
 //   npm run backtest -- --final          run ONCE on 2025/26 + 2026/27 (see final.ts)
 import './src/sandbox'; // must stay the first import: clears secrets, switches the network off
-import { appendFileSync, closeSync, existsSync, mkdirSync, openSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { loadTuningData, TUNING_SEASONS, seasonLabel } from './src/data';
@@ -35,8 +35,8 @@ export interface ExperimentResult {
 
 function gitHead(): string {
   try {
-    const head = execSync('git rev-parse --short HEAD', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
-    const dirty = execSync('git status --porcelain -- backtest/src backtest/run.ts src/lib/engine', { cwd: ROOT, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    const head = execSync('git rev-parse --short HEAD', { cwd: path.join(ROOT, '..'), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
+    const dirty = execSync('git status --porcelain -- backtest/src backtest/run.ts backtest/final.ts src/lib/engine', { cwd: path.join(ROOT, '..'), stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim();
     return dirty ? head + '+uncommitted' : head;
   } catch {
     return 'unknown';
@@ -82,7 +82,7 @@ export function flagsFor(seasons: SeasonResult[]): string[] {
   for (const s of seasons) {
     const a = s.accuracy;
     if (a.pinnacle !== null && a.blendOnPinnacleItems !== null && a.blendOnPinnacleItems < a.pinnacle - 0.002) flags.push(`TOO GOOD ${seasonLabel(s.season)}: blend log loss ${a.blendOnPinnacleItems.toFixed(4)} beats Pinnacle closing ${a.pinnacle.toFixed(4)} by more than 0.002`);
-    if (s.picks.n >= 300 && (s.picks.roiPct ?? 0) > 10) flags.push(`TOO GOOD ${seasonLabel(s.season)}: ${s.picks.n} bets, ROI ${f1(s.picks.roiPct)}%`);
+    if (s.picks.placed >= 300 && (s.picks.roiPct ?? 0) > 10) flags.push(`TOO GOOD ${seasonLabel(s.season)}: ${s.picks.n} bets, ROI ${f1(s.picks.roiPct)}%`);
   }
   return flags;
 }
@@ -126,10 +126,26 @@ function loadLog(): ExperimentResult[] {
 
 const LOCK = path.join(RESULTS, 'run.lock');
 function takeLock() {
+  // the lock holds the pid of the run; a lock whose process is gone is stale and is taken over
+  if (existsSync(LOCK)) {
+    const pid = Number(readFileSync(LOCK, 'utf8').trim());
+    let alive = false;
+    try {
+      process.kill(pid, 0);
+      alive = Number.isInteger(pid) && pid > 0;
+    } catch {
+      alive = false;
+    }
+    if (alive) {
+      console.error(`Another backtest run is in progress (pid ${pid}, backtest/results/run.lock). Wait for it.`);
+      process.exit(5);
+    }
+    unlinkSync(LOCK);
+  }
   try {
-    closeSync(openSync(LOCK, 'wx')); // fails if another run holds it
+    writeFileSync(LOCK, String(process.pid), { flag: 'wx' });
   } catch {
-    console.error('Another backtest run is in progress (backtest/results/run.lock). Wait for it, or delete the lock if no run is active.');
+    console.error('Another backtest run just started (backtest/results/run.lock).');
     process.exit(5);
   }
   const drop = () => {
@@ -140,6 +156,7 @@ function takeLock() {
     }
   };
   process.on('exit', drop);
+  for (const sig of ['SIGINT', 'SIGTERM'] as const) process.on(sig, () => process.exit(130));
 }
 
 export function runExperiment(id: number, data = loadTuningData()): ExperimentResult {

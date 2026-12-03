@@ -53,6 +53,8 @@ export const EXPERIMENTS: Experiment[] = [
   { id: 23, parent: 3, change: 'Fixed blend weight 0.2 on APEX instead of 0.6', patch: (s) => edit(s, (c) => { c.eval.blend.defaultWeight = 0.2; }) },
   { id: 24, parent: 16, change: 'Bets placed at the best pre-match price across bookmakers instead of Bet365 (probabilities unchanged), with pick rule (b)', patch: (s) => edit(s, (c) => { c.eval.price = 'best'; }) },
   { id: 25, parent: 13, change: 'Bets placed at the best pre-match price across bookmakers instead of Bet365, pick rule (a)', patch: (s) => edit(s, (c) => { c.eval.price = 'best'; }) },
+  { id: 26, parent: 25, change: 'Shin de-vig for the bookie probability (was proportional)', patch: (s) => edit(s, (c) => { c.model.devig = 'shin'; }) },
+  { id: 27, parent: 25, change: 'Power de-vig for the bookie probability (was proportional)', patch: (s) => edit(s, (c) => { c.model.devig = 'power'; }) },
 ];
 
 // ---- diffing: how many settings differ between parent and child ---------------------------

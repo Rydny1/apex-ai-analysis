@@ -238,3 +238,58 @@ describe('seeded randomness', () => {
     expect([a(), a(), a()]).toEqual([b(), b(), b()]);
   });
 });
+
+import { devigWith } from '../src/devig';
+import { proxyMultipliers, NO_PROXIES } from '../src/model';
+
+describe('de-vig methods', () => {
+  const odds = [1.5, 3.0, 6.0]; // raw 0.6667 + 0.3333 + 0.1667 = 1.1667
+  it('proportional: 0.6667 / 1.1667 = 57.14%', () => expect(devigWith(odds, 'proportional')[0]).toBeCloseTo(0.5714, 4));
+  it('every method sums to 1', () => {
+    for (const m of ['proportional', 'power', 'shin'] as const) expect(devigWith(odds, m).reduce((a, b) => a + b, 0)).toBeCloseTo(1, 9);
+  });
+  it('power and Shin give the favourite more and the long shot less than proportional', () => {
+    const prop = devigWith(odds, 'proportional');
+    for (const m of ['power', 'shin'] as const) {
+      const p = devigWith(odds, m);
+      expect(p[0]).toBeGreaterThan(prop[0]);
+      expect(p[2]).toBeLessThan(prop[2]);
+    }
+  });
+  it('power: the answer satisfies sum(r^k) = 1 for one k', () => {
+    const p = devigWith([2.0, 2.0], 'power');
+    expect(p[0]).toBeCloseTo(0.5, 9);
+  });
+  it('no margin, nothing to remove', () => expect(devigWith([2, 4, 4], 'shin')[0]).toBeCloseTo(0.5, 9));
+});
+
+describe('price source never changes a probability', () => {
+  it('b365 and best price give the same bookie probabilities, only the price differs', () => {
+    const m = match({ pre: { ...emptyPre, b365: { ...emptyPre.b365, h: 2.1, d: 3.3, a: 3.7 }, avg: { ...emptyPre.avg, h: 2.0, d: 3.4, a: 3.8 }, max: { ...emptyPre.max, h: 2.2, d: 3.5, a: 3.9 } } });
+    const a = consensusFor(m, 'b365').get(lineKey('1X2', null, 'home'))!;
+    const b = consensusFor(m, 'max').get(lineKey('1X2', null, 'home'))!;
+    expect(a.pBookie).toBe(b.pBookie);
+    expect(a.bestOdds).toBe(2.1);
+    expect(b.bestOdds).toBe(2.2);
+  });
+});
+
+describe('proxies', () => {
+  it('all off is exactly neutral', () => {
+    const m = match({});
+    expect(proxyMultipliers(NO_PROXIES, m, [], m.kickoffMs).goals).toEqual({ home: 1, away: 1 });
+  });
+  it('referee corners: a referee whose matches have double the corners lifts both corner expectations', () => {
+    const mk = (i: number, ref: string, c: number) => match({ id: `r${i}`, kickoffMs: Date.UTC(2023, 8, i + 1), home: 'A' + i, away: 'B' + i, hc: c, ac: c, referee: ref });
+    const hist = [...Array.from({ length: 20 }, (_, i) => mk(i, 'Busy', 10)), ...Array.from({ length: 20 }, (_, i) => mk(i + 20, 'Other', 5))];
+    const target = match({ referee: 'Busy', kickoffMs: Date.UTC(2024, 0, 1) });
+    const f = proxyMultipliers({ ...NO_PROXIES, refereeCorners: 1 }, target, hist, target.kickoffMs).corners;
+    // league mean total 15, Busy 20: rel 1.333, shrunk with 20/(20+10): 1 + 0.333 * 0.667 = 1.222
+    expect(f.home).toBeCloseTo(1.2222, 3);
+    expect(f.away).toBeCloseTo(1.2222, 3);
+  });
+  it('a referee with no history changes nothing', () => {
+    const target = match({ referee: 'New', kickoffMs: Date.UTC(2024, 0, 1) });
+    expect(proxyMultipliers({ ...NO_PROXIES, refereeCorners: 1 }, target, [match({ hc: 5, ac: 5, referee: 'X' })], target.kickoffMs).corners).toEqual({ home: 1, away: 1 });
+  });
+});
