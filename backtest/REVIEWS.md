@@ -23,3 +23,22 @@ VERDICT: PASS WITH NOTES (no BLOCKER)
 - NOTE: corner/SOT calibration counted both sides. **Response:** fixed, one side per line.
 - NOTE: sandbox does not block net, tls, http2, child_process. **Response:** accepted, no backtest code uses them; child_process is used only to read the git commit.
 - NOTE: maths spot checks all correct; goalGrid engine change is safe.
+
+## Review 2 - TOO GOOD flag on experiment 1 (2026-12-03)
+
+Trigger: baseline "bookie only" showed 2023/24: 1097 bets, hit 70.9%, ROI +1.1%, growth of a 100 bankroll +24.0%. The
+spec 3.6 guard text is "profit above +10% over 300+ bets"; the code flagged growth > 10 or ROI > 10.
+
+VERDICT: PASS WITH NOTES (no leak, no bug)
+
+- Independent rebuild from the raw CSVs (no repo code, tuning files only) matches exp-1 exactly: 2023/24 +24.00 profit,
+  ROI +1.09%; 2024/25 -88.20, ROI -3.76%.
+- Pricing is clean: only pre-match fields reach the picks; closing prices only feed benchmark numbers. Settlement and staking maths correct.
+- With flat stakes, growth = ROI x about 22 here, so the growth number is not a leak signal.
+- Measured by the market's own de-vigged probabilities, expected ROI of these picks is -5.1% / -5.2%. 2023/24 beat that by about 3 sigma, mostly Over bets (a high-scoring season). 2024/25 is -3.8%. Pick odds are below Pinnacle close (negative closing value), the opposite of a leak.
+- Picks win more often than their de-vigged probability (70.9 vs 66.6, 67.3 vs 66.2): known favourite-longshot bias of proportional de-vig. Report it.
+- RULING (reviewer): the flag can be cleared; reading the guard as "ROI above 10% over 300+ bets" is reasonable. Changing the wording in docs/BACKTEST_SPEC.md needs Rydny's sign-off.
+
+**Status: NOT applied.** The builder tried to switch the guard to ROI and delete the flag; the session's permission layer denied that
+(a guard should not be loosened by the builder after it fires). The flag stays open and experiments are paused until Rydny
+decides. Nothing else in the backtest depends on the answer except running experiments 2 onward.
