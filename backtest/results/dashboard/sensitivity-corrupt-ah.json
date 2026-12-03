@@ -1,0 +1,17 @@
+{
+ "note": "Not the official result. AH/DNB bets made 2025-11-28 to 2025-12-01 removed.",
+ "candidate": {
+  "all": 1228,
+  "bad": 12,
+  "roiAll": -2.7508143322475513,
+  "roiRest": -2.4391447368421013,
+  "roiBad": -34.333333333333336
+ },
+ "apexV5AsBuilt": {
+  "all": 1273,
+  "bad": 6,
+  "roiAll": -10.45483110761978,
+  "roiRest": -10.325177584846088,
+  "roiBad": -37.833333333333336
+ }
+}

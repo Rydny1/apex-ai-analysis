@@ -13,12 +13,12 @@ export const SERIES_COLORS = ['#5fd790', '#c4ff4a', '#f0cf80', '#f5a99d', '#8ec5
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const W = 1100;
-const H = 620;
-const M = { l: 80, r: 40, t: 70, b: 80 };
+const H = 700;
+const M = { l: 80, r: 40, t: 70, b: 150 };
 
 function frame(title: string, subtitle: string, body: string, legend: { name: string; color: string }[]): string {
   const leg = legend
-    .map((l, i) => `<g transform="translate(${M.l + i * 280}, ${H - 28})"><rect width="14" height="14" fill="${l.color}" rx="3"/><text x="22" y="12" fill="${MUTE}" font-size="14" font-family="Inter,Arial,sans-serif">${esc(l.name)}</text></g>`)
+    .map((l, i) => `<g transform="translate(${M.l + (i % 2) * 500}, ${H - 78 + Math.floor(i / 2) * 22})"><rect width="14" height="14" fill="${l.color}" rx="3"/><text x="22" y="12" fill="${MUTE}" font-size="14" font-family="Inter,Arial,sans-serif">${esc(l.name)}</text></g>`)
     .join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${BG}"/><rect x="${M.l}" y="${M.t}" width="${W - M.l - M.r}" height="${H - M.t - M.b}" fill="${PANEL}" rx="6"/>
 <text x="${M.l}" y="34" fill="${INK}" font-size="22" font-family="Georgia,serif">${esc(title)}</text><text x="${M.l}" y="56" fill="${MUTE}" font-size="14" font-family="Inter,Arial,sans-serif">${esc(subtitle)}</text>${body}${leg}</svg>`;

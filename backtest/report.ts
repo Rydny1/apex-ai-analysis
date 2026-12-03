@@ -85,8 +85,9 @@ async function tuningBetsFor(id: number) {
   const preds = predictionsFor(settings.model, data.tuning, data.store);
   const out: Record<string, { kickoff: number; odds: number; outcome: string | null }[]> = {};
   for (const season of TUNING_SEASONS) {
-    // blend weights are 0 for these configs (learnBlend false, defaultWeight 0.6 only for exp 2 which is not used here)
-    const recs = toRecords(preds.filter((p) => p.match.season === season), settings.eval.blend, settings.eval.price);
+    // these configs use the learned blend (fitted on the other tuning season): reuse the weights saved in the experiment log
+    const learned = exp(id).learnedWeights?.[season] ?? {};
+    const recs = toRecords(preds.filter((p) => p.match.season === season), { ...settings.eval.blend, weights: learned }, settings.eval.price);
     out[season] = selectBets(recs, settings.eval.pick).map((b) => ({ kickoff: b.match.kickoffMs, odds: b.odds as number, outcome: b.outcome }));
   }
   return out;
@@ -159,7 +160,8 @@ export async function main() {
   const pathSeries = (c: ConfigResult, name: string, color: string) =>
     c.seasons.map((s, i) => {
       const t0 = s.picks.path[0]?.t ?? 0;
-      return { name: `${name}, ${lab(s.season)}`, color: SERIES_COLORS[(SERIES_COLORS.indexOf(color) + i * 2) % SERIES_COLORS.length], dashed: i > 0, points: [{ x: 0, y: 100 }, ...s.picks.path.map((p) => ({ x: Math.round((p.t - t0) / DAY), y: Math.round(p.bankroll * 100) / 100 }))] };
+      const pair = color === SERIES_COLORS[0] ? ['#5fd790', '#c4ff4a'] : ['#f5a99d', '#f0cf80'];
+      return { name: `${name}, ${lab(s.season)}`, color: pair[i % 2], dashed: i > 0, points: [{ x: 0, y: 100 }, ...s.picks.path.map((p) => ({ x: Math.round((p.t - t0) / DAY), y: Math.round(p.bankroll * 100) / 100 }))] };
     });
   const bankrollSeries = [...pathSeries(cand, 'Candidate (market probability, best price)', SERIES_COLORS[0]), ...pathSeries(v5, 'APEX v5 as built', SERIES_COLORS[2])];
   await savePng(lineChart('Bankroll over time', 'Flat 2% of a 100 starting bankroll per bet, locked seasons. 2026/27 (dashed) is only the part played so far.', bankrollSeries, 'Days since the season started', 'Bankroll (start = 100)', 100), path.join(IMG, 'bankroll.png'));
@@ -167,19 +169,20 @@ export async function main() {
   const calPts = (s: SeasonResult | undefined) => (s?.pickCalibration ?? []).filter((b) => b.n >= 20 && b.predicted !== null && b.actual !== null).map((b) => ({ x: b.predicted as number, y: b.actual as number, n: b.n }));
   await savePng(calibrationChart('Predicted against real hit rate', 'Each dot is a 10-point probability band of the picks, 2025/26. On the dashed line = honest. Shaded = within 3 points. Dot size = number of bets.', [{ name: 'Candidate', color: SERIES_COLORS[0], points: calPts(candLocked) }, { name: 'APEX v5 as built', color: SERIES_COLORS[2], points: calPts(v5Locked) }]), path.join(IMG, 'calibration.png'));
 
+  const MIN_BARS = 20; // bars with fewer bets than this are left out of the charts (too noisy); the tables show everything
   const mk = (kind: 'byMarket' | 'byOdds', keys: string[]) =>
-    keys.map((k) => ({
+    keys.filter((k) => [candLocked, candBonus, v5Locked].some((s) => (s?.[kind][k]?.n ?? 0) >= MIN_BARS)).map((k) => ({
       label: k,
       values: [
-        { name: 'Candidate 2025/26', color: SERIES_COLORS[0], value: candLocked?.[kind][k]?.roiPct ?? null, n: candLocked?.[kind][k]?.n ?? 0 },
-        { name: 'Candidate 2026/27 so far', color: SERIES_COLORS[1], value: candBonus?.[kind][k]?.roiPct ?? null, n: candBonus?.[kind][k]?.n ?? 0 },
-        { name: 'APEX v5 2025/26', color: SERIES_COLORS[2], value: v5Locked?.[kind][k]?.roiPct ?? null, n: v5Locked?.[kind][k]?.n ?? 0 },
+        { name: 'Candidate 2025/26', color: SERIES_COLORS[0], value: (candLocked?.[kind][k]?.n ?? 0) >= MIN_BARS ? (candLocked?.[kind][k]?.roiPct ?? null) : null, n: candLocked?.[kind][k]?.n ?? 0 },
+        { name: 'Candidate 2026/27 so far', color: SERIES_COLORS[1], value: (candBonus?.[kind][k]?.n ?? 0) >= MIN_BARS ? (candBonus?.[kind][k]?.roiPct ?? null) : null, n: candBonus?.[kind][k]?.n ?? 0 },
+        { name: 'APEX v5 2025/26', color: SERIES_COLORS[2], value: (v5Locked?.[kind][k]?.n ?? 0) >= MIN_BARS ? (v5Locked?.[kind][k]?.roiPct ?? null) : null, n: v5Locked?.[kind][k]?.n ?? 0 },
       ],
     }));
   const marketKeys = ['1X2', 'OU2.5', 'AH'];
   const oddsKeys = ['1.20-1.45', '1.45-1.75', '1.75-2.00', '2.00-2.50', '2.50+'];
-  await savePng(barChart('Profit by market', 'Profit per euro staked (%), flat stakes. Bars with few bets are noisy: the number of bets is in the tooltip data (dashboard JSON).', mk('byMarket', marketKeys), 'Profit per euro staked (%)'), path.join(IMG, 'profit-by-market.png'));
-  await savePng(barChart('Profit by odds range', 'Profit per euro staked (%), flat stakes, by the odds of the pick.', mk('byOdds', oddsKeys), 'Profit per euro staked (%)'), path.join(IMG, 'profit-by-odds.png'));
+  await savePng(barChart('Profit by market', 'Profit per euro staked (%), flat stakes. Groups with fewer than 20 bets are left out here (see the tables).', mk('byMarket', marketKeys), 'Profit per euro staked (%)'), path.join(IMG, 'profit-by-market.png'));
+  await savePng(barChart('Profit by odds range', 'Profit per euro staked (%), flat stakes, by the odds of the pick. Groups with fewer than 20 bets are left out.', mk('byOdds', oddsKeys), 'Profit per euro staked (%)'), path.join(IMG, 'profit-by-odds.png'));
 
   // ---- dashboard JSON -----------------------------------------------------------------------------------------------
   const dump = (name: string, data: unknown) => writeFileSync(path.join(DASH, name), JSON.stringify(data, null, 1));
@@ -216,6 +219,30 @@ export async function main() {
     return `| ${name} (exp ${id}) | ${a.picks.n} / ${b.picks.n} | ${f1(a.picks.hitRatePct)} / ${f1(b.picks.hitRatePct)} | ${sgn(a.picks.roiPct, 2)} / ${sgn(b.picks.roiPct, 2)} | ${f1(a.accuracy.apexBlend, 4)} / ${f1(b.accuracy.apexBlend, 4)} | ${f1(a.accuracy.bookie, 4)} / ${f1(b.accuracy.bookie, 4)} |`;
   };
 
+  // Sensitivity check, NOT the official result (decision D7): the locked 2025/26 files have corrupt Asian handicap away
+  // prices on 28 Nov to 1 Dec 2025. Drop the AH/DNB bets made on those days and recompute profit per euro staked.
+  const BAD_FROM = Date.UTC(2025, 10, 28);
+  const BAD_TO = Date.UTC(2025, 11, 2);
+  const sens = (c: ConfigResult) => {
+    const all = c.bets.filter((b) => b.season === '2526' && (b.outcome === 'win' || b.outcome === 'loss'));
+    const bad = all.filter((b) => (b.market === 'AH' || b.market === 'DNB') && Date.parse(b.kickoff) >= BAD_FROM && Date.parse(b.kickoff) < BAD_TO);
+    const rest = all.filter((b) => !bad.includes(b));
+    const roi = (xs: BetRow[]) => (xs.length ? (xs.reduce((t, b) => t + (b.outcome === 'win' ? b.odds - 1 : -1), 0) / xs.length) * 100 : null);
+    return { all: all.length, bad: bad.length, roiAll: roi(all), roiRest: roi(rest), roiBad: roi(bad) };
+  };
+  const sensCand = sens(cand);
+  const sensV5 = sens(v5);
+  dump('sensitivity-corrupt-ah.json', { note: 'Not the official result. AH/DNB bets made 2025-11-28 to 2025-12-01 removed.', candidate: sensCand, apexV5AsBuilt: sensV5 });
+  const statRow = (name: string, id: number, c: ConfigResult) => {
+    const t = exp(id).seasons;
+    const cell = (v: { pass: boolean; worstGap: number | null }) => `${v.pass ? 'pass' : 'FAIL'} (${sgn(v.worstGap)})`;
+    const l = (s: string, k: 'corners' | 'sot') => { const x = seasonOf(c, s); return x ? cell(x[k].verdict) : '-'; };
+    return [`| ${name} corners | ${cell(t[0].corners.verdict)} | ${cell(t[1].corners.verdict)} | ${l('2526', 'corners')} | ${l('2627', 'corners')} |`, `| ${name} shots on target | ${cell(t[0].sot.verdict)} | ${cell(t[1].sot.verdict)} | ${l('2526', 'sot')} | ${l('2627', 'sot')} |`].join('\n');
+  };
+  const pinnCover = (c: ConfigResult, s: string) => {
+    const b = c.bets.filter((x) => x.season === s);
+    return `${b.filter((x) => x.closeOdds !== null).length} of ${b.length}`;
+  };
   const ci = roiInterval(cand.bets.filter((b) => b.season === '2526'));
   const ciV5 = roiInterval(v5.bets.filter((b) => b.season === '2526'));
   const flagsText = final.flags.length ? final.flags.join('; ') : 'none';
@@ -262,20 +289,20 @@ Judged exactly as frozen in \`backtest/FINAL_SETTINGS.md\` before the run. The c
 | Shots on target calibration, tuning AND locked | ${mCand.sot} | ${mV5.sot} |
 | **Marks passed** | **${mCand.passed}** | **${mV5.passed}** |
 
-Notes: the candidate's "beating the final price" uses the best price across bookmakers, so it is close to automatic; the Bet365 price figures for the as-built APEX are the conservative ones. A fail is a valid result. The too-good guard on the locked results: ${flagsText}. Pinnacle header warnings in the locked files: ${final.headerWarnings.length ? final.headerWarnings.slice(0, 3).join('; ') + (final.headerWarnings.length > 3 ? ` (+${final.headerWarnings.length - 3} more)` : '') : 'none'}.
+Notes: the candidate's "beating the final price" pass is a tie (1.498 against 1.497) at the best price across bookmakers and covers only about half the season, so treat it as mechanical: counting only the marks that are not mechanical, the candidate passes 1 of 6 (calibration); the Bet365 price figures for the as-built APEX are the conservative ones. A fail is a valid result. The too-good guard on the locked results: ${flagsText}. Pinnacle header warnings in the locked files: ${final.headerWarnings.length ? final.headerWarnings.slice(0, 3).join('; ') + (final.headerWarnings.length > 3 ? ` (+${final.headerWarnings.length - 3} more)` : '') : 'none'}.
 
 ## 3. What worked and what did not, ranked by money impact
 
 | # | Finding | Evidence |
 |---|---|---|
-| 1 | Betting at the best price across bookmakers instead of Bet365 lifts profit by about 3 to 5 points per euro | tuning: exp 13 vs exp 25 (ROI +1.1 / -3.8 became +4.1 / -1.2) |
+| 1 | Betting at the best price across bookmakers instead of Bet365 lifts profit by about 2.6 to 3.1 points per euro | tuning: exp 13 vs exp 25 (ROI +1.1 / -3.8 became +4.1 / -1.2) |
 | 2 | Removing the bookmaker margin with the power method (instead of plain scaling) is slightly more accurate and lifts profit a little | exp 27 against exp 25: log loss 0.7344 / 0.7475 against 0.7357 / 0.7481 |
 | 3 | The team ratings model adds no information beyond the market: best blend weight 0 in both tuning seasons | exp 13 and 14 |
 | 4 | The as-built APEX model is worse than the bookmaker on accuracy | exp 2 log loss 0.7582 / 0.7673 against bookie 0.7357 / 0.7481 |
 | 5 | Dixon-Coles, rating priors, form, rest days, late-season and referee proxies: no improvement that held in both seasons | exp 8 to 12, 19 to 22 |
 | 6 | Corners and shots on target are not calibrated well enough in both seasons, so they are dropped | exp 3 onward: gaps of 3.0 to 3.5 points in 2024/25 |
-| 8 | The as-built APEX was clearly worse on the locked season than in tuning: hit rate ${f1(v5Locked?.picks.hitRatePct)}% against ${f1(exp(2).seasons[0].picks.hitRatePct)}% / ${f1(exp(2).seasons[1].picks.hitRatePct)}% and profit per euro ${sgn(v5Locked?.picks.roiPct, 2)}% against ${sgn(exp(2).seasons[0].picks.roiPct, 2)}% / ${sgn(exp(2).seasons[1].picks.roiPct, 2)}%; the market-based candidate moved far less (${sgn(candLocked?.picks.roiPct, 2)}% against ${sgn(candTune.seasons[0].picks.roiPct, 2)}% / ${sgn(candTune.seasons[1].picks.roiPct, 2)}%) | locked 2025/26 against tuning, same code |
 | 7 | Betting on value only (rule b) or only on very safe picks (rule c) gave too few bets or lost in 2024/25 | exp 16, 17, 28, 29 |
+| 8 | The as-built APEX was clearly worse on the locked season than in tuning: hit rate ${f1(v5Locked?.picks.hitRatePct)}% against ${f1(exp(2).seasons[0].picks.hitRatePct)}% / ${f1(exp(2).seasons[1].picks.hitRatePct)}% and profit per euro ${sgn(v5Locked?.picks.roiPct, 2)}% against ${sgn(exp(2).seasons[0].picks.roiPct, 2)}% / ${sgn(exp(2).seasons[1].picks.roiPct, 2)}%; the market-based candidate moved far less (${sgn(candLocked?.picks.roiPct, 2)}% against ${sgn(candTune.seasons[0].picks.roiPct, 2)}% / ${sgn(candTune.seasons[1].picks.roiPct, 2)}%) | locked 2025/26 against tuning, same code |
 
 ## 4. Profit and calibration tables
 
@@ -303,6 +330,24 @@ ${v5Locked ? breakdownTable(v5Locked.byMarket) : 'no data'}
 
 ### APEX v5 as built, 2025/26: profit by odds range
 ${v5Locked ? breakdownTable(v5Locked.byOdds) : 'no data'}
+
+### Corners and shots on target calibration (worst gap in points, in brackets)
+| Model | 2023/24 | 2024/25 | 2025/26 locked | 2026/27 so far |
+|---|---|---|---|---|
+${statRow('Candidate (ratings model)', 27, cand)}
+${statRow('APEX v5 as built', 2, v5)}
+
+Each model fails in at least one season, so neither is reliable enough to bet on yet (mark: pass in tuning AND locked).
+
+### Data defect found in the locked files, and a sensitivity check
+62 matches played 28 Nov to 1 Dec 2025 (all 8 leagues) have corrupt Asian handicap away prices in the 2025/26 files (for example Everton v Newcastle, 29 Nov 2025: Bet365 away price 1.88, but best-price column 22 and average about 5.2). The backtest used the files as downloaded, so the official AH row is contaminated: the candidate's ${sensCand.bad} Asian handicap bets on those four days returned ${sgn(sensCand.roiBad, 1)}% per euro. **The official locked result stays as run (decision D7: a threshold chosen after seeing the locked data would be tuning on the test set; no pass or fail verdict changes).** As a sensitivity check done outside the official run, leaving those bets out gives:
+
+| | Official | Without the corrupt-price bets | Bets removed |
+|---|---|---|---|
+| Candidate, profit per euro staked 2025/26 | ${sgn(sensCand.roiAll, 2)}% | ${sgn(sensCand.roiRest, 2)}% | ${sensCand.bad} |
+| APEX v5 as built, profit per euro staked 2025/26 | ${sgn(sensV5.roiAll, 2)}% | ${sgn(sensV5.roiRest, 2)}% | ${sensV5.bad} |
+
+The tuning seasons contain no such prices. Pinnacle closing prices in the 2025/26 files are empty from about 31 Oct 2025 (Championship and Eredivisie) or mid-January 2026 (the other leagues), and absent in the 2026/27 files, so "beating the final price" covers only ${pinnCover(cand, '2526')} of the candidate's 2025/26 picks (${pinnCover(v5, '2526')} for the as-built APEX), roughly the first half of the season.
 
 ## 5. Bankroll growth, both staking methods
 
@@ -343,12 +388,13 @@ ${accaRows.join('\n')}
 
 ## 8. Recommended changes to the live APEX (not applied; Rydny decides)
 
-1. **Stop mixing the in-house model into the pick probability.** The model got weight 0 in every season, and as built it is worse than the bookmaker. Use the market probability (power de-vig) as the base. Expected effect: removes the accuracy loss against the bookie (about 0.01 log loss).
-2. **Shop for the best price per bet.** The only lever that moved profit in both tuning seasons. Expected effect: about +3 to +5 points of profit per euro staked compared with one bookmaker, if the best price can really be taken.
-3. **Drop corner and shot picks** until they pass calibration in two seasons in a row. Expected effect: removes picks that are mispriced by 3 to 4 points.
+1. **Stop mixing the in-house model into the pick probability.** The model got weight 0 in every season, and as built it is worse than the bookmaker. Use the market probability (power de-vig) as the base. Expected effect: removes the accuracy loss against the bookie (about 0.02 log loss on all three seasons).
+2. **Shop for the best price per bet.** The only lever that moved profit in both tuning seasons. Expected effect: about +2.6 to +3.1 points of profit per euro staked compared with one bookmaker in the tuning seasons, if the best price can really be taken.
+3. **Do not trust corner or shot picks yet.** Neither model passed calibration in every season (see the table in section 4b; the as-built shots-on-target model passed three seasons and failed the partial 2026/27). Keep them off the BET list until they pass in two full seasons in a row; track them live. Expected effect: avoids picks that are mispriced by 3 to 5 points in some seasons.
 4. **Do not use pick rule (b) or (c) as a standalone strategy**; too few bets or negative in 2024/25.
 5. **Keep tracking live** (injuries, news and the AI research layer cannot be backtested) and decide on them from live results, not from this report.
 6. **Do not rely on any profit figure from one season.** The ranges above include zero.
+7. **Add a sanity check on prices** before using them: reject a two-way market whose average or best-price overround is implausible (the corrupt handicap prices above would have been caught) and fall back to a single bookmaker. Expected effect: avoids a few phantom 'value' bets; not applied here.
 
 ## 9. Experiment log and how to re-run
 

@@ -23,20 +23,20 @@ Judged exactly as frozen in `backtest/FINAL_SETTINGS.md` before the run. The can
 | Shots on target calibration, tuning AND locked | FAIL (dropped): tuning pass / fail, locked pass (worst gap +1.7) | PASS: tuning pass / pass, locked pass (worst gap +1.9) |
 | **Marks passed** | **2** | **1** |
 
-Notes: the candidate's "beating the final price" uses the best price across bookmakers, so it is close to automatic; the Bet365 price figures for the as-built APEX are the conservative ones. A fail is a valid result. The too-good guard on the locked results: none. Pinnacle header warnings in the locked files: 2627_E0.csv: Pinnacle closing column PSCH/PCH missing; 2627_E0.csv: Pinnacle closing column PSCD/PCD missing; 2627_E0.csv: Pinnacle closing column PSCA/PCA missing (+53 more).
+Notes: the candidate's "beating the final price" pass is a tie (1.498 against 1.497) at the best price across bookmakers and covers only about half the season, so treat it as mechanical: counting only the marks that are not mechanical, the candidate passes 1 of 6 (calibration); the Bet365 price figures for the as-built APEX are the conservative ones. A fail is a valid result. The too-good guard on the locked results: none. Pinnacle header warnings in the locked files: 2627_E0.csv: Pinnacle closing column PSCH/PCH missing; 2627_E0.csv: Pinnacle closing column PSCD/PCD missing; 2627_E0.csv: Pinnacle closing column PSCA/PCA missing (+53 more).
 
 ## 3. What worked and what did not, ranked by money impact
 
 | # | Finding | Evidence |
 |---|---|---|
-| 1 | Betting at the best price across bookmakers instead of Bet365 lifts profit by about 3 to 5 points per euro | tuning: exp 13 vs exp 25 (ROI +1.1 / -3.8 became +4.1 / -1.2) |
+| 1 | Betting at the best price across bookmakers instead of Bet365 lifts profit by about 2.6 to 3.1 points per euro | tuning: exp 13 vs exp 25 (ROI +1.1 / -3.8 became +4.1 / -1.2) |
 | 2 | Removing the bookmaker margin with the power method (instead of plain scaling) is slightly more accurate and lifts profit a little | exp 27 against exp 25: log loss 0.7344 / 0.7475 against 0.7357 / 0.7481 |
 | 3 | The team ratings model adds no information beyond the market: best blend weight 0 in both tuning seasons | exp 13 and 14 |
 | 4 | The as-built APEX model is worse than the bookmaker on accuracy | exp 2 log loss 0.7582 / 0.7673 against bookie 0.7357 / 0.7481 |
 | 5 | Dixon-Coles, rating priors, form, rest days, late-season and referee proxies: no improvement that held in both seasons | exp 8 to 12, 19 to 22 |
 | 6 | Corners and shots on target are not calibrated well enough in both seasons, so they are dropped | exp 3 onward: gaps of 3.0 to 3.5 points in 2024/25 |
-| 8 | The as-built APEX was clearly worse on the locked season than in tuning: hit rate 57.3% against 64.0% / 62.3% and profit per euro -10.45% against -0.32% / -2.64%; the market-based candidate moved far less (-2.75% against +3.88% / -0.74%) | locked 2025/26 against tuning, same code |
 | 7 | Betting on value only (rule b) or only on very safe picks (rule c) gave too few bets or lost in 2024/25 | exp 16, 17, 28, 29 |
+| 8 | The as-built APEX was clearly worse on the locked season than in tuning: hit rate 57.3% against 64.0% / 62.3% and profit per euro -10.45% against -0.32% / -2.64%; the market-based candidate moved far less (-2.75% against +3.88% / -0.74%) | locked 2025/26 against tuning, same code |
 
 ## 4. Profit and calibration tables
 
@@ -93,6 +93,26 @@ Notes: the candidate's "beating the final price" uses the best price across book
 | 1.20-1.45 | 383 | 72.3% | -2.42% | -18.5 |
 | 2.50+ | 1 | 0.0% | -100.00% | -2.0 |
 
+### Corners and shots on target calibration (worst gap in points, in brackets)
+| Model | 2023/24 | 2024/25 | 2025/26 locked | 2026/27 so far |
+|---|---|---|---|---|
+| Candidate (ratings model) corners | pass (+2.6) | FAIL (-3.5) | pass (+1.9) | FAIL (-3.0) |
+| Candidate (ratings model) shots on target | pass (+2.6) | FAIL (-3.0) | pass (+1.7) | FAIL (+5.2) |
+| APEX v5 as built corners | pass (+2.5) | pass (+2.1) | FAIL (-3.1) | pass (+2.5) |
+| APEX v5 as built shots on target | pass (+2.7) | pass (+2.3) | pass (+1.9) | FAIL (+4.1) |
+
+Each model fails in at least one season, so neither is reliable enough to bet on yet (mark: pass in tuning AND locked).
+
+### Data defect found in the locked files, and a sensitivity check
+62 matches played 28 Nov to 1 Dec 2025 (all 8 leagues) have corrupt Asian handicap away prices in the 2025/26 files (for example Everton v Newcastle, 29 Nov 2025: Bet365 away price 1.88, but best-price column 22 and average about 5.2). The backtest used the files as downloaded, so the official AH row is contaminated: the candidate's 12 Asian handicap bets on those four days returned -34.3% per euro. **The official locked result stays as run (decision D7: a threshold chosen after seeing the locked data would be tuning on the test set; no pass or fail verdict changes).** As a sensitivity check done outside the official run, leaving those bets out gives:
+
+| | Official | Without the corrupt-price bets | Bets removed |
+|---|---|---|---|
+| Candidate, profit per euro staked 2025/26 | -2.75% | -2.44% | 12 |
+| APEX v5 as built, profit per euro staked 2025/26 | -10.45% | -10.33% | 6 |
+
+The tuning seasons contain no such prices. Pinnacle closing prices in the 2025/26 files are empty from about 31 Oct 2025 (Championship and Eredivisie) or mid-January 2026 (the other leagues), and absent in the 2026/27 files, so "beating the final price" covers only 610 of 1230 of the candidate's 2025/26 picks (634 of 1321 for the as-built APEX), roughly the first half of the season.
+
 ## 5. Bankroll growth, both staking methods
 
 | Configuration | Season | Bets | Hit rate | Profit per euro staked | Flat 2% growth of 100 | Quarter Kelly growth | Longest losing run | Worst drop from a high |
@@ -120,12 +140,12 @@ Slips are built from the picks of rule (b) (4 legs) and the safe list, rule (c) 
 
 | Slip | Season | Slips | Won | Hit rate | Profit per euro | Detail |
 |---|---|---|---|---|---|---|
-| 4-leg slips, rule (b) | 2023/24 (tuning) | 192 | 31 | 16.1% | +17.9% | 768 bets in order, 192 slips of 4, 0 left over |
-| 4-leg slips, rule (b) | 2024/25 (tuning) | 193 | 21 | 10.9% | -19.0% | 772 bets in order, 193 slips of 4, 0 left over |
+| 4-leg slips, rule (b) | 2023/24 (tuning) | 91 | 18 | 19.8% | +23.4% | 367 bets in order, 91 slips of 4, 3 left over |
+| 4-leg slips, rule (b) | 2024/25 (tuning) | 80 | 10 | 12.5% | -27.6% | 322 bets in order, 80 slips of 4, 2 left over |
 | 4-leg slips, rule (b) | 2025/26 (locked) | 26 | 2 | 7.7% | -51.2% | 105 bets in order, 26 slips of 4, 1 left over |
 | 4-leg slips, rule (b) | 2026/27 (bonus, partial) | 9 | 1 | 11.1% | -43.4% | 39 bets in order, 9 slips of 4, 3 left over |
-| 10-leg slips, safe list rule (c) | 2023/24 (tuning) | 3 | 0 | 0.0% | -100.0% | 31 bets in order, 3 slips of 10, 1 left over |
-| 10-leg slips, safe list rule (c) | 2024/25 (tuning) | 3 | 0 | 0.0% | -100.0% | 32 bets in order, 3 slips of 10, 2 left over |
+| 10-leg slips, safe list rule (c) | 2023/24 (tuning) | 7 | 0 | 0.0% | -100.0% | 74 bets in order, 7 slips of 10, 4 left over |
+| 10-leg slips, safe list rule (c) | 2024/25 (tuning) | 8 | 2 | 25.0% | +99.1% | 82 bets in order, 8 slips of 10, 2 left over |
 | 10-leg slips, safe list rule (c) | 2025/26 (locked) | 7 | 0 | 0.0% | -100.0% | 79 bets in order, 7 slips of 10, 9 left over |
 | 10-leg slips, safe list rule (c) | 2026/27 (bonus, partial) | 4 | 0 | 0.0% | -100.0% | 40 bets in order, 4 slips of 10, 0 left over |
 
@@ -144,12 +164,13 @@ Slips are built from the picks of rule (b) (4 legs) and the safe list, rule (c) 
 
 ## 8. Recommended changes to the live APEX (not applied; Rydny decides)
 
-1. **Stop mixing the in-house model into the pick probability.** The model got weight 0 in every season, and as built it is worse than the bookmaker. Use the market probability (power de-vig) as the base. Expected effect: removes the accuracy loss against the bookie (about 0.01 log loss).
-2. **Shop for the best price per bet.** The only lever that moved profit in both tuning seasons. Expected effect: about +3 to +5 points of profit per euro staked compared with one bookmaker, if the best price can really be taken.
-3. **Drop corner and shot picks** until they pass calibration in two seasons in a row. Expected effect: removes picks that are mispriced by 3 to 4 points.
+1. **Stop mixing the in-house model into the pick probability.** The model got weight 0 in every season, and as built it is worse than the bookmaker. Use the market probability (power de-vig) as the base. Expected effect: removes the accuracy loss against the bookie (about 0.02 log loss on all three seasons).
+2. **Shop for the best price per bet.** The only lever that moved profit in both tuning seasons. Expected effect: about +2.6 to +3.1 points of profit per euro staked compared with one bookmaker in the tuning seasons, if the best price can really be taken.
+3. **Do not trust corner or shot picks yet.** Neither model passed calibration in every season (see the table in section 4b; the as-built shots-on-target model passed three seasons and failed the partial 2026/27). Keep them off the BET list until they pass in two full seasons in a row; track them live. Expected effect: avoids picks that are mispriced by 3 to 5 points in some seasons.
 4. **Do not use pick rule (b) or (c) as a standalone strategy**; too few bets or negative in 2024/25.
 5. **Keep tracking live** (injuries, news and the AI research layer cannot be backtested) and decide on them from live results, not from this report.
 6. **Do not rely on any profit figure from one season.** The ranges above include zero.
+7. **Add a sanity check on prices** before using them: reject a two-way market whose average or best-price overround is implausible (the corrupt handicap prices above would have been caught) and fall back to a single bookmaker. Expected effect: avoids a few phantom 'value' bets; not applied here.
 
 ## 9. Experiment log and how to re-run
 
