@@ -31,7 +31,7 @@ export default async function HistoryPage() {
       ) : (
         <div className="mt-6 divide-y divide-hair overflow-hidden rounded-lg border border-hair">
           {runs.map((run) => {
-            const counts = (run.summary as { counts?: { bets?: number; fixtures?: number } } | null)?.counts;
+            const counts = (run.summary as { counts?: { bets?: number; fixtures?: number; edge?: number; picks?: number } } | null)?.counts;
             return (
               <Link key={run.id as string} href={'/results/' + run.id} className="flex min-h-[44px] flex-wrap items-center justify-between gap-2 px-4 py-3 text-[13px] transition-colors hover:bg-inset">
                 <span className="text-ink">
@@ -40,7 +40,7 @@ export default async function HistoryPage() {
                 <span className="tabular flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-ink-muted">
                   <span className={run.status === 'completed' ? 'text-accent' : run.status === 'failed' ? 'text-loss' : 'text-ink-muted'}>{run.status as string}</span>
                   <span>{counts?.fixtures ?? run.entered_count} fixtures</span>
-                  <span>{counts?.bets ?? '-'} BET</span>
+                  <span>{counts?.picks !== undefined ? `${counts.edge ?? 0} EDGE - ${counts.picks} picks` : `${counts?.bets ?? '-'} BET (v5)`}</span>
                   <span>${Number(run.cost_usd).toFixed(2)}</span>
                 </span>
               </Link>

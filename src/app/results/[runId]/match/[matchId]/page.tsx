@@ -43,9 +43,7 @@ export default async function LadderPage({ params }: { params: Promise<{ runId: 
               <thead className="bg-elevated text-ink-muted">
                 <tr>
                   <th className="px-3 py-2 font-normal">Line</th>
-                  <th className="font-normal">APEX</th>
-                  <th className="font-normal">Bookie</th>
-                  <th className="font-normal">Final</th>
+                  <th className="font-normal">Chance</th>
                   <th className="font-normal">Odds</th>
                   <th className="font-normal">Break-even</th>
                   <th className="font-normal">Tier</th>
@@ -53,13 +51,11 @@ export default async function LadderPage({ params }: { params: Promise<{ runId: 
               </thead>
               <tbody className="tabular font-mono text-ink-secondary">
                 {rows.map((l) => (
-                  <tr key={l.id} className={`border-t border-hair ${l.verdict === 'BET' ? 'bg-accent/5' : ''}`}>
+                  <tr key={l.id} className={`border-t border-hair ${l.isPick ? 'bg-accent/5' : ''}`}>
                     <td className="px-3 py-1.5 font-sans text-ink">
                       {l.label}
-                      {l.verdict === 'BET' ? <span className="ml-2 text-accent">BET {stakeLabel(l.stake ?? 0, bankroll)}</span> : null}
+                      {l.isEdge ? <span className="ml-2 text-accent">EDGE {stakeLabel(l.stake ?? 1, bankroll)}</span> : l.isPick ? <span className="ml-2 text-accent">pick - no stake</span> : null}
                     </td>
-                    <td>{pct(l.pApex)}</td>
-                    <td>{pct(l.pBookie)}</td>
                     <td className="text-ink">{pct(l.pFinal)}</td>
                     <td>{price(l.odds)}</td>
                     <td>{pct(l.breakeven)}</td>

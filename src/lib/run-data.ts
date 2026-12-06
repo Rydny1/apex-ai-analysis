@@ -22,9 +22,11 @@ export interface LineView {
   tier: string | null;
   verdict: 'BET' | 'SKIP' | null;
   stake: number | null;
-  reasons: { reasons: string[]; case_against: string; confidence: number; skip_reason: string | null; source: string } | null;
+  reasons: { reasons: string[]; case_against: string; confidence: number; skip_reason: string | null; source: string; risk?: string; kind?: 'EDGE' | 'T1' | 'T2' | 'INFO'; best_odds?: number; best_book?: string; stake_pct?: number } | null;
   labels: string[];
   result: string | null;
+  isPick: boolean;
+  isEdge: boolean;
 }
 
 export interface MatchView {
@@ -52,7 +54,8 @@ export interface RunView {
   completedAt: string | null;
   costUsd: number;
   error: string | null;
-  summary: { counts?: Record<string, number>; notes?: string[]; usage?: Record<string, unknown> } | null;
+  engine: string;
+  summary: { engine?: string; counts?: Record<string, number>; notes?: string[]; usage?: Record<string, unknown> } | null;
   matches: MatchView[];
 }
 
@@ -78,9 +81,11 @@ const toLine = (r: Row): LineView => ({
   reasons: (r.reasons as LineView['reasons']) ?? null,
   labels: (r.labels as string[]) ?? [],
   result: (r.result as string) ?? null,
+  isPick: Boolean(r.is_pick),
+  isEdge: Boolean(r.is_edge),
 });
 
-const LINE_COLUMNS = 'id, match_id, market, line, side, label, p_apex, p_bookie, p_final, odds, book, breakeven, is_best, rank_in_match, tier, verdict, stake, reasons, labels, result';
+const LINE_COLUMNS = 'id, match_id, market, line, side, label, p_apex, p_bookie, p_final, odds, book, breakeven, is_best, rank_in_match, tier, verdict, stake, reasons, labels, result, is_pick, is_edge';
 
 // Top 12 lines of every match (by final probability) plus any chosen line: enough for the
 // results page without shipping all ~10,000 lines of a run. The full ladder has its own page.
@@ -90,8 +95,8 @@ export async function getRunView(runId: string): Promise<RunView | null> {
   if (!run) return null;
   const [matches, topLines, chosenLines] = await Promise.all([
     pageAll((from, to) => db.from('matches').select('*').eq('run_id', runId).order('kickoff', { ascending: true }).order('id').range(from, to)),
-    pageAll((from, to) => db.from('lines').select(LINE_COLUMNS).eq('run_id', runId).lte('rank_in_match', 12).order('id').range(from, to)),
-    pageAll((from, to) => db.from('lines').select(LINE_COLUMNS).eq('run_id', runId).not('reasons', 'is', null).order('id').range(from, to)),
+    pageAll((from, to) => db.from('lines').select(LINE_COLUMNS).eq('run_id', runId).lte('rank_in_match', 8).order('id').range(from, to)),
+    pageAll((from, to) => db.from('lines').select(LINE_COLUMNS).eq('run_id', runId).or('reasons.not.is.null,is_pick.eq.true').order('id').range(from, to)),
   ]);
 
   const linesByMatch = new Map<string, Map<string, LineView>>();
@@ -110,6 +115,7 @@ export async function getRunView(runId: string): Promise<RunView | null> {
     completedAt: (run.completed_at as string) ?? null,
     costUsd: Number(run.cost_usd ?? 0),
     error: (run.error as string) ?? null,
+    engine: (run.engine as string) ?? 'v5',
     summary: (run.summary as RunView['summary']) ?? null,
     matches: (matches as Row[]).map((m: Row) => {
       const lines = [...(linesByMatch.get(m.id as string)?.values() ?? [])].sort((a, b) => b.pFinal - a.pFinal);
@@ -126,7 +132,7 @@ export async function getRunView(runId: string): Promise<RunView | null> {
         research: (m.research as Record<string, unknown>) ?? null,
         soft: (m.soft_factors as MatchView['soft']) ?? null,
         lines,
-        chosen: lines.find((l) => l.reasons) ?? null,
+        chosen: lines.find((l) => l.isPick) ?? lines.find((l) => l.reasons) ?? null,
         best: lines.find((l) => l.isBest) ?? null,
       };
     }),
@@ -144,18 +150,18 @@ export async function getMatchLadder(runId: string, matchId: string): Promise<{ 
 // Every shown line of every run, for the track record. Paged because the API returns 1000 rows at most.
 export async function getSettledLines(): Promise<SettledLine[]> {
   const db = createAdminClient();
-  const { data: runs } = await db.from('runs').select('id, started_at').eq('status', 'completed').eq('is_test', false);
+  const { data: runs } = await db.from('runs').select('id, started_at').eq('status', 'completed').eq('is_test', false).eq('engine', 'v6');
   const startedAt = new Map((runs ?? []).map((r) => [r.id as string, r.started_at as string]));
   const out: SettledLine[] = [];
   for (let from = 0; ; from += 1000) {
     const { data } = await db
       .from('lines')
-      .select('run_id, market, line, side, tier, verdict, stake, odds, p_final, result, matches!inner(external_fixture_id)')
-      .or('tier.in.(T1,T2),verdict.not.is.null')
+      .select('run_id, market, line, side, tier, verdict, stake, odds, p_final, result, is_pick, is_edge, label, matches!inner(external_fixture_id, home_team, away_team, kickoff)')
+      .eq('is_pick', true)
       .not('result', 'is', null)
       .order('id')
       .range(from, from + 999);
-    for (const r of (data ?? []) as unknown as (Row & { matches: { external_fixture_id: string } })[]) {
+    for (const r of (data ?? []) as unknown as (Row & { matches: { external_fixture_id: string; home_team: string; away_team: string; kickoff: string } })[]) {
       const run = startedAt.get(r.run_id as string);
       if (!run) continue;
       out.push({
@@ -168,6 +174,10 @@ export async function getSettledLines(): Promise<SettledLine[]> {
         odds: r.odds === null ? null : Number(r.odds),
         pFinal: Number(r.p_final),
         result: r.result as SettledLine['result'],
+        isEdge: Boolean(r.is_edge),
+        label: r.label as string,
+        match: `${r.matches.home_team} v ${r.matches.away_team}`,
+        kickoff: r.matches.kickoff,
       });
     }
     if ((data ?? []).length < 1000) break;
@@ -181,11 +191,11 @@ export async function getRunList(limit = 50) {
   return data ?? [];
 }
 
-// BET order: a pick with a real bookmaker price comes before one that needs a price check,
-// then best final probability first.
-export function sortBets(matches: MatchView[]): MatchView[] {
-  return [...matches].sort((a, b) => {
-    const priced = Number(b.chosen?.odds != null) - Number(a.chosen?.odds != null);
-    return priced !== 0 ? priced : (b.chosen?.pFinal ?? 0) - (a.chosen?.pFinal ?? 0);
-  });
+// v6 pick order: EDGE (staked) first, then the most likely pick first.
+export const kindOf = (l: LineView | null): 'EDGE' | 'T1' | 'T2' | 'INFO' | null => (l ? (l.isEdge ? 'EDGE' : (l.reasons?.kind as 'T1' | 'T2' | 'INFO' | undefined) ?? (l.tier === 'T1' ? 'T1' : l.tier === 'T2' ? 'T2' : 'INFO')) : null);
+export function sortPicks(matches: MatchView[]): MatchView[] {
+  return [...matches]
+    .filter((m) => m.chosen?.isPick)
+    .sort((a, b) => Number(b.chosen!.isEdge) - Number(a.chosen!.isEdge) || b.chosen!.pFinal - a.chosen!.pFinal);
 }
+export const sortBets = sortPicks;

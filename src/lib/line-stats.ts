@@ -16,6 +16,11 @@ export interface SettledLine {
   odds: number | null;
   pFinal: number;
   result: Outcome | null;
+  /** v6 extras */
+  isEdge?: boolean;
+  match?: string;
+  kickoff?: string;
+  label?: string;
 }
 
 export const MARKET_GROUPS: Record<string, string> = {

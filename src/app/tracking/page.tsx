@@ -1,58 +1,39 @@
 import { AppShell } from '@/components/AppShell';
-import { StatTile } from '@/components/StatTile';
+import { KindTiles } from '@/components/KindTiles';
 import { TierBadge } from '@/components/TierBadge';
 import { TrackRecordChart } from '@/components/TrackRecordChart';
-import { TrackingLedger } from '@/components/TrackingLedger';
-import { Reveal } from '@/components/Reveal';
-import { createClient } from '@/lib/supabase/server';
-import { CalibrationPanel } from '@/components/CalibrationPanel';
-import { isAdmin } from '@/lib/require-admin';
 import { getSettledLines } from '@/lib/run-data';
-import { getBankroll } from '@/lib/settings';
-import { summarise } from '@/lib/line-stats';
-import { buildCumulativeSeries, summarizeTrackRecord, type TrackRecordRow } from '@/lib/track-record';
+import { kindOfRow, summariseV6, type KindStats } from '@/lib/v6-stats';
+import { rigaDateTime } from '@/lib/format';
 
-// T1 = final probability 80% and up, T2 = 60 to 80%: the hit rate each should roughly deliver.
-const TIER_TARGETS: Record<string, number> = { T1: 85, T2: 70 };
-const TIER_ORDER = ['T1', 'T2'] as const;
+export const dynamic = 'force-dynamic';
 
-// The model performance dashboard - the one public, shared track record.
-// Every account reads the same rows from global_track_record (see the v2
-// redesign brief): this page is the portfolio proof, not a per-user log, so
-// there's no role branching here at all.
+const p = (v: number | null, d = 1) => (v === null ? '-' : v.toFixed(d) + '%');
+const signed = (v: number | null, d = 1, unit = '%') => (v === null ? '-' : (v >= 0 ? '+' : '') + v.toFixed(d) + unit);
+const KIND_NAME: Record<string, string> = { EDGE: 'EDGE (staked, Portugal big 3)', T1: 'T1 - 80% and up', T2: 'T2 - 70 to 80%', INFO: 'Information only' };
+
+function Row({ k }: { k: KindStats }) {
+  const gapTone = k.gapPts === null ? 'text-ink-muted' : Math.abs(k.gapPts) <= 5 ? 'text-accent' : Math.abs(k.gapPts) <= 10 ? 'text-warning' : 'text-loss';
+  return (
+    <tr className="border-t border-hair">
+      <td className="px-3 py-2.5 font-sans text-ink">
+        <TierBadge tier={k.kind} /> <span className="ml-1 text-ink-muted">{KIND_NAME[k.kind].replace(/^[^-(]+[-(]?\s?/, '')}</span>
+      </td>
+      <td>{k.picks}</td>
+      <td>{k.decided}</td>
+      <td className="text-ink">{p(k.hitPct)}</td>
+      <td>{p(k.saidPct)}</td>
+      <td className={gapTone}>{signed(k.gapPts, 1, ' pts')}</td>
+      <td>{k.avgOdds === null ? '-' : k.avgOdds.toFixed(2)}</td>
+      <td className={k.flatRoiPct === null ? '' : k.flatRoiPct >= 0 ? 'text-accent' : 'text-loss'}>{signed(k.flatRoiPct)}</td>
+    </tr>
+  );
+}
+
 export default async function TrackingPage() {
-  const supabase = await createClient();
-  const { data: rawRows } = await supabase.from('global_track_record').select('*').order('settled_at', { ascending: false });
-
-  const rows: TrackRecordRow[] = (rawRows ?? []).map((r) => ({
-    id: r.id,
-    settledAt: r.settled_at,
-    competition: r.competition,
-    matchLabel: r.match_label,
-    market: r.market,
-    tier: r.tier,
-    result: r.result as TrackRecordRow['result'],
-    roiPct: r.roi_pct !== null ? Number(r.roi_pct) : null,
-    clvPct: r.clv_pct !== null ? Number(r.clv_pct) : null,
-    stakePct: Number(r.stake_pct),
-  }));
-
-  const summary = summarizeTrackRecord(rows);
-  const admin = await isAdmin();
-  const detail = admin ? summarise(await getSettledLines()) : null;
-  const bankroll = admin ? await getBankroll() : 100;
-  const series = buildCumulativeSeries(rows);
-
-  const tierBreakdown = TIER_ORDER.map((tier) => {
-    const tierRows = rows.filter((r) => r.tier === tier);
-    const decided = tierRows.filter((r) => r.result === 'win' || r.result === 'loss');
-    const wins = decided.filter((r) => r.result === 'win').length;
-    const unitsPL = tierRows.reduce((sum, r) => sum + ((r.roiPct ?? 0) * r.stakePct) / 100, 0);
-    const hitRatePct = decided.length > 0 ? (wins / decided.length) * 100 : 0;
-    return { tier, wins, decided: decided.length, unitsPL, hitRatePct, target: TIER_TARGETS[tier] };
-  });
-
-  const alerts = tierBreakdown.filter((t) => t.decided >= 20 && Math.abs(t.hitRatePct - t.target) > 10);
+  const rows = await getSettledLines();
+  const s = summariseV6(rows);
+  const series = s.curve.map((c) => ({ date: c.at, cumulativeUnits: Math.round(c.value * 100) / 100 }));
 
   return (
     <AppShell>
@@ -60,74 +41,117 @@ export default async function TrackingPage() {
         The <span className="italic text-accent">track record</span>
       </h1>
       <p className="mt-2 max-w-xl text-[13px] text-ink-secondary">
-        Every pick, settled against the final score. The same numbers for every visitor: nothing hidden, nothing added
-        afterwards.
+        Every pick of the v6 engine, settled against the final score. Only EDGE picks are staked. T1 and T2 are tracked so we can see if the percentage is honest.
       </p>
 
-      {alerts.length > 0 ? (
-        <div className="mt-6 space-y-2">
-          {alerts.map((a) => (
-            <div key={a.tier} className="border border-warning/30 bg-warning/10 px-4 py-2.5 text-[13px] text-warning">
-              {a.tier} hit rate {a.hitRatePct.toFixed(1)}% deviates {Math.abs(a.hitRatePct - a.target).toFixed(1)} points from its{' '}
-              {a.target}% target over {a.decided} decided picks. Worth a look at the blend weight.
-            </div>
-          ))}
+      <div className="mt-6">
+        <KindTiles s={s} />
+        {s.insights.length > 0 ? <p className="mt-3 text-[12px] text-ink-muted">{s.insights.join(' ')}</p> : null}
+      </div>
+
+      <section className="mt-8" aria-labelledby="groups">
+        <h2 id="groups" className="mb-1 text-[11px] uppercase tracking-wide text-ink-muted">
+          How each group did
+        </h2>
+        <p className="mb-3 max-w-2xl text-[12px] text-ink-muted">
+          &quot;Said&quot; is the average chance we showed. &quot;Hit&quot; is how often it won. A big gap means the percentage is lying. Flat ROI is what 1 unit on every pick would have made: a measuring stick, not a stake.
+        </p>
+        <div className="overflow-x-auto rounded-lg border border-hair">
+          <table className="tabular w-full min-w-[640px] text-left font-mono text-[12px] text-ink-secondary">
+            <thead className="bg-elevated font-sans text-ink-muted">
+              <tr>
+                <th className="px-3 py-2 font-normal">Group</th>
+                <th className="font-normal">Picks</th>
+                <th className="font-normal">Settled</th>
+                <th className="font-normal">Hit</th>
+                <th className="font-normal">Said</th>
+                <th className="font-normal">Gap</th>
+                <th className="font-normal">Avg odds</th>
+                <th className="font-normal">Flat ROI</th>
+              </tr>
+            </thead>
+            <tbody>
+              {s.kinds.map((k) => (
+                <Row key={k.kind} k={k} />
+              ))}
+            </tbody>
+          </table>
         </div>
-      ) : null}
+      </section>
 
-      <Reveal className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-5" delay={0.05}>
-        <StatTile label="Total picks" value={String(rows.length)} subtitle={`${summary.wins}-${summary.losses}`} />
-        <StatTile label="Hit rate" value={`${summary.hitRatePct.toFixed(1)}%`} progressPct={summary.hitRatePct} />
-        <StatTile label="ROI (staked)" value={`${summary.roiPct >= 0 ? '+' : ''}${summary.roiPct.toFixed(1)}%`} tone={summary.roiPct >= 0 ? 'accent' : 'loss'} />
-        <StatTile label="Pushes" value={String(rows.filter((r) => r.result === 'push').length)} subtitle="stake returned" />
-        <StatTile
-          label="Bankroll"
-          value={`${summary.cumulativeUnits >= 0 ? '+' : ''}${summary.cumulativeUnits.toFixed(1)}%`}
-          tone={summary.cumulativeUnits >= 0 ? 'accent' : 'loss'}
-          subtitle="since start"
-        />
-      </Reveal>
+      <section className="mt-8" aria-labelledby="edge">
+        <h2 id="edge" className="mb-1 text-[11px] uppercase tracking-wide text-ink-muted">
+          EDGE test - 1% of bankroll a bet
+        </h2>
+        <p className="mb-3 max-w-2xl text-[12px] text-ink-muted">
+          After 60 settled EDGE bets the report judges it: keep, change or stop. Profit below is in % of bankroll.
+        </p>
+        <TrackRecordChart points={series} height={220} />
+      </section>
 
-      <Reveal className="mt-8" delay={0.1}>
-        <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Cumulative profit (% of bankroll)</h2>
-        <TrackRecordChart points={series} />
-      </Reveal>
-
-      <Reveal className="mt-8" delay={0.1}>
-        <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Tier breakdown</h2>
-        <div className="grid grid-cols-2 gap-3">
-          {tierBreakdown.map((t) => (
-            <div key={t.tier} className="rounded-lg border border-hair bg-elevated p-4 transition-colors hover:border-strong">
-              <TierBadge tier={t.tier} />
-              <div
-                className={`tabular font-mono mt-3 text-[22px] font-normal ${
-                  t.decided === 0 ? 'text-ink-muted' : t.hitRatePct >= t.target ? 'text-accent' : t.hitRatePct >= t.target - 10 ? 'text-warning' : 'text-loss'
-                }`}
-              >
-                {t.decided === 0 ? '—' : `${t.hitRatePct.toFixed(1)}%`}
-              </div>
-              <div className="mt-1 text-[11px] text-ink-muted">
-                {t.wins} of {t.decided} · {t.unitsPL >= 0 ? '+' : ''}
-                {t.unitsPL.toFixed(1)}% of bankroll
-              </div>
-              <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-hair">
-                <div
-                  className={`h-full rounded-full ${t.hitRatePct >= t.target ? 'bg-accent' : t.hitRatePct >= t.target - 10 ? 'bg-warning' : 'bg-loss'}`}
-                  style={{ width: `${Math.max(0, Math.min(100, t.hitRatePct))}%` }}
-                />
-              </div>
-            </div>
-          ))}
+      <section className="mt-8" aria-labelledby="markets">
+        <h2 id="markets" className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">
+          By market - T1 and T2 hit rate
+        </h2>
+        <div className="overflow-x-auto rounded-lg border border-hair">
+          <table className="tabular w-full min-w-[480px] text-left font-mono text-[12px] text-ink-secondary">
+            <thead className="bg-elevated font-sans text-ink-muted">
+              <tr>
+                <th className="px-3 py-2 font-normal">Market</th>
+                <th className="font-normal">T1 hit</th>
+                <th className="font-normal">T2 hit</th>
+              </tr>
+            </thead>
+            <tbody>
+              {s.byMarket.length === 0 ? (
+                <tr className="border-t border-hair">
+                  <td className="px-3 py-2 font-sans text-ink-muted" colSpan={3}>
+                    Nothing settled yet. Picks settle the morning after the match.
+                  </td>
+                </tr>
+              ) : (
+                s.byMarket.map((m) => (
+                  <tr key={m.market} className="border-t border-hair">
+                    <td className="px-3 py-2 font-sans text-ink">{m.market}</td>
+                    <td>
+                      {p(m.t1.hitPct, 0)} <span className="text-ink-muted">({m.t1.wins} of {m.t1.decided})</span>
+                    </td>
+                    <td>
+                      {p(m.t2.hitPct, 0)} <span className="text-ink-muted">({m.t2.wins} of {m.t2.decided})</span>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
         </div>
-      </Reveal>
+      </section>
 
-      {detail ? <CalibrationPanel summary={detail} bankroll={bankroll} /> : null}
-
-      <Reveal className="mt-8" delay={0.1}>
-        <h2 className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Settlement ledger</h2>
-        <TrackingLedger rows={rows} />
-      </Reveal>
-
+      <section className="mt-8" aria-labelledby="recent">
+        <h2 id="recent" className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">
+          Latest settled picks
+        </h2>
+        {s.recent.length === 0 ? (
+          <p className="rounded-lg border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">No pick has settled yet. The first matches settle the morning after they are played.</p>
+        ) : (
+          <div className="divide-y divide-hair overflow-hidden rounded-lg border border-hair">
+            {s.recent.map((r) => (
+              <div key={r.key + r.runStartedAt} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-[13px]">
+                <span className="min-w-0">
+                  <span className="text-ink">{r.match}</span>
+                  <span className="ml-2 text-ink-muted">{r.label}</span>
+                  <span className="ml-2 text-[11px] text-ink-muted">{r.kickoff ? rigaDateTime(r.kickoff) : ''}</span>
+                </span>
+                <span className="tabular flex items-center gap-3 font-mono">
+                  <TierBadge tier={kindOfRow(r)} />
+                  <span className="text-ink-muted">{r.odds ? r.odds.toFixed(2) : '-'}</span>
+                  <span className={r.result === 'win' ? 'text-accent' : 'text-loss'}>{r.result === 'win' ? 'W' : 'L'}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
     </AppShell>
   );
 }
