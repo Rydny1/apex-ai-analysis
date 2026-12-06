@@ -2,17 +2,26 @@ import Link from 'next/link';
 import { Reveal } from '@/components/Reveal';
 import { BackLink } from '@/components/BackLink';
 
-// Voice: plain, specific, and true. Facts and numbers instead of adjectives; a headline that
-// carries the news; short paragraphs. Every statement here describes something the code does.
+// Voice: plain, specific, and true. The top half is written so a child could follow it; the
+// "Under the hood" half is technical on purpose. Every statement describes something the code does.
+
+const STEPS = [
+  { n: '1', name: 'Ask many shops', text: 'APEX asks many betting shops how much they would pay for each outcome of each game. A big payout means "unlikely". A small payout means "likely".' },
+  { n: '2', name: 'Take away the shop cut', text: 'Shops pay a bit less than fair, so they always win a little in the long run. APEX removes that cut and keeps the honest chance.' },
+  { n: '3', name: 'Pick the middle answer', text: 'The shops do not agree exactly. APEX takes the middle answer of all of them. That is the chance you see: 80% means 8 times out of 10.' },
+  { n: '4', name: 'Pick one line per game', text: 'From all the ways to bet on a game, APEX takes the most likely one that is 70% or more and that still pays enough to cover the risk. One pick per game, or none.' },
+  { n: '5', name: 'Check the news', text: 'A short news check looks for hurt players, tired teams and trouble off the pitch. It writes a note with a link. It never changes the chance.' },
+  { n: '6', name: 'Tell you, then check the score', text: 'You get the list on screen and by email. After the match, APEX marks each pick won or lost against the real score and keeps the count.' },
+];
 
 const STAGES = [
-  { n: 'S1', name: 'Scan', text: 'Fixtures for ten leagues from football-data.org. A Tuesday run covers Tuesday to Friday. A Friday run covers Friday to Monday.' },
-  { n: 'S2', name: 'Odds', text: "One call per league to the-odds-api. Team names are matched by alias and by similarity score. A fixture that fails to match is logged, never guessed." },
-  { n: 'S3', name: 'Research', text: 'For the top 15 matches, Tavily finds the pages and Gemini reads them into raw match numbers and soft-factor scores. Code cleans the rows. If research fails, the match runs on API data and is labelled "no research".' },
-  { n: 'S4', name: 'Models', text: "Each team's rate is pulled toward the league mean so a small sample cannot fool us. Goals come from a Poisson score grid. Corners and shots on target come from negative binomials." },
-  { n: 'S5', name: 'Verdict', text: 'Claude reads the top three lines and the evidence for the ten best matches. It answers BET or SKIP, gives three reasons and the strongest case against. The rest get a rule-made verdict, labelled as such.' },
-  { n: 'S6', name: 'Ladder', text: "About 170 lines per match, each blended with the bookmaker's odds and tiered. The best line is the highest probability that has a real price." },
-  { n: 'S7', name: 'Output', text: 'Everything is saved, then emailed. A partial run still sends the email, with a line saying exactly what was missing.' },
+  { n: 'S1', name: 'Scan', text: 'Fixtures for ten leagues from football-data.org, for the next days or for today only.' },
+  { n: 'S2', name: 'Odds', text: 'One call per league to the-odds-api. Team names are matched by alias and by similarity score. A fixture that fails to match is logged, never guessed.' },
+  { n: 'S3', name: 'Consensus', text: 'Each bookmaker is used only when it prices a complete market (1X2, over/under 2.5, handicap). The power method removes its margin. The fair chance is the median across books. The price is the average odds across books. The best odds and the book that offers them are stored too.' },
+  { n: 'S4', name: 'Tiers and picks', text: 'T1 is 80% or more. T2 is 70 to 80%. Rule A picks the most likely line that is at least 70% and has chance times average odds above 1. Draws, quarter-line handicaps and totals other than 2.5 are excluded.' },
+  { n: 'S5', name: 'News flags', text: 'For matches that have a pick, Tavily finds pages and Gemini reads them into flags (injury, rotation, off-pitch trouble), each with a source link. A flag without a link is dropped.' },
+  { n: 'S6', name: 'Read', text: 'Claude writes three short reasons and the strongest case against for the top picks. If it fails, a code-made note is used and labelled. The read never vetoes an EDGE stake.' },
+  { n: 'S7', name: 'Save and email', text: 'Everything is saved, then emailed. A partial run still sends the email, with a line saying exactly what was missing.' },
 ];
 
 export default function AboutPage() {
@@ -26,8 +35,8 @@ export default function AboutPage() {
               A P E X
             </Link>
           </div>
-          <Link href="/login" className="inline-flex min-h-[44px] items-center text-[13px] text-ink-muted hover:text-ink">
-            Sign in
+          <Link href="/run" className="inline-flex min-h-[44px] items-center text-[13px] text-ink-muted hover:text-ink">
+            Dashboard
           </Link>
         </div>
       </header>
@@ -36,31 +45,109 @@ export default function AboutPage() {
       <main className="mx-auto max-w-2xl px-6 pb-16 pt-12">
         <Reveal>
           <h1 className="font-serif text-[37px] leading-tight text-ink">
-            Why a 90% pick can still <span className="italic text-accent">lose you money</span>
+            A pick that wins 9 times in 10 can still <span className="italic text-accent">lose you money</span>
           </h1>
         </Reveal>
 
         <Reveal delay={0.05}>
-          <div className="mt-6 space-y-5 text-[16px] leading-relaxed text-ink-secondary">
+          <div className="mt-6 space-y-5 text-[17px] leading-relaxed text-ink-secondary">
             <p>
-              Most betting tips sell certainty. A team is 90% likely to win, the odds are 1.05, and it feels like free money. It is not. At 1.05 you must win
-              95 times in 100 just to break even. The bookmaker priced the certainty in before you saw the match.
+              Imagine a game where a team wins almost every time. A shop will still only pay you a tiny bit extra when it wins. Win 9 times, get a tiny bit
+              extra 9 times. Lose once, and the whole coin is gone. You can end up with less than you started.
             </p>
             <p>
-              I built APEX around one rule: a probability means nothing until it sits next to a price. So every line it shows carries three numbers. APEX&apos;s
-              probability. The bookmaker&apos;s probability, with the bookmaker&apos;s margin taken out. And the break-even point at the odds on offer. When the
-              first beats the third by enough, the line is worth a look. When it does not, APEX says SKIP and tells you why.
+              APEX is a helper that looks at football games and does two things. It tells you how likely something is, in a plain number. And it checks if the
+              payout is big enough to be worth the risk. If it is not, APEX says so and does not push you to bet.
+            </p>
+            <p>
+              APEX does not know the future. It reads what many shops think and writes it as a clean number. Then it keeps score against the real result, so you can see
+              if the numbers are honest.
             </p>
           </div>
         </Reveal>
 
         <Reveal delay={0.05}>
-          <section className="mt-8">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">How a run works</p>
+          <section className="mt-10">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">In six steps</p>
+            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">What APEX does on a run</h2>
+            <ol className="mt-6 space-y-3">
+              {STEPS.map((s) => (
+                <li key={s.n} className="flex gap-4 rounded-lg border border-hair bg-elevated p-4">
+                  <span className="tabular w-6 shrink-0 font-mono text-[13px] text-neon">{s.n}</span>
+                  <div>
+                    <div className="text-[14px] font-medium text-ink">{s.name}</div>
+                    <p className="mt-1 text-[14px] leading-relaxed text-ink-secondary">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </Reveal>
+
+        <Reveal delay={0.05}>
+          <section className="mt-10">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">The words on the cards</p>
+            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">EDGE, T1 and T2</h2>
+            <dl className="mt-4 space-y-4 text-[16px] leading-relaxed text-ink-secondary">
+              <div>
+                <dt className="text-ink">Chance</dt>
+                <dd>How often the pick should win. 80% means 8 times out of 10.</dd>
+              </div>
+              <div>
+                <dt className="text-ink">Break-even</dt>
+                <dd>The chance you need just to not lose money at that payout. If the pick&apos;s chance is above it, the payout covers the risk. If it is below, it does not.</dd>
+              </div>
+              <div>
+                <dt className="text-ink">T1 and T2</dt>
+                <dd>T1 is a chance of 80% or more. T2 is 70 to 80%. They are very likely, but the payout is usually small. They are shown with &quot;no edge, no stake&quot;, and we track how often they really win.</dd>
+              </div>
+              <div>
+                <dt className="text-ink">EDGE</dt>
+                <dd>
+                  Our one real test. Only the three big Portuguese teams (Benfica, Porto, Sporting) when they are the favourite and the payout is 1.45 or less. It gets 1% of the
+                  bankroll per bet. After 60 finished EDGE bets we read the numbers and decide to keep it, change it or stop.
+                </dd>
+              </div>
+              <div>
+                <dt className="text-ink">Information only</dt>
+                <dd>On a thin day, when almost nothing clears the bar, APEX still shows the best few lines. They carry this label and are not a signal.</dd>
+              </div>
+            </dl>
+          </section>
+        </Reveal>
+
+        <Reveal delay={0.05}>
+          <section className="mt-10">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">What it will not do</p>
+            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">The limits, said plainly</h2>
+            <ul className="mt-4 space-y-3 text-[16px] leading-relaxed text-ink-secondary">
+              <li className="flex gap-3">
+                <span className="text-accent" aria-hidden="true">+</span>
+                <span>It does not promise wins. A pick at 80% still loses 1 time in 5. This is not financial advice.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-accent" aria-hidden="true">+</span>
+                <span>It does not beat the shops by being clever. Our own backtest found the shops&apos; prices are already very good. APEX does not claim a better guess than they have.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-accent" aria-hidden="true">+</span>
+                <span>It does not hide gaps. When data is missing, the pick carries a label and the email says what was missing.</span>
+              </li>
+              <li className="flex gap-3">
+                <span className="text-accent" aria-hidden="true">+</span>
+                <span>It does not flatter itself. Every pick is settled against the final score. A lost pick stays lost.</span>
+              </li>
+            </ul>
+          </section>
+        </Reveal>
+
+        <Reveal delay={0.05}>
+          <section className="mt-12 border-t border-hair pt-10">
+            <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">Under the hood (technical)</p>
             <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">Code does the maths. AI does the reading.</h2>
             <p className="mt-4 text-[16px] leading-relaxed text-ink-secondary">
-              No language model ever produces a probability. Tested code computes every number. The models read the news and judge what numbers cannot see,
-              and every reply is checked against a schema before it is used. Seven stages, in order:
+              No language model produces a probability. Tested TypeScript computes every number. Models read the news and write the reasons, and every reply is validated
+              against a schema before use. Seven stages:
             </p>
             <ol className="mt-6 space-y-3">
               {STAGES.map((s) => (
@@ -73,67 +160,22 @@ export default function AboutPage() {
                 </li>
               ))}
             </ol>
+            <p className="mt-6 text-[16px] leading-relaxed text-ink-secondary">
+              Break-even is 1 divided by the average odds. At 1.50 it is 66.7%. The rules were fixed before the data was opened (backtest 1 on 2016 to 2025, backtest 2 with a
+              locked pre-registration), then run once on a locked final season. The EDGE rule came from that work and is still unproven live, which is why it is a test and
+              why the cut-off is 60 settled bets.
+            </p>
           </section>
         </Reveal>
 
         <Reveal delay={0.05}>
-          <section className="mt-8">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">The numbers</p>
-            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">Blend, tier, break-even</h2>
-            <div className="mt-4 space-y-5 text-[16px] leading-relaxed text-ink-secondary">
-              <p>
-                Where a bookmaker price exists, the final probability is{' '}
-                <code className="rounded bg-inset px-1.5 py-0.5 font-mono text-[14px] text-ink">0.6 x APEX + 0.4 x bookmaker</code>. The bookmaker figure is the
-                median, across books, of each book&apos;s probability with the margin removed. A line with no price keeps APEX&apos;s number and is marked
-                &quot;check odds&quot;. APEX will not recommend it.
-              </p>
-              <p>
-                <span className="text-neon">T1</span> means a final probability of 80% or more. T2 is 60 to 80%. Below 60% a line is tracked but never shown as a
-                pick. Break-even is 1 divided by the odds. At 1.50 it is 66.7%: win more often than that and the price pays.
-              </p>
-              <p>
-                The soft factors (motivation, injuries, morale, the manager, fatigue, tactics) can move a team&apos;s expected output by 12% at most. A good story
-                never overrides the statistics.
-              </p>
-            </div>
-          </section>
-        </Reveal>
-
-        <Reveal delay={0.05}>
-          <section className="mt-8">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">What it will not do</p>
-            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">The limits, stated plainly</h2>
-            <ul className="mt-4 space-y-3 text-[16px] leading-relaxed text-ink-secondary">
-              <li className="flex gap-3">
-                <span className="text-accent" aria-hidden="true">
-                  +
-                </span>
-                <span>It does not promise wins. These are model estimates, not guarantees and not financial advice. A line at 80% still loses one time in five.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-accent" aria-hidden="true">
-                  +
-                </span>
-                <span>It does not hide gaps. When data is missing, the pick carries a label such as &quot;no research&quot; or &quot;no odds&quot;, and the email says what was missing.</span>
-              </li>
-              <li className="flex gap-3">
-                <span className="text-accent" aria-hidden="true">
-                  +
-                </span>
-                <span>It does not flatter itself. The public record counts only real scheduled or manual runs, settled against the final score. So far only goals markets can be settled. Corners and shots are priced but not yet scored.</span>
-              </li>
-            </ul>
-          </section>
-        </Reveal>
-
-        <Reveal delay={0.05}>
-          <section className="mt-8">
+          <section className="mt-10">
             <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">The build</p>
             <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">Where it runs</h2>
             <p className="mt-4 text-[16px] leading-relaxed text-ink-secondary">
-              The engine is a Node script that GitHub Actions runs every Tuesday and Friday, and on demand from the Run page. Results are stored in Supabase with
-              row-level security on every table. The site is Next.js on Vercel, the email goes out through Resend, and a daily job settles finished matches from
-              the final score. The whole pipeline can be replayed from saved responses, so the tests never spend a paid call.
+              The engine is a Node script that GitHub Actions runs every Tuesday and Friday, and on demand from the dashboard. Results are stored in Supabase with
+              row-level security on every table. The site is Next.js on Vercel, the email goes out through Resend, and a daily job settles finished matches from the
+              final score. The whole pipeline can be replayed from saved responses, so tests never spend a paid call.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a

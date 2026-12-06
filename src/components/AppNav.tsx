@@ -10,11 +10,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { SignOutButton } from './SignOutButton';
 
 const LINKS = [
-  { href: '/', label: 'Home' },
-  { href: '/run', label: 'Run' },
+  { href: '/run', label: 'Dashboard' },
   { href: '/tracking', label: 'Tracking' },
   { href: '/history', label: 'History' },
   { href: '/about', label: 'About' },
+  { href: '/?site=1', label: 'Home' },
 ];
 
 export function AppNav() {
@@ -25,7 +25,7 @@ export function AppNav() {
     <>
       <nav className="hidden items-center gap-6 text-[13px] text-ink-muted sm:flex">
         {LINKS.map((link) => {
-          const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+          const active = link.href.startsWith('/?') ? false : pathname === link.href || pathname.startsWith(`${link.href}/`);
           return (
             <Link
               key={link.href}
@@ -77,7 +77,7 @@ export function AppNav() {
             </div>
             <div className="flex flex-col px-6 py-4">
               {LINKS.map((link, i) => {
-                const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+                const active = link.href.startsWith('/?') ? false : pathname === link.href || pathname.startsWith(`${link.href}/`);
                 return (
                   <motion.div
                     key={link.href}

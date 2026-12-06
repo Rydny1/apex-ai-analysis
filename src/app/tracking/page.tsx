@@ -2,11 +2,9 @@ import { AppShell } from '@/components/AppShell';
 import { KindTiles } from '@/components/KindTiles';
 import { TierBadge } from '@/components/TierBadge';
 import { TrackRecordChart } from '@/components/TrackRecordChart';
-import { getSettledLines } from '@/lib/run-data';
-import { kindOfRow, summariseV6, type KindStats } from '@/lib/v6-stats';
+import { getPublicStats } from '@/lib/public-stats';
+import { kindOfRow, type KindStats } from '@/lib/v6-stats';
 import { rigaDateTime } from '@/lib/format';
-
-export const dynamic = 'force-dynamic';
 
 const p = (v: number | null, d = 1) => (v === null ? '-' : v.toFixed(d) + '%');
 const signed = (v: number | null, d = 1, unit = '%') => (v === null ? '-' : (v >= 0 ? '+' : '') + v.toFixed(d) + unit);
@@ -31,8 +29,7 @@ function Row({ k }: { k: KindStats }) {
 }
 
 export default async function TrackingPage() {
-  const rows = await getSettledLines();
-  const s = summariseV6(rows);
+  const { summary: s } = await getPublicStats();
   const series = s.curve.map((c) => ({ date: c.at, cumulativeUnits: Math.round(c.value * 100) / 100 }));
 
   return (

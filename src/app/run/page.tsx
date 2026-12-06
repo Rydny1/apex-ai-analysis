@@ -10,9 +10,9 @@ import { KindTiles } from '@/components/KindTiles';
 import { createClient } from '@/lib/supabase/server';
 import { getRole } from '@/lib/auth-role';
 import { loadRunState } from '@/lib/run-state';
-import { getRunView, getSettledLines } from '@/lib/run-data';
+import { getRunView } from '@/lib/run-data';
 import { createAdminClient } from '@/lib/supabase/admin';
-import { summariseV6 } from '@/lib/v6-stats';
+import { getPublicStats } from '@/lib/public-stats';
 import { summarizeTrackRecord, type TrackRecordRow } from '@/lib/track-record';
 import { rigaDateTime } from '@/lib/format';
 import { BankrollSetting } from '@/components/BankrollSetting';
@@ -35,14 +35,13 @@ export default async function RunPage() {
 
 async function AdminRunView() {
   const db = createAdminClient();
-  const [bankroll, state, { data: latestDone }, settled] = await Promise.all([
+  const [bankroll, state, { data: latestDone }, { summary: record }] = await Promise.all([
     getBankroll(),
     loadRunState(),
     db.from('runs').select('id').eq('status', 'completed').order('started_at', { ascending: false }).limit(1).maybeSingle(),
-    getSettledLines(),
+    getPublicStats(),
   ]);
   const run = latestDone ? await getRunView(latestDone.id as string) : null;
-  const record = summariseV6(settled);
 
   return (
     <AppShell>

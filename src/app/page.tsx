@@ -1,98 +1,75 @@
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
-import { buildCumulativeSeries, summarizeTrackRecord, type TrackRecordRow } from '@/lib/track-record';
+import { getPublicStats } from '@/lib/public-stats';
 import { HomeNav } from '@/components/home/HomeNav';
 import { Hero } from '@/components/home/Hero';
-import { MetricStrip } from '@/components/home/MetricStrip';
+import { MetricStrip, type Metric } from '@/components/home/MetricStrip';
 import { Ticker, type TickerItem } from '@/components/home/Ticker';
 import { TrackRecordChart } from '@/components/TrackRecordChart';
 import { Reveal } from '@/components/Reveal';
 
-// The public, signed-out homepage - a portfolio landing page, not a redirect
-// into the app. Reads the same global_track_record every signed-in page
-// reads, so the numbers here are never a separate, prettier set from what a
-// signed-in account sees on /tracking.
+// The public homepage. Signed-in visitors are sent straight to the dashboard by the proxy (the
+// "Home" link in the app adds ?site=1 to see this page). Numbers come from the cached v6 record.
 export default async function HomePage() {
   const supabase = await createClient();
-  // The auth check and the track-record read don't depend on each other -
-  // running them in parallel instead of one after the other cuts a full
-  // round trip off this page's time-to-first-byte.
-  const [{ data: userData }, { data: rawRows }] = await Promise.all([
-    supabase.auth.getUser(),
-    supabase.from('global_track_record').select('*').order('settled_at', { ascending: false }),
-  ]);
+  const [{ data: userData }, { summary: s, picksThisWeek }] = await Promise.all([supabase.auth.getUser(), getPublicStats()]);
   const signedIn = Boolean(userData.user);
+  const [edge, t1, t2] = s.kinds;
 
-  const rows: TrackRecordRow[] = (rawRows ?? []).map((r) => ({
-    id: r.id,
-    settledAt: r.settled_at,
-    competition: r.competition,
-    matchLabel: r.match_label,
-    market: r.market,
-    tier: r.tier,
-    result: r.result as TrackRecordRow['result'],
-    roiPct: r.roi_pct !== null ? Number(r.roi_pct) : null,
-    clvPct: r.clv_pct !== null ? Number(r.clv_pct) : null,
-    stakePct: Number(r.stake_pct),
+  const metrics: Metric[] = [
+    { label: 'T1 hit rate', value: t1.hitPct, decimals: 0, suffix: '%', note: t1.decided ? `${t1.wins} of ${t1.decided}` : 'none settled yet' },
+    { label: 'T2 hit rate', value: t2.hitPct, decimals: 0, suffix: '%', note: t2.decided ? `${t2.wins} of ${t2.decided}` : 'none settled yet' },
+    { label: 'EDGE test bets', value: edge.decided, decimals: 0, suffix: ' / 60', note: 'settled so far' },
+    { label: 'EDGE profit, % of bankroll', value: edge.decided ? s.edgeProfitPct : null, decimals: 1, suffix: '%', signed: true, note: '1% a bet' },
+  ];
+  const tickerItems: TickerItem[] = s.recent.map((r) => ({
+    id: r.key + r.runStartedAt,
+    matchLabel: r.match ?? '',
+    market: r.label ?? r.market,
+    result: r.result as 'win' | 'loss',
+    unitsPl: r.result === 'win' ? (r.odds ?? 1) - 1 : -1,
+    date: r.kickoff ?? '',
   }));
-
-  const summary = summarizeTrackRecord(rows);
-  const series = buildCumulativeSeries(rows);
-
-  const weekAgoDate = new Date();
-  weekAgoDate.setTime(weekAgoDate.getTime() - 7 * 24 * 60 * 60 * 1000);
-  const picksThisWeek = rows.filter((r) => new Date(r.settledAt).getTime() >= weekAgoDate.getTime()).length;
-
-  const tickerItems: TickerItem[] = rows.slice(0, 14).map((r) => ({
-    id: r.id,
-    matchLabel: r.matchLabel,
-    market: r.market,
-    result: r.result,
-    unitsPl: ((r.roiPct ?? 0) * r.stakePct) / 100,
-    date: r.settledAt,
-  }));
-
-  const last5 = rows.slice(0, 5);
+  const series = s.curve.map((c) => ({ date: c.at, cumulativeUnits: Math.round(c.value * 100) / 100 }));
+  const last5 = tickerItems.slice(0, 5);
 
   return (
     <div className="bg-canvas text-ink">
       <HomeNav signedIn={signedIn} />
       <Hero picksThisWeek={picksThisWeek} signedIn={signedIn} />
-      <MetricStrip
-        hitRatePct={summary.hitRatePct}
-        roiPct={summary.roiPct}
-        settled={summary.totalPicks}
-        bankrollUnits={summary.cumulativeUnits}
-      />
+      <MetricStrip metrics={metrics} />
       <Ticker items={tickerItems} />
 
       <HowItWorks />
 
-      <section id="track-record" className="border-t border-hair bg-canvas px-6 py-24 sm:px-8 sm:py-20">
+      <section id="track-record" className="border-t border-hair bg-canvas px-6 py-20 sm:px-8">
         <div className="mx-auto max-w-6xl">
           <Reveal>
-            <p className="text-[11px] uppercase tracking-wide text-ink-muted">The track record</p>
+            <p className="text-[11px] uppercase tracking-wide text-ink-muted">The score so far</p>
             <h2 className="mt-3 font-serif text-[37px] leading-tight text-ink">
-              Real picks. Real results. <span className="italic text-accent">No backtest.</span>
+              Every pick is checked <span className="italic text-accent">against the real score.</span>
             </h2>
             <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-ink-secondary">
-              Every pick is settled against the final score, and only picks from real scheduled or manual runs are counted. Nothing is
-              added afterwards. Until matches have been played, this section says so by showing nothing.
+              After each match, APEX marks the pick as won or lost. Nothing is added afterwards and nothing is hidden. If no match has been played
+              yet, you will see dashes instead of numbers.
             </p>
           </Reveal>
 
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <Reveal delay={0.05}>
-              <TrackRecordChart points={series} />
+              <p className="mb-2 text-[11px] uppercase tracking-wide text-ink-muted">EDGE test: profit in % of bankroll</p>
+              <TrackRecordChart points={series} height={260} />
             </Reveal>
-
             <Reveal delay={0.1}>
               <div className="grid grid-cols-2 gap-3">
-                <StatBlock label="Total picks" value={String(summary.totalPicks)} />
-                <StatBlock label="Hit rate" value={`${summary.hitRatePct.toFixed(1)}%`} />
-                <StatBlock label="ROI" value={`${summary.roiPct >= 0 ? '+' : ''}${summary.roiPct.toFixed(1)}%`} />
-                <StatBlock label="Profit (% of bankroll)" value={`${summary.cumulativeUnits >= 0 ? '+' : ''}${summary.cumulativeUnits.toFixed(1)}%`} />
+                <StatBlock label="Picks tracked" value={String(s.kinds.reduce((n, k) => n + k.picks, 0))} />
+                <StatBlock label="Still open" value={String(s.kinds.reduce((n, k) => n + k.open, 0))} />
+                <StatBlock label="T1 said" value={t1.saidPct === null ? '-' : `${t1.saidPct.toFixed(0)}%`} />
+                <StatBlock label="T1 hit" value={t1.hitPct === null ? '-' : `${t1.hitPct.toFixed(0)}%`} />
               </div>
+              <Link href={signedIn ? '/tracking' : '/login'} className="mt-4 inline-flex min-h-[44px] items-center text-[13px] text-accent hover:text-neon">
+                {signedIn ? 'Open the full track record' : 'Sign in for the full track record'}
+              </Link>
             </Reveal>
           </div>
 
@@ -100,25 +77,14 @@ export default async function HomePage() {
             <Reveal delay={0.1} className="mt-8">
               <p className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">Last 5 settled</p>
               <div className="divide-y divide-hair overflow-hidden rounded-lg border border-hair">
-                {last5.map((r) => {
-                  const pl = ((r.roiPct ?? 0) * r.stakePct) / 100;
-                  return (
-                    <div key={r.id} className="flex items-center justify-between px-4 py-3 text-[13px]">
-                      <span className="text-ink-secondary">
-                        {r.matchLabel} · {r.market}
-                      </span>
-                      <span className="flex items-center gap-3">
-                        <span className={r.result === 'win' ? 'text-accent' : r.result === 'loss' ? 'text-loss' : 'text-ink-muted'}>
-                          {r.result === 'win' ? 'W' : r.result === 'loss' ? 'L' : r.result}
-                        </span>
-                        <span className={`tabular font-mono ${pl >= 0 ? 'text-accent' : 'text-loss'}`}>
-                          {pl >= 0 ? '+' : ''}
-                          {pl.toFixed(2)}u
-                        </span>
-                      </span>
-                    </div>
-                  );
-                })}
+                {last5.map((r) => (
+                  <div key={r.id} className="flex items-center justify-between px-4 py-3 text-[13px]">
+                    <span className="text-ink-secondary">
+                      {r.matchLabel} · {r.market}
+                    </span>
+                    <span className={r.result === 'win' ? 'text-accent' : 'text-loss'}>{r.result === 'win' ? 'Won' : 'Lost'}</span>
+                  </div>
+                ))}
               </div>
             </Reveal>
           ) : null}
@@ -135,28 +101,28 @@ function HowItWorks() {
   const stages = [
     {
       number: '01',
-      title: 'Read the slate',
-      body: 'Every Tuesday and Friday APEX takes the fixtures for ten leagues. For the matches that matter most it reads the news: injuries, rotation, motivation, the manager. Each factor is scored from minus 3 to plus 3, with the evidence written beside it. A factor can move an expectation by 12% at most, so a good story never beats the statistics.',
+      title: 'Ask the shops',
+      body: 'Twice a week APEX looks at the football games coming up in ten leagues. For each game it asks many betting shops: how much would you pay if this happens? A shop that pays a lot is saying "this is unlikely". A shop that pays a little is saying "this is likely".',
     },
     {
       number: '02',
-      title: 'Price every line',
-      body: "Each match gets about 130 priced lines: result, handicaps, goals, corners, shots on target. Every probability comes from code, never from a language model. The bookmaker's odds are stripped of their margin and blended in. A line is a candidate only if its final probability sits above the break-even point of the price on offer.",
+      title: 'Turn payouts into chances',
+      body: 'Every shop adds a small extra cut for itself. APEX removes that cut, then takes the middle answer of all the shops. The result is one simple number: the chance. 80% means "8 times out of 10". A pick with 80% or more is called T1. A pick with 70 to 80% is called T2.',
     },
     {
       number: '03',
-      title: 'Show the working',
-      body: "A model gives the ten best matches a verdict: BET or SKIP, three reasons, and the strongest case against. You see APEX's number, the bookmaker's number, the odds and the break-even side by side, on screen and in your inbox. Finished matches are settled against the real score, and the record on this page is built from those alone.",
+      title: 'Check the news, then tell you',
+      body: 'A short news check looks for hurt players, tired teams or trouble off the pitch. News never changes the number. It only adds a note with a link, so you can decide. Then you get the list by email. Only one small test is actually staked (see EDGE below). Everything else is shown with no stake.',
     },
   ];
 
   return (
-    <section id="how-it-works" className="border-t border-hair bg-elevated px-6 py-24 sm:px-8 sm:py-20">
+    <section id="how-it-works" className="border-t border-hair bg-elevated px-6 py-20 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <Reveal>
           <p className="text-[11px] uppercase tracking-wide text-ink-muted">How it works</p>
           <h2 className="mt-3 max-w-2xl font-serif text-[37px] leading-tight text-ink">
-            Code does the maths. <span className="italic text-accent">AI does the reading.</span>
+            Three steps. <span className="italic text-accent">No magic.</span>
           </h2>
         </Reveal>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -177,29 +143,33 @@ function HowItWorks() {
 
 function AboutBuild() {
   return (
-    <section id="build" className="border-t border-hair bg-canvas px-6 py-24 sm:px-8 sm:py-20">
+    <section id="build" className="border-t border-hair bg-canvas px-6 py-20 sm:px-8">
       <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
         <Reveal>
-          <p className="text-[11px] uppercase tracking-wide text-ink-muted">The problem</p>
+          <p className="text-[11px] uppercase tracking-wide text-ink-muted">Why a high chance is not enough</p>
           <p className="mt-4 font-serif text-[21px] italic leading-snug text-ink">
-            A pick that is 90% likely to win at odds of 1.05 feels safe. It is not. The bookmaker priced that certainty in before you looked.
+            Win 9 games out of 10 and still lose money? Yes, if the shop pays almost nothing when you win.
           </p>
           <p className="mt-5 text-[16px] leading-relaxed text-ink-secondary">
-            APEX is built on one rule: a probability means nothing until it sits next to a price. So every line comes with three numbers: APEX&apos;s
-            probability, the bookmaker&apos;s with the margin removed, and the break-even point at the odds offered. Where APEX cannot find a price, it
-            says &quot;check odds&quot; and does not recommend the line.
+            Say you put 1 coin on each of 10 games. The shop pays 0.05 extra on each win. Nine wins give you 0.45. One loss costs you 1. You are down 0.55.
+            So APEX checks two things: how likely is it, and does the payout cover the risk? We call the second one the break-even point.
+          </p>
+          <p className="mt-4 text-[16px] leading-relaxed text-ink-secondary">
+            <span className="text-ink">EDGE</span> is our one real test. It is only the three big Portuguese teams (Benfica, Porto, Sporting) when they are the favourite
+            and the payout is 1.45 or less. We put 1% of the bankroll on each. After 60 finished EDGE bets we look at the numbers and decide to keep it, change it or stop.
+            T1 and T2 picks get no stake. They are shown so you can see the chance, the payout and the break-even, and so we can check if the percentages are honest.
           </p>
         </Reveal>
 
         <Reveal delay={0.08}>
-          <p className="text-[11px] uppercase tracking-wide text-ink-muted">What it is made of</p>
+          <p className="text-[11px] uppercase tracking-wide text-ink-muted">What it is made of (technical)</p>
           <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-secondary">
-            <li>Plain code for every probability: shrinkage, a Poisson score grid, negative binomials</li>
-            <li>Claude Sonnet writes the verdict for the ten best matches. Gemini and Tavily read the news</li>
-            <li>The engine runs on GitHub Actions, on a schedule or when you press the button</li>
-            <li>Supabase Postgres with row-level security on every table</li>
+            <li>Fair chance = median across bookmakers of the power de-vig of each complete market (1X2, over/under 2.5, Asian handicap)</li>
+            <li>Rule A: most likely line with chance of 70% or more and chance times average odds above 1. One pick per match</li>
+            <li>Claude writes the short read and the case against. Gemini and Tavily collect the news flags. No model ever writes a probability</li>
+            <li>The engine runs on GitHub Actions, on a schedule or on demand. Supabase Postgres with row-level security on every table</li>
             <li>Next.js 16 on Vercel. Results arrive by email through Resend</li>
-            <li>The whole pipeline replays from saved responses, so tests never spend a paid call</li>
+            <li>Chosen with a two-part backtest: rules locked before the data was opened, then a locked final season</li>
           </ul>
           <div className="mt-6 flex gap-5 text-[13px]">
             <a
@@ -229,7 +199,7 @@ function HomeFooter() {
             <Reveal>
               <p className="text-[14px] font-medium tracking-[0.24em] text-ink">A P E X</p>
               <span className="neon-rule mt-3 block w-[60px]" aria-hidden="true" />
-              <p className="mt-4 text-[13px] text-ink-muted">Pre-match football analysis, priced against the bookmaker.</p>
+              <p className="mt-4 text-[13px] text-ink-muted">Football chances in plain numbers, checked against the real score.</p>
             </Reveal>
           </div>
           <nav className="flex flex-col gap-2 text-[13px] text-ink-secondary">

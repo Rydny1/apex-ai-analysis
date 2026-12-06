@@ -9,8 +9,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 
-const HEADLINE_LINE_1 = ['The', 'bookmaker', 'has', 'a', 'price.'];
-const HEADLINE_LINE_2 = 'APEX has a probability.';
+const HEADLINE_LINE_1 = ['How', 'likely', 'is', 'it?'];
+const HEADLINE_LINE_2 = 'APEX tells you, in plain numbers.';
 
 export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signedIn: boolean }) {
   const reducedMotion = useReducedMotion();
@@ -79,7 +79,7 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
           className="inline-flex items-center gap-2 rounded-full border border-hair bg-elevated px-3 py-1.5"
         >
           <span className="pulse-dot h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_6px_var(--accent-dim)]" aria-hidden="true" />
-          <span className="text-[11px] uppercase tracking-[0.12em] text-ink-secondary">{picksThisWeek} {picksThisWeek === 1 ? 'pick' : 'picks'} settled this week</span>
+          <span className="text-[11px] uppercase tracking-[0.12em] text-ink-secondary">{picksThisWeek} {picksThisWeek === 1 ? 'pick' : 'picks'} finished this week</span>
         </motion.div>
 
         <h1 className="mt-8 font-serif leading-[0.95] tracking-[-0.03em] text-ink" style={{ fontSize: 'clamp(44px, 5.2vw, 82px)' }}>
@@ -96,9 +96,9 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
           transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="mt-6 max-w-[520px] text-[17px] font-light leading-relaxed text-ink-secondary"
         >
-          Twice a week, APEX works through ten football leagues and prices about 170 betting lines for every match.
-          Each one is set beside the bookmaker&apos;s odds. You get the few worth backing, the reasons, and the strongest
-          case against. When nothing clears the bar, it says so.
+          Before a football game, betting shops say how much they would pay if a team wins. Those payouts hide a guess about who will win.
+          APEX reads them and turns them into one simple number: the chance. 80% means 8 times out of 10. Then it checks if the payout is
+          worth the risk. If nothing is, it says so.
         </motion.p>
 
         <motion.div
@@ -111,7 +111,7 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
             href={signedIn ? '/run' : '/login'}
             className="min-h-[44px] rounded-lg bg-ink px-6 py-3 text-[13px] font-semibold text-canvas transition-transform hover:scale-[1.02]"
           >
-            {signedIn ? 'Open the dashboard →' : 'See a real run →'}
+            {signedIn ? 'Go to the dashboard' : 'Sign in to see the picks'}
           </Link>
           <a
             href="#how-it-works"

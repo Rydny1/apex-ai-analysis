@@ -57,7 +57,7 @@ export function HomeNav({ signedIn }: { signedIn: boolean }) {
           <div className="flex items-center gap-4">
             <Link
               href={signedIn ? '/run' : '/login'}
-              className="hidden rounded-md border border-hair px-4 py-2 text-[12px] font-medium text-ink transition-colors hover:border-strong md:block"
+              className="inline-flex min-h-[44px] items-center rounded-md border border-neon-line px-4 text-[12px] font-medium text-ink transition-colors hover:border-strong"
             >
               {signedIn ? 'Dashboard' : 'Sign in'}
             </Link>

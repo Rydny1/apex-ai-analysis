@@ -44,6 +44,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
+  // Signed-in visitors go straight to the dashboard. The app's "Home" link adds ?site=1 to see the landing page.
+  if (user && request.nextUrl.pathname === '/' && !request.nextUrl.searchParams.has('site')) {
+    const dash = request.nextUrl.clone();
+    dash.pathname = '/run';
+    dash.search = '';
+    return NextResponse.redirect(dash);
+  }
+
   return response;
 }
 
