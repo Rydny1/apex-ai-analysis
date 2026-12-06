@@ -1,0 +1,45 @@
+PORTUGAL BIG 3 favourites at odds <= 1.45 (market average price)
+ tune 1617  n  71  fair 77.6%  hit 77.5%  odds 1.27  ROI -2.3%
+ tune 1718  n  78  fair 79.1%  hit 85.9%  odds 1.24  ROI 5.9%
+ tune 1819  n  66  fair 78.6%  hit 89.4%  odds 1.25  ROI 12.2%
+ tune 2122  n  71  fair 77.1%  hit 84.5%  odds 1.28  ROI 7.2%
+>tune  TOTAL n 286  fair 78.1%  hit 84.3%  odds 1.26  ROI 5.7%  z 2.0  seasons positive 3/4
+ valid 2223  n  76  fair 78.7%  hit 85.5%  odds 1.25  ROI 6.4%
+ valid 2324  n  76  fair 78.5%  hit 81.6%  odds 1.26  ROI 1.8%
+ valid 2425  n  69  fair 80.1%  hit 79.7%  odds 1.23  ROI -3.7%
+>valid TOTAL n 221  fair 79.1%  hit 82.4%  odds 1.25  ROI 1.7%  z 0.5  seasons positive 2/3
+ seen 2526  n  79  fair 78.6%  hit 83.5%  odds 1.25  ROI 3.9%
+ seen 2627  n  29  fair 79.7%  hit 86.2%  odds 1.23  ROI 6.5%
+>seen  TOTAL n 108  fair 78.9%  hit 84.3%  odds 1.24  ROI 4.6%  z 1.0  seasons positive -/2
+BIG 3 named-hypothesis verdict: PASS {
+  tuneROI: 0.056538461538461496,
+  valROI: 0.016651583710407234,
+  n: 507,
+  tp: 3,
+  vp: 2
+}
+
+Big 3 singles vs doubles vs trebles (same window, top-k by chance, equal total stake)
+ k=2 tune      slips 101 slip-hit 73.3% slip ROI 11.1% | same legs as singles: leg-hit 86.6% ROI 6.5%
+ k=2 valid     slips 74 slip-hit 70.3% slip ROI 2.8% | same legs as singles: leg-hit 84.5% ROI 1.9%
+ k=2 seen      slips 36 slip-hit 75.0% slip ROI 9.9% | same legs as singles: leg-hit 87.5% ROI 6.2%
+ k=3 tune      slips 48 slip-hit 54.2% slip ROI 10.2% | same legs as singles: leg-hit 82.6% ROI 4.2%
+ k=3 valid     slips 45 slip-hit 64.4% slip ROI 24.9% | same legs as singles: leg-hit 84.4% ROI 4.6%
+ k=3 seen      slips 23 slip-hit 65.2% slip ROI 24.8% | same legs as singles: leg-hit 82.6% ROI 3.2%
+
+SCAN: 318 cells, 0 pass the D2 bar
+
+Top 12 by tuning z (near misses, shows what luck looks like)
+ fail P1 fav1X2 1-1.3  tune n 192 ROI 5.2% z 1.8 | valid n 166 ROI 5.0% z 1.6  seasons+ 4/3
+ fail E1 fav1X2 1.45-1.65  tune n 200 ROI 6.6% z 1.3 | valid n 154 ROI -5.2% z -0.8  seasons+ 4/0
+ fail E1 under25 2-3  tune n 357 ROI 6.2% z 1.1 | valid n 323 ROI -8.6% z -1.4  seasons+ 2/1
+ fail T1 fav1X2 2-3  tune n 641 ROI 4.4% z 1.0 | valid n 480 ROI -1.3% z -0.3  seasons+ 3/1
+ fail N1 under25 1.65-2  tune n 260 ROI 5.7% z 1.0 | valid n 196 ROI -10.6% z -1.6  seasons+ 2/0
+ fail E0 fav1X2 1.3-1.45  tune n 150 ROI 4.6% z 1.0 | valid n 133 ROI -0.8% z -0.2  seasons+ 4/1
+ fail E2 fav1X2 1.65-2  tune n 600 ROI 3.4% z 0.9 | valid n 499 ROI -2.6% z -0.6  seasons+ 2/0
+ fail I1 fav1X2 1-1.3  tune n 165 ROI 3.0% z 0.9 | valid n 58 ROI -2.1% z -0.3  seasons+ 2/2
+ fail E0 under25 1.45-1.65  tune n 196 ROI 4.4% z 0.8 | valid n 17 ROI 5.0% z 0.3  seasons+ 3/1
+ fail SP2 fav1X2 1.65-2  tune n 527 ROI 3.0% z 0.8 | valid n 388 ROI 0.5% z 0.1  seasons+ 3/2
+ fail I1 fav1X2 1.45-1.65  tune n 235 ROI 3.4% z 0.7 | valid n 147 ROI -2.3% z -0.4  seasons+ 3/0
+ fail E3 under25 2-3  tune n 162 ROI 5.6% z 0.7 | valid n 335 ROI -10.2% z -1.7  seasons+ 3/1
+cells with tune n>=150 and tune z>=3: 0  valid ROI>0 among them: 0

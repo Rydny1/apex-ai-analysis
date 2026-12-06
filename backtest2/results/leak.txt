@@ -1,0 +1,8 @@
+PASS calibration ignores validation and seen results
+PASS validation and seen data exist and are separate
+PASS pick probability does not change when the match result changes
+PASS features of a match ignore its own result and all later results (same day included)
+PASS 300 random matches: features unchanged when this and later results are poisoned
+PASS expected total goals mean 2.69 is sane
+PASS actual goals 2.68 vs expected 2.69
+7 tests passed

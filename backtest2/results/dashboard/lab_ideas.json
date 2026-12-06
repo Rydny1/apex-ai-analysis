@@ -1,0 +1,82 @@
+[
+ {
+  "id": 1,
+  "name": "Dead-rubber Over 2.5 (late season, both mid-table)",
+  "nTune": 54,
+  "roiTune": -5.5,
+  "nValid": 36,
+  "roiValid": -11.5
+ },
+ {
+  "id": 2,
+  "name": "Home favourite 1.30-1.70 vs a tired away side (played 2 in last 6 days), home rested 5+ days",
+  "nTune": 6,
+  "roiTune": 23.8,
+  "nValid": 3,
+  "roiValid": 58.3
+ },
+ {
+  "id": 3,
+  "name": "Back home team after 3 straight league losses, odds 1.60-2.40, 25%+ of season played",
+  "nTune": 478,
+  "roiTune": 0,
+  "nValid": 345,
+  "roiValid": -9.1
+ },
+ {
+  "id": 4,
+  "name": "Draw when expected goals <= 2.40, home/away chances within 0.06, draw odds 3.10-3.90",
+  "nTune": 472,
+  "roiTune": -5.9,
+  "nValid": 336,
+  "roiValid": -0.7
+ },
+ {
+  "id": 5,
+  "name": "Lower leagues: home at AH 0 (DNB), odds 1.70-2.30, home top 6, away bottom half, 25%+ played",
+  "nTune": 29,
+  "roiTune": -4.8,
+  "nValid": 33,
+  "roiValid": -3
+ },
+ {
+  "id": 6,
+  "name": "AH underdog +1.5 when the favourite is <= 1.30, dog odds 1.80-2.20",
+  "nTune": 346,
+  "roiTune": 11.2,
+  "nValid": 201,
+  "roiValid": -12.9
+ },
+ {
+  "id": 7,
+  "name": "Under 2.5 when the favourite is <= 1.30, under odds 2.00-2.60",
+  "nTune": 706,
+  "roiTune": -3.1,
+  "nValid": 456,
+  "roiValid": -20.5
+ },
+ {
+  "id": 8,
+  "name": "Lower leagues pooled: home favourite at 1.45-1.70, 25%+ of season played",
+  "nTune": 861,
+  "roiTune": -1.3,
+  "nValid": 646,
+  "roiValid": -3.9
+ },
+ {
+  "id": 9,
+  "name": "Over 2.5, expected goals >= 3.1, N1/D1/D2/B1, April-May, over odds 1.65-2.00",
+  "nTune": 0,
+  "roiTune": 0,
+  "nValid": 0,
+  "roiValid": 0
+ },
+ {
+  "id": 10,
+  "name": "Lower leagues: home underdog AH +0.25 or +0.5, odds 1.85-2.15",
+  "nTune": 1261,
+  "roiTune": -7,
+  "nValid": 1100,
+  "roiValid": -4.7
+ }
+]

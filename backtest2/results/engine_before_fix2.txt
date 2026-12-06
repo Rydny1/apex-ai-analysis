@@ -1,0 +1,75 @@
+CALIBRATION (logit p_true = a + b*logit p_fair), learned on tuning only
+top    res   a=0.022 b=1.050 n=23918        50%->50.5%  70%->71.3%  80%->81.4%  90%->91.1%
+top    resD  a=0.090 b=1.083 n=11959        50%->52.2%  70%->73.3%  80%->83.1%  90%->92.2%
+top    ou    a=-0.000 b=1.000 n=23874       50%->50.0%  70%->70.0%  80%->80.0%  90%->90.0%
+top    ah    a=-0.000 b=0.972 n=10044       50%->50.0%  70%->69.5%  80%->79.4%  90%->89.4%
+lower  res   a=0.020 b=1.077 n=31096        50%->50.5%  70%->71.7%  80%->81.9%  90%->91.6%
+lower  resD  a=0.227 b=1.191 n=15548        50%->55.7%  70%->77.5%  80%->86.7%  90%->94.5%
+lower  ou    a=-0.000 b=1.037 n=31070       50%->50.0%  70%->70.7%  80%->80.8%  90%->90.7%
+lower  ah    a=-0.000 b=0.848 n=12462       50%->50.0%  70%->67.2%  80%->76.4%  90%->86.6%
+
+== TOP  A literal: corrected chance >= 70% AND beats break-even
+tune T1     picks   559 (  3.7/wk) stated  85.1% real  84.3% odds 1.18 ROI   -0.8% z  -0.4 longest losing run 3
+tune T2     picks   381 (  2.5/wk) stated  75.8% real  72.4% odds 1.32 ROI   -4.2% z  -1.4 longest losing run 5
+tune ALL    picks   940 (  6.2/wk) stated  81.3% real  79.5% odds 1.24 ROI   -2.2% z  -1.3 longest losing run 4
+valid T1    picks   310 (  2.7/wk) stated  85.1% real  82.3% odds 1.18 ROI   -3.2% z  -1.2 longest losing run 3
+valid T2    picks   357 (  3.1/wk) stated  75.2% real  78.7% odds 1.33 ROI    5.0% z   1.7 longest losing run 4
+valid ALL   picks   667 (  5.9/wk) stated  79.8% real  80.4% odds 1.26 ROI    1.2% z   0.6 longest losing run 4
+seen T1     picks     3 (  0.0/wk) stated  84.3% real 100.0% odds 1.19 ROI   18.7% z  21.2 longest losing run 0
+seen T2     picks     2 (  0.0/wk) stated  78.5% real 100.0% odds 1.27 ROI   27.5% z  55.0 longest losing run 0
+seen ALL    picks     5 (  0.1/wk) stated  82.0% real 100.0% odds 1.22 ROI   22.2% z  10.0 longest losing run 0
+
+== TOP  B no break-even filter: corrected chance >= 70%
+tune T1     picks   892 (  5.9/wk) stated  85.5% real  85.3% odds 1.17 ROI   -0.2% z  -0.1 longest losing run 3
+tune T2     picks  1132 (  7.4/wk) stated  74.5% real  73.2% odds 1.34 ROI   -2.0% z  -1.1 longest losing run 5
+tune ALL    picks  2024 ( 13.3/wk) stated  79.3% real  78.6% odds 1.27 ROI   -1.2% z  -1.0 longest losing run 6
+valid T1    picks   523 (  4.6/wk) stated  85.3% real  85.3% odds 1.18 ROI   -0.0% z  -0.0 longest losing run 4
+valid T2    picks   953 (  8.4/wk) stated  74.3% real  75.1% odds 1.34 ROI    0.6% z   0.3 longest losing run 4
+valid ALL   picks  1476 ( 12.9/wk) stated  78.2% real  78.7% odds 1.28 ROI    0.4% z   0.3 longest losing run 3
+seen T1     picks   229 (  3.0/wk) stated  84.9% real  83.4% odds 1.17 ROI   -2.0% z  -0.7 longest losing run 3
+seen T2     picks   436 (  5.7/wk) stated  74.2% real  73.2% odds 1.33 ROI   -3.0% z  -1.1 longest losing run 5
+seen ALL    picks   665 (  8.8/wk) stated  77.9% real  76.7% odds 1.28 ROI   -2.6% z  -1.3 longest losing run 4
+
+== TOP  C bookie only (no correction, power de-vig) >= 70%, no filter
+tune T1     picks   751 (  4.9/wk) stated  85.1% real  85.9% odds 1.16 ROI   -0.6% z  -0.4 longest losing run 3
+tune T2     picks  1105 (  7.3/wk) stated  74.6% real  75.1% odds 1.32 ROI   -1.3% z  -0.7 longest losing run 4
+tune ALL    picks  1856 ( 12.2/wk) stated  78.8% real  79.5% odds 1.25 ROI   -1.0% z  -0.8 longest losing run 6
+valid T1    picks   436 (  3.8/wk) stated  85.0% real  86.0% odds 1.16 ROI   -0.3% z  -0.1 longest losing run 3
+valid T2    picks   915 (  8.0/wk) stated  74.2% real  76.3% odds 1.32 ROI    0.7% z   0.4 longest losing run 4
+valid ALL   picks  1351 ( 11.9/wk) stated  77.7% real  79.4% odds 1.27 ROI    0.4% z   0.3 longest losing run 3
+seen T1     picks   189 (  2.5/wk) stated  84.5% real  82.0% odds 1.16 ROI   -4.8% z  -1.5 longest losing run 3
+seen T2     picks   428 (  5.6/wk) stated  74.2% real  77.3% odds 1.31 ROI    1.3% z   0.5 longest losing run 4
+seen ALL    picks   617 (  8.1/wk) stated  77.4% real  78.8% odds 1.27 ROI   -0.6% z  -0.3 longest losing run 4
+
+== LOWER  A literal: corrected chance >= 70% AND beats break-even
+tune T1     picks   197 (  1.3/wk) stated  85.2% real  83.2% odds 1.18 ROI   -2.2% z  -0.7 longest losing run 2
+tune T2     picks   133 (  0.9/wk) stated  76.6% real  77.4% odds 1.31 ROI    1.5% z   0.3 longest losing run 3
+tune ALL    picks   330 (  2.2/wk) stated  81.7% real  80.9% odds 1.23 ROI   -0.7% z  -0.3 longest losing run 2
+valid T1    picks   283 (  2.5/wk) stated  85.3% real  84.5% odds 1.18 ROI   -0.6% z  -0.2 longest losing run 3
+valid T2    picks   171 (  1.5/wk) stated  76.4% real  80.1% odds 1.31 ROI    5.2% z   1.3 longest losing run 3
+valid ALL   picks   454 (  4.0/wk) stated  82.0% real  82.8% odds 1.23 ROI    1.6% z   0.7 longest losing run 2
+seen T1     picks    23 (  0.3/wk) stated  85.1% real  91.3% odds 1.18 ROI    7.6% z   1.1 longest losing run 1
+seen T2     picks     0 (  0.0/wk) stated    n/a real    n/a odds n/a ROI     n/a z   n/a longest losing run 0
+seen ALL    picks    23 (  0.3/wk) stated  85.1% real  91.3% odds 1.18 ROI    7.6% z   1.1 longest losing run 1
+
+== LOWER  B no break-even filter: corrected chance >= 70%
+tune T1     picks   303 (  2.0/wk) stated  85.4% real  85.5% odds 1.17 ROI    0.2% z   0.1 longest losing run 2
+tune T2     picks   674 (  4.4/wk) stated  73.7% real  74.1% odds 1.35 ROI    0.0% z   0.0 longest losing run 4
+tune ALL    picks   977 (  6.4/wk) stated  77.3% real  77.7% odds 1.30 ROI    0.1% z   0.0 longest losing run 4
+valid T1    picks   312 (  2.7/wk) stated  85.1% real  84.6% odds 1.18 ROI   -0.2% z  -0.1 longest losing run 3
+valid T2    picks   613 (  5.4/wk) stated  74.0% real  73.2% odds 1.34 ROI   -1.7% z  -0.7 longest losing run 5
+valid ALL   picks   925 (  8.1/wk) stated  77.8% real  77.1% odds 1.29 ROI   -1.2% z  -0.7 longest losing run 6
+seen T1     picks   105 (  1.4/wk) stated  84.2% real  85.7% odds 1.19 ROI    1.6% z   0.4 longest losing run 2
+seen T2     picks   255 (  3.4/wk) stated  73.9% real  73.3% odds 1.34 ROI   -1.8% z  -0.5 longest losing run 4
+seen ALL    picks   360 (  4.7/wk) stated  76.9% real  76.9% odds 1.29 ROI   -0.8% z  -0.3 longest losing run 3
+
+== LOWER  C bookie only (no correction, power de-vig) >= 70%, no filter
+tune T1     picks   243 (  1.6/wk) stated  84.7% real  86.0% odds 1.16 ROI   -0.6% z  -0.2 longest losing run 2
+tune T2     picks   555 (  3.7/wk) stated  73.7% real  76.4% odds 1.32 ROI    0.8% z   0.3 longest losing run 4
+tune ALL    picks   798 (  5.3/wk) stated  77.1% real  79.3% odds 1.27 ROI    0.3% z   0.2 longest losing run 4
+valid T1    picks   245 (  2.1/wk) stated  84.4% real  85.7% odds 1.16 ROI   -0.2% z  -0.1 longest losing run 4
+valid T2    picks   555 (  4.9/wk) stated  74.0% real  74.8% odds 1.32 ROI   -1.6% z  -0.7 longest losing run 4
+valid ALL   picks   800 (  7.0/wk) stated  77.2% real  78.1% odds 1.27 ROI   -1.2% z  -0.6 longest losing run 4
+seen T1     picks    70 (  0.9/wk) stated  84.0% real  85.7% odds 1.16 ROI   -0.4% z  -0.1 longest losing run 2
+seen T2     picks   228 (  3.0/wk) stated  74.1% real  74.6% odds 1.31 ROI   -2.6% z  -0.7 longest losing run 3
+seen ALL    picks   298 (  3.9/wk) stated  76.4% real  77.2% odds 1.27 ROI   -2.1% z  -0.7 longest losing run 4

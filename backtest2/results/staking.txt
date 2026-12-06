@@ -1,0 +1,25 @@
+EDGE Kelly p = corrected chance + half of the tuning uplift: 2.40%
+
+EDGE picks only (Portugal big 3)
+ tune  flat  bets  286 windows 137 stopped 0 | growth    36.6% worst drop   8.2% longest losing run 2 bets / 3 windows | hit 84.3% ROI on staked 5.7%
+ tune  kelly bets  286 windows 137 stopped 0 | growth    32.3% worst drop   7.5% longest losing run 2 bets / 3 windows | hit 84.3% ROI on staked 5.4%
+ valid flat  bets  221 windows 102 stopped 0 | growth     6.4% worst drop  14.7% longest losing run 2 bets / 5 windows | hit 82.4% ROI on staked 1.3%
+ valid kelly bets  221 windows 102 stopped 0 | growth     9.1% worst drop  13.0% longest losing run 2 bets / 5 windows | hit 82.4% ROI on staked 2.0%
+ seen  flat  bets  108 windows  49 stopped 0 | growth     9.8% worst drop   9.6% longest losing run 2 bets / 2 windows | hit 84.3% ROI on staked 4.3%
+ seen  kelly bets  108 windows  49 stopped 0 | growth     7.9% worst drop   8.7% longest losing run 2 bets / 2 windows | hit 84.3% ROI on staked 3.9%
+
+T1+T2 literal rule A (top leagues)
+ tune  flat  bets  676 windows 200 stopped 0 | growth   -20.2% worst drop  25.5% longest losing run 6 bets / 8 windows | hit 81.1% ROI on staked -2.3%
+ tune  kelly bets  348 windows 160 stopped 0 | growth    -2.9% worst drop   4.9% longest losing run 3 bets / 4 windows | hit 81.6% ROI on staked -2.1%
+ valid flat  bets  488 windows 145 stopped 0 | growth    -0.7% worst drop  11.5% longest losing run 3 bets / 3 windows | hit 81.6% ROI on staked -0.1%
+ valid kelly bets  260 windows 116 stopped 0 | growth    -2.2% worst drop   2.7% longest losing run 2 bets / 3 windows | hit 81.5% ROI on staked -2.0%
+ seen  flat  bets    5 windows   5 stopped 0 | growth     1.4% worst drop   0.0% longest losing run 0 bets / 0 windows | hit 100.0% ROI on staked 21.4%
+ seen  kelly bets    0 windows   0 stopped 0 | growth     0.0% worst drop   0.0% longest losing run 0 bets / 0 windows | hit n/a ROI on staked n/a
+
+T1+T2 diagnostic B no break-even (top)
+ tune  flat  bets  812 windows 223 stopped 0 | growth    -4.4% worst drop  16.7% longest losing run 5 bets / 9 windows | hit 84.5% ROI on staked -0.4%
+ tune  kelly bets  348 windows 160 stopped 0 | growth    -2.9% worst drop   4.9% longest losing run 3 bets / 4 windows | hit 81.6% ROI on staked -2.1%
+ valid flat  bets  614 windows 168 stopped 0 | growth    -0.3% worst drop  14.5% longest losing run 4 bets / 4 windows | hit 82.6% ROI on staked -0.0%
+ valid kelly bets  259 windows 116 stopped 0 | growth    -2.2% worst drop   2.8% longest losing run 2 bets / 3 windows | hit 81.5% ROI on staked -2.1%
+ seen  flat  bets  274 windows  78 stopped 0 | growth   -16.7% worst drop  22.3% longest losing run 3 bets / 5 windows | hit 78.5% ROI on staked -4.8%
+ seen  kelly bets    0 windows   0 stopped 0 | growth     0.0% worst drop   0.0% longest losing run 0 bets / 0 windows | hit n/a ROI on staked n/a
