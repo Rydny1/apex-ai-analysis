@@ -362,7 +362,7 @@ async function persist(db: AdminDb, runId: string, report: V6Report) {
         tier: tierOf(l.p),
         verdict: isPick && kind === 'EDGE' ? 'BET' : null,
         stake: isPick && kind === 'EDGE' ? m.pick!.stakePct : null,
-        reasons: isPick && r ? { reasons: r.reasons, case_against: r.case_against, risk: r.risk, source: r.source, kind, confidence: m.confidence, skip_reason: null, best_odds: l.bestOdds, best_book: l.bestBook, stake_pct: m.pick!.stakePct } : null,
+        reasons: isPick ? { reasons: r?.reasons ?? [], case_against: r?.case_against ?? '', risk: r?.risk, source: r?.source ?? 'none', kind, confidence: m.confidence, skip_reason: null, best_odds: l.bestOdds, best_book: l.bestBook, stake_pct: m.pick!.stakePct } : null,
         labels: isPick ? [kind === 'EDGE' ? 'EDGE' : kind === 'INFO' ? 'information only' : 'no edge, no stake'] : [],
       });
     }

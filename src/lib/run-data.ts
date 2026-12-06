@@ -192,7 +192,7 @@ export async function getRunList(limit = 50) {
 }
 
 // v6 pick order: EDGE (staked) first, then the most likely pick first.
-export const kindOf = (l: LineView | null): 'EDGE' | 'T1' | 'T2' | 'INFO' | null => (l ? (l.isEdge ? 'EDGE' : (l.reasons?.kind as 'T1' | 'T2' | 'INFO' | undefined) ?? (l.tier === 'T1' ? 'T1' : l.tier === 'T2' ? 'T2' : 'INFO')) : null);
+export const kindOf = (l: LineView | null): 'EDGE' | 'T1' | 'T2' | 'INFO' | null => (l ? (l.isEdge ? 'EDGE' : (l.reasons?.kind as 'T1' | 'T2' | 'INFO' | undefined) ?? (l.labels.includes('information only') ? 'INFO' : undefined) ?? (l.tier === 'T1' ? 'T1' : l.tier === 'T2' ? 'T2' : 'INFO')) : null);
 export function sortPicks(matches: MatchView[]): MatchView[] {
   return [...matches]
     .filter((m) => m.chosen?.isPick)

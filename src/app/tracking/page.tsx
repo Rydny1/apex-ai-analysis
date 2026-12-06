@@ -8,14 +8,14 @@ import { rigaDateTime } from '@/lib/format';
 
 const p = (v: number | null, d = 1) => (v === null ? '-' : v.toFixed(d) + '%');
 const signed = (v: number | null, d = 1, unit = '%') => (v === null ? '-' : (v >= 0 ? '+' : '') + v.toFixed(d) + unit);
-const KIND_NAME: Record<string, string> = { EDGE: 'EDGE (staked, Portugal big 3)', T1: 'T1 - 80% and up', T2: 'T2 - 70 to 80%', INFO: 'Information only' };
+const KIND_DESC: Record<string, string> = { EDGE: 'staked, Portugal big 3', T1: '80% and up', T2: '70 to 80%', INFO: 'thin-day lines' };
 
 function Row({ k }: { k: KindStats }) {
   const gapTone = k.gapPts === null ? 'text-ink-muted' : Math.abs(k.gapPts) <= 5 ? 'text-accent' : Math.abs(k.gapPts) <= 10 ? 'text-warning' : 'text-loss';
   return (
     <tr className="border-t border-hair">
       <td className="px-3 py-2.5 font-sans text-ink">
-        <TierBadge tier={k.kind} /> <span className="ml-1 text-ink-muted">{KIND_NAME[k.kind].replace(/^[^-(]+[-(]?\s?/, '')}</span>
+        <TierBadge tier={k.kind} /> <span className="ml-1 text-ink-muted">{KIND_DESC[k.kind]}</span>
       </td>
       <td>{k.picks}</td>
       <td>{k.decided}</td>

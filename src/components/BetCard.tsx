@@ -9,9 +9,9 @@ import { stakeLabel } from '@/lib/bankroll';
 import { isHttpUrl } from '@/lib/engine/research';
 
 interface NewsFlag { team: string; type: string; text: string; source: string; severity?: string }
-const newsOf = (m: MatchView): { summary?: string; flags: NewsFlag[] } => {
-  const n = (m.research as { news?: { summary?: string; flags?: NewsFlag[] } } | null)?.news;
-  return { summary: n?.summary, flags: (n?.flags ?? []).filter((f) => isHttpUrl(f.source)) };
+const newsOf = (m: MatchView): { checked: boolean; summary?: string; flags: NewsFlag[] } => {
+  const n = (m.research as { news?: { summary?: string; flags?: NewsFlag[] } | null } | null)?.news;
+  return { checked: Boolean(n), summary: n?.summary, flags: (n?.flags ?? []).filter((f) => isHttpUrl(f.source)) };
 };
 const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
 
@@ -79,7 +79,7 @@ export function BetCard({ match, line, href, bankroll, open }: { match: MatchVie
         </div>
         <p className="text-[12px] text-ink-muted">{KIND_NOTE[kind]}. {match.competition}.</p>
 
-        {r ? (
+        {r && (r.reasons.length > 0 || r.case_against) ? (
           <div className="grid gap-4 sm:grid-cols-2">
             <ul className="space-y-1.5 text-[13px] text-ink-secondary">
               {r.reasons.map((x, i) => (
@@ -99,7 +99,7 @@ export function BetCard({ match, line, href, bankroll, open }: { match: MatchVie
         <div>
           <div className="text-[10px] uppercase tracking-wide text-ink-muted">News check</div>
           {news.flags.length === 0 ? (
-            <p className="mt-1 text-[12px] text-ink-muted">{news.summary ?? 'No injury, rotation or off-pitch flag found.'}</p>
+            <p className="mt-1 text-[12px] text-ink-muted">{news.checked ? (news.summary || 'No injury, rotation or off-pitch flag found.') : 'The news check did not run for this match.'}</p>
           ) : (
             <ul className="mt-1 space-y-1 text-[12px] text-ink-secondary">
               {news.flags.map((f, i) => (

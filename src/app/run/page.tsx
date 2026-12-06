@@ -45,29 +45,32 @@ async function AdminRunView() {
 
   return (
     <AppShell>
-      <RunBar initial={state} />
-      <BankrollSetting initial={bankroll} />
-
-      <div className="mt-6">
-        <KindTiles s={record} />
-        {record.insights.length > 0 ? <p className="mt-3 text-[12px] text-ink-muted">{record.insights.join(' ')}</p> : null}
+      <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="text-[11px] uppercase tracking-wide text-ink-muted">{run ? 'Latest run - ' + rigaDateTime(run.startedAt) + ' Riga' : 'No run yet'}</h2>
+        <div className="flex gap-4">
+          {run ? (
+            <Link href={'/results/' + run.id} className="inline-flex min-h-[44px] items-center text-[13px] text-accent hover:underline">
+              Full run
+            </Link>
+          ) : null}
+          <a href="#controls" className="inline-flex min-h-[44px] items-center text-[13px] text-accent hover:underline">
+            Run controls
+          </a>
+        </div>
       </div>
+      {run ? <PickSections run={run} bankroll={bankroll} limit={6} /> : <p className="rounded-lg border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">Press Run now, or wait for the next scheduled run.</p>}
 
       <div className="mt-8">
-        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-[11px] uppercase tracking-wide text-ink-muted">{run ? 'Latest run - ' + rigaDateTime(run.startedAt) + ' Riga' : 'No run yet'}</h2>
-          <div className="flex gap-4">
-            {run ? (
-              <Link href={'/results/' + run.id} className="inline-flex min-h-[44px] items-center text-[13px] text-accent hover:underline">
-                Open the full run
-              </Link>
-            ) : null}
-            <Link href="/tracking" className="inline-flex min-h-[44px] items-center text-[13px] text-accent hover:underline">
-              Track record
-            </Link>
-          </div>
-        </div>
-        {run ? <PickSections run={run} bankroll={bankroll} limit={6} /> : <p className="rounded-lg border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">Press Run now, or wait for the next scheduled run.</p>}
+        <KindTiles s={record} />
+        {record.insights.length > 0 ? <p className="mt-3 text-[12px] text-ink-muted">{record.insights.join(' ')}</p> : null}
+        <Link href="/tracking" className="mt-1 inline-flex min-h-[44px] items-center text-[13px] text-accent hover:underline">
+          Full track record
+        </Link>
+      </div>
+
+      <div id="controls" className="mt-6 scroll-mt-4">
+        <RunBar initial={state} />
+        <BankrollSetting initial={bankroll} />
       </div>
     </AppShell>
   );
