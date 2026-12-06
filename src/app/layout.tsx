@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Fraunces, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { UpdateWatcher } from "@/components/UpdateWatcher";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "APEX",
-  description: "Pre-match football analysis with the discipline of a value-betting model.",
+  description: "Football chances in plain numbers, checked against the real score.",
 };
 
 export default function RootLayout({
@@ -35,7 +36,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`h-full antialiased ${inter.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-full flex flex-col bg-canvas text-ink font-sans">{children}</body>
+      <body className="min-h-full flex flex-col bg-canvas text-ink font-sans">{children}
+        <UpdateWatcher />
+      </body>
     </html>
   );
 }

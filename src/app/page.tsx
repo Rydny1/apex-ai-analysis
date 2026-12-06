@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { createClient } from '@/lib/supabase/server';
+import { getAuthUser } from '@/lib/auth-user';
 import { getPublicStats } from '@/lib/public-stats';
 import { HomeNav } from '@/components/home/HomeNav';
 import { Hero } from '@/components/home/Hero';
@@ -11,9 +11,8 @@ import { Reveal } from '@/components/Reveal';
 // The public homepage. Signed-in visitors are sent straight to the dashboard by the proxy (the
 // "Home" link in the app adds ?site=1 to see this page). Numbers come from the cached v6 record.
 export default async function HomePage() {
-  const supabase = await createClient();
-  const [{ data: userData }, { summary: s, picksThisWeek }] = await Promise.all([supabase.auth.getUser(), getPublicStats()]);
-  const signedIn = Boolean(userData.user);
+  const [user, { summary: s, picksThisWeek }] = await Promise.all([getAuthUser(), getPublicStats()]);
+  const signedIn = Boolean(user);
   const [edge, t1, t2] = s.kinds;
 
   const metrics: Metric[] = [

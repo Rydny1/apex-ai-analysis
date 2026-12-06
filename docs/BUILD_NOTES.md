@@ -1,4 +1,4 @@
-> **Historical document (APEX v4).** These notes cover the v4 build. It is kept for context only and does not describe the current system. Current documentation: [README](../README.md), [ARCHITECTURE](../ARCHITECTURE.md), [docs/APEX_V5_SPEC.md](APEX_V5_SPEC.md), [docs/LEAD_REVIEW_2.md](LEAD_REVIEW_2.md).
+> **Historical document (APEX v4). Superseded by v6, see docs/APEX_V6_SPEC.md.** These notes cover the v4 build. It is kept for context only and does not describe the current system. Current documentation: [README](../README.md), [ARCHITECTURE](../ARCHITECTURE.md), [docs/APEX_V5_SPEC.md](APEX_V5_SPEC.md), [docs/LEAD_REVIEW_2.md](LEAD_REVIEW_2.md).
 
 # Build notes
 

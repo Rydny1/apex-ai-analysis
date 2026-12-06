@@ -6,7 +6,7 @@ import { createServerClient } from '@supabase/ssr';
 import { NextResponse, type NextRequest } from 'next/server';
 import { config as appConfig } from './lib/config';
 
-const PUBLIC_PATHS = ['/', '/login', '/auth/callback', '/about'];
+const PUBLIC_PATHS = ['/', '/login', '/auth/callback', '/about', '/api/version'];
 
 function isPublic(pathname: string): boolean {
   // '/' must match exactly - a prefix match would also whitelist every other
@@ -31,9 +31,9 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // getClaims checks the token locally when the project signs with asymmetric keys, instead of a round trip on every request.
+  const { data: claimsData } = await supabase.auth.getClaims();
+  const user = claimsData?.claims?.sub ? { id: claimsData.claims.sub } : null;
 
   // Local preview only (see getRole in lib/auth-role.ts): never true on Vercel, where NODE_ENV is production.
   const devPreview = process.env.NODE_ENV === 'development' && process.env.APEX_DEV_ADMIN === '1';

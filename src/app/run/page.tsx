@@ -8,7 +8,7 @@ import { NoPickLog, type NoPickRow } from '@/components/NoPickLog';
 import { PickSections } from '@/components/PickSections';
 import { KindTiles } from '@/components/KindTiles';
 import { createClient } from '@/lib/supabase/server';
-import { getRole } from '@/lib/auth-role';
+import { getCurrentRole } from '@/lib/auth-user';
 import { loadRunState } from '@/lib/run-state';
 import { getRunView } from '@/lib/run-data';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -23,14 +23,7 @@ export const dynamic = 'force-dynamic';
 // The dashboard. Admin: the run controls, the latest run's BET list and the live record.
 // Everyone else: the same shape filled with the shared demo run (guest mode, not guest runs).
 export default async function RunPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  const role = await getRole(supabase, user);
-
-  if (role === 'admin') return <AdminRunView />;
-  return <GuestRunView />;
+  return (await getCurrentRole()) === 'admin' ? <AdminRunView /> : <GuestRunView />;
 }
 
 async function AdminRunView() {

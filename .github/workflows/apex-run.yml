@@ -10,6 +10,10 @@ on:
         description: 'cron or manual'
         required: false
         default: 'manual'
+      today:
+        description: "true = only matches that kick off today (Riga time)"
+        required: false
+        default: 'false'
       manual_run_id:
         description: 'manual_runs row to link (set by the app button)'
         required: false
@@ -45,7 +49,7 @@ jobs:
           APEX_EMAIL_TO: ${{ secrets.APEX_EMAIL_TO }}
           APP_URL: ${{ secrets.APP_URL }}
           MANUAL_RUN_ID: ${{ github.event.inputs.manual_run_id }}
-        run: npx tsx scripts/run-apex.ts --trigger=${{ github.event_name == 'schedule' && 'cron' || (github.event.inputs.trigger || 'manual') }}
+        run: npx tsx scripts/run-apex.ts --trigger=${{ github.event_name == 'schedule' && 'cron' || (github.event.inputs.trigger || 'manual') }} ${{ github.event.inputs.today == 'true' && '--today' || '' }}
 
       - name: Close the run and tell the owner if the job died
         if: failure() || cancelled()

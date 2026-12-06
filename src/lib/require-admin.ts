@@ -1,15 +1,10 @@
 import 'server-only';
 import { redirect } from 'next/navigation';
-import { createClient } from './supabase/server';
-import { getRole } from './auth-role';
+import { getCurrentRole } from './auth-user';
 
 // Run, results and ladder pages are admin only; everyone else sees the demo on /run.
 export async function isAdmin(): Promise<boolean> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  return (await getRole(supabase, user)) === 'admin';
+  return (await getCurrentRole()) === 'admin';
 }
 
 export async function requireAdmin(): Promise<void> {
