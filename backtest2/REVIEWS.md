@@ -21,7 +21,7 @@ Disclosed, not changed:
 Claims the report must not make (all respected): big 3 is proven; slips add edge; Kelly beats flat; T2 is profitable; seen-era rule A numbers (5 picks); any tag "leans real"; lower leagues earn a place.
 
 ## Final check
-See the end of this file once run.
-
-## Final check
 Reviewer final check: BLOCKED on unsourced margin shares, Lab validation numbers shown as "not run", and a log-loss claim that was too strong. All fixed in the report and proposal. Hit rates added next to profit in the tag, scan, Lab and slip tables. Practice-length limit stated (6 weeks is about 13 bets).
+
+## Final check, round 2 (2026-12-06)
+Reviewer returned BLOCKED on: log-loss "0.0002" (real max 0.0005), and missing hit rates in tag, scan and Lab tables. Fixed: hit-rate column added to the tag table, scan and Lab cells; log-loss wording; plus warnings (margin wording "top-8, recomputed by reviewer, not in results/", "1 to 3.5 points", duplicated words, pre-registration commit came after the runs, Lab idea 2 numbers, "more than half" Pinnacle missing, softened "could flip a verdict", placeholder heading removed). Not re-reviewed again: edits are wording and numbers copied from results files.

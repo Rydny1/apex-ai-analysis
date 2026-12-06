@@ -11,7 +11,7 @@ so each lead / reviewer call is a general-purpose agent told to read and follow 
 - D6 Slips: only EDGE picks in the window, ranked by corrected chance; a window with fewer than k EDGE picks on different matches gets no k-leg slip; skip a next pick on a match already used; at most one 2-leg and one 3-leg slip per window; compare to same legs as singles at equal total stake.
 
 ## Post-review log (reviewer milestone 1 came back AFTER the engine, tag, edge and staking runs, so it is not a clean "before" checkpoint)
-- TAGS.md was written 2026-12-06 before any tag ran; sha256 prefix 4e8067c1a80a is printed in results/tags.txt. Nothing in backtest2/ is committed to git (no commit was requested); the hash and file times are the proof.
+- TAGS.md was written 2026-12-06 before any tag ran; sha256 prefix 4e8067c1a80a is printed in results/tags.txt. backtest2/ was committed afterwards (e5fbe8b), after the runs, so only the hash and file times are evidence of order.
 - BLOCKER fixed (features.ts): in the in-progress 2026/27 season "matches left" was computed from the partial file. Now 2*(N-1) for double round-robin leagues. Only "seen" numbers changed (tuning and validation unchanged, no verdict changed). Old output kept in results/tags_before_fix.txt where it exists.
 - Control group fix (tags.ts): untagged control rows now exclude the opponent row of every tagged match. No tag verdict changed (all 14 still FAIL).
 - lib.ts eraOf now throws on an unknown season.
