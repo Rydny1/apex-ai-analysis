@@ -18,7 +18,7 @@ export interface SettleReport {
   errors: string[];
 }
 
-const SHOWN_OR_CALLED = 'tier.in.(T1,T2),verdict.not.is.null';
+const SHOWN_OR_CALLED = 'tier.in.(T1,T2),verdict.not.is.null,is_pick.eq.true';
 
 export async function settleFinishedLines(opts: { maxFixtures?: number; log?: (m: string) => void } = {}): Promise<SettleReport> {
   const log = opts.log ?? (() => undefined);

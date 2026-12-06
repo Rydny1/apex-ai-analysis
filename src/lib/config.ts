@@ -118,6 +118,17 @@ export const config = {
     // Per-run cost guards (section 8 of the spec)
     caps: { geminiCalls: 60, claudeCalls: 15, tavilyCredits: 120, hardStopUsd: 1.5 },
   },
+  // --- v6 engine (docs/APEX_V6_SPEC.md). Numbers come from backtest 2 (docs/BACKTEST_2_REPORT.md). ---
+  v6: {
+    tierT1: 0.8, // T1 = fair chance 80% or more
+    tierT2: 0.7, // T2 = 70% to 80%
+    edgeStakePct: 1, // EDGE picks only: 1% of the bankroll per bet, until 60 settled EDGE bets
+    edgeMaxOdds: 1.45, // Portugal big 3 as 1X2 favourite at average odds of 1.45 or less
+    infoPicksMin: 5, // if fewer picks than this clear the bar, the run still shows the top ones as information
+    newsTopMatches: 15, // news check (Tavily + Gemini) only for matches that carry a pick
+    readTopMatches: 10, // Claude read only for the top picks
+    caps: { geminiCalls: 40, claudeCalls: 12, tavilyCredits: 60, hardStopUsd: 1.0 },
+  },
   // Legacy v4 knobs: still read by /api/run and /run until phases 2-3 rewrite them.
   limits: {
     maxRunsPerDay: 2,
