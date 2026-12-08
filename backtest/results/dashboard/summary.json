@@ -1,0 +1,101 @@
+{
+ "note": "Backtest 1 (docs/BACKTEST_REPORT.md). Win rate and loss rate leave out pushes. ROI = profit per euro staked at flat stakes. Generated from final.json and experiments.json.",
+ "rows": [
+  {
+   "config": "APEX v5 as built (own model)",
+   "season": "2023/24",
+   "kind": "tuning",
+   "bets": 1464,
+   "wins": 916,
+   "losses": 515,
+   "pushes": 33,
+   "winPct": 64.01118099231307,
+   "lossPct": 35.98881900768693,
+   "roiPct": -0.32005590496156416
+  },
+  {
+   "config": "APEX v5 as built (own model)",
+   "season": "2024/25",
+   "kind": "tuning",
+   "bets": 1450,
+   "wins": 876,
+   "losses": 531,
+   "pushes": 43,
+   "winPct": 62.26012793176972,
+   "lossPct": 37.73987206823028,
+   "roiPct": -2.6425017768301475
+  },
+  {
+   "config": "Market probability at the best price",
+   "season": "2023/24",
+   "kind": "tuning",
+   "bets": 1225,
+   "wins": 861,
+   "losses": 364,
+   "pushes": 0,
+   "winPct": 70.28571428571428,
+   "lossPct": 29.714285714285722,
+   "roiPct": 3.884897959183668
+  },
+  {
+   "config": "Market probability at the best price",
+   "season": "2024/25",
+   "kind": "tuning",
+   "bets": 1325,
+   "wins": 889,
+   "losses": 436,
+   "pushes": 0,
+   "winPct": 67.09433962264151,
+   "lossPct": 32.90566037735849,
+   "roiPct": -0.7418867924528314
+  },
+  {
+   "config": "Market probability at the best price",
+   "season": "2025/26",
+   "kind": "locked",
+   "bets": 1230,
+   "wins": 811,
+   "losses": 417,
+   "pushes": 2,
+   "winPct": 66.04234527687296,
+   "lossPct": 33.957654723127035,
+   "roiPct": -2.7508143322475513
+  },
+  {
+   "config": "Market probability at the best price",
+   "season": "2026/27 so far",
+   "kind": "bonus",
+   "bets": 497,
+   "wins": 346,
+   "losses": 151,
+   "pushes": 0,
+   "winPct": 69.61770623742454,
+   "lossPct": 30.382293762575458,
+   "roiPct": 1.0724346076458757
+  },
+  {
+   "config": "APEX v5 as built (own model)",
+   "season": "2025/26",
+   "kind": "locked",
+   "bets": 1321,
+   "wins": 730,
+   "losses": 543,
+   "pushes": 48,
+   "winPct": 57.34485467399843,
+   "lossPct": 42.65514532600157,
+   "roiPct": -10.45483110761978
+  },
+  {
+   "config": "APEX v5 as built (own model)",
+   "season": "2026/27 so far",
+   "kind": "bonus",
+   "bets": 507,
+   "wins": 323,
+   "losses": 173,
+   "pushes": 11,
+   "winPct": 65.12096774193549,
+   "lossPct": 34.87903225806451,
+   "roiPct": -0.16330645161290172
+  }
+ ]
+}

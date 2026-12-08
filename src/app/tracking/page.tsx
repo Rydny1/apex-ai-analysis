@@ -1,5 +1,6 @@
 import { AppShell } from '@/components/AppShell';
 import { KindTiles } from '@/components/KindTiles';
+import { BacktestPanel } from '@/components/BacktestPanel';
 import { TierBadge } from '@/components/TierBadge';
 import { TrackRecordChart } from '@/components/TrackRecordChart';
 import { getPublicStats } from '@/lib/public-stats';
@@ -123,6 +124,8 @@ export default async function TrackingPage() {
           </table>
         </div>
       </section>
+
+      <BacktestPanel />
 
       <section className="mt-8" aria-labelledby="recent">
         <h2 id="recent" className="mb-3 text-[11px] uppercase tracking-wide text-ink-muted">
