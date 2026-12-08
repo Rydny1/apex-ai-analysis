@@ -51,10 +51,13 @@ describe('buildV6Lines', () => {
 describe('picks', () => {
   const mk = (p: number, avgOdds: number, extra: Partial<Parameters<typeof decorate>[0][number]> = {}) =>
     decorate([{ market: '1X2', line: null, side: 'home', p, avgOdds, bestOdds: avgOdds, bestBook: 'X', nBooks: 6, ...extra }], 'Home', 'Away')[0];
-  it('rule A needs 70%+ AND a price above break-even (0.75 x 1.40 = 1.05 yes, 0.75 x 1.30 = 0.975 no)', () => {
+  it('rule A needs 70%+ and a payout of at least 1.20; it no longer needs the price to beat break-even', () => {
     expect(ruleAPick([mk(0.75, 1.4)])).not.toBeNull();
-    expect(ruleAPick([mk(0.75, 1.3)])).toBeNull();
+    expect(ruleAPick([mk(0.75, 1.3)])).not.toBeNull(); // 0.75 x 1.30 = 0.975: below break-even, still a pick (no edge, no stake)
+    expect(ruleAPick([mk(0.75, 1.15)])).toBeNull(); // pays too little
     expect(ruleAPick([mk(0.69, 1.6)])).toBeNull();
+    // a typical market: a 74% favourite at 1.30 once the bookmaker margin is in
+    expect(ruleAPick([mk(0.74, 1.3), mk(0.62, 1.6)])?.p).toBe(0.74);
   });
   it('quarter-line handicaps and non-2.5 totals are never picks', () => {
     expect(isQuarterLine(-0.25)).toBe(true);

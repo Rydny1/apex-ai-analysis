@@ -28,13 +28,20 @@ export default async function RunPage() {
 
 async function AdminRunView() {
   const db = createAdminClient();
-  const [bankroll, state, { data: latestDone }, { summary: record }] = await Promise.all([
+  const [bankroll, state, { data: recentRuns }, { summary: record }] = await Promise.all([
     getBankroll(),
     loadRunState(),
-    db.from('runs').select('id').eq('status', 'completed').order('started_at', { ascending: false }).limit(1).maybeSingle(),
+    db.from('runs').select('id, started_at, trigger').eq('status', 'completed').eq('is_test', false).order('started_at', { ascending: false }).limit(8),
     getPublicStats(),
   ]);
-  const run = latestDone ? await getRunView(latestDone.id as string) : null;
+  // Show the newest run that actually has picks. A quick manual run for today's games can finish with none, and
+  // it must not hide the last real run. If a newer run found nothing, say so.
+  const recentIds = (recentRuns ?? []).map((r) => r.id as string);
+  const { data: pickRows } = recentIds.length ? await db.from('lines').select('run_id').eq('is_pick', true).in('run_id', recentIds) : { data: [] as { run_id: string }[] };
+  const withPicks = new Set((pickRows ?? []).map((r) => r.run_id as string));
+  const shown = (recentRuns ?? []).find((r) => withPicks.has(r.id as string)) ?? (recentRuns ?? [])[0] ?? null;
+  const newerEmpty = (recentRuns ?? []).filter((r) => shown && (r.started_at as string) > (shown.started_at as string) && !withPicks.has(r.id as string));
+  const run = shown ? await getRunView(shown.id as string) : null;
 
   return (
     <AppShell>
@@ -51,6 +58,11 @@ async function AdminRunView() {
           </a>
         </div>
       </div>
+      {newerEmpty.length > 0 ? (
+        <p className="mb-3 rounded-lg border border-hair bg-elevated px-4 py-3 text-[13px] text-ink-secondary">
+          A newer run ({rigaDateTime(newerEmpty[0].started_at as string)} Riga, {newerEmpty[0].trigger === 'manual' ? 'run by hand' : 'scheduled'}) found no picks, so the last run with picks is shown below.
+        </p>
+      ) : null}
       {run ? <PickSections run={run} bankroll={bankroll} limit={6} /> : <p className="rounded-lg border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">Press Run now, or wait for the next scheduled run.</p>}
 
       <div className="mt-8">

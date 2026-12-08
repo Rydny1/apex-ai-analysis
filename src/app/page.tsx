@@ -101,17 +101,17 @@ function HowItWorks() {
     {
       number: '01',
       title: 'Ask the shops',
-      body: 'Twice a week APEX looks at the football games coming up in ten leagues. For each game it asks many betting shops: how much would you pay if this happens? A shop that pays a lot is saying "this is unlikely". A shop that pays a little is saying "this is likely".',
+      body: 'Twice a week APEX looks at the games coming up in nine leagues and asks lots of betting shops what they would pay for each result. A big payout means the shop thinks it is unlikely. A small payout means it thinks it is likely.',
     },
     {
       number: '02',
       title: 'Turn payouts into chances',
-      body: 'Every shop adds a small extra cut for itself. APEX removes that cut, then takes the middle answer of all the shops. The result is one simple number: the chance. 80% means "8 times out of 10". A pick with 80% or more is called T1. A pick with 70 to 80% is called T2.',
+      body: 'Shops add a little extra for themselves. APEX takes that extra out, then takes the middle answer of all the shops. That gives one number, the chance. 80% means about 8 times out of 10. A pick at 80% or more is called T1, and one at 70 to 80% is called T2.',
     },
     {
       number: '03',
       title: 'Check the news, then tell you',
-      body: 'A short news check looks for hurt players, tired teams or trouble off the pitch. News never changes the number. It only adds a note with a link, so you can decide. Then you get the list by email. Only one small test is actually staked (see EDGE below). Everything else is shown with no stake.',
+      body: 'A quick news check looks for hurt players, tired teams and trouble off the pitch. It never changes the number. It only adds a note with a link, so you can judge for yourself. Then the list comes to your email. Only one small test is staked (see EDGE below). Everything else is shown with no stake.',
     },
   ];
 
@@ -121,7 +121,7 @@ function HowItWorks() {
         <Reveal>
           <p className="text-[11px] uppercase tracking-wide text-ink-muted">How it works</p>
           <h2 className="mt-3 max-w-2xl font-serif text-[37px] leading-tight text-ink">
-            Three steps. <span className="italic text-accent">No magic.</span>
+            How it works, <span className="italic text-accent">in three steps.</span>
           </h2>
         </Reveal>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -147,16 +147,16 @@ function AboutBuild() {
         <Reveal>
           <p className="text-[11px] uppercase tracking-wide text-ink-muted">Why a high chance is not enough</p>
           <p className="mt-4 font-serif text-[21px] italic leading-snug text-ink">
-            Win 9 games out of 10 and still lose money? Yes, if the shop pays almost nothing when you win.
+            You can win 9 games out of 10 and still lose money, if the shop pays almost nothing when you win.
           </p>
           <p className="mt-5 text-[16px] leading-relaxed text-ink-secondary">
-            Say you put 1 coin on each of 10 games. The shop pays 0.05 extra on each win. Nine wins give you 0.45. One loss costs you 1. You are down 0.55.
-            So APEX checks two things: how likely is it, and does the payout cover the risk? We call the second one the break-even point.
+            Say you put 1 coin on each of 10 games and the shop pays 0.05 extra on every win. Nine wins give you 0.45. The one loss takes 1. You end up 0.55 down.
+            So APEX checks two things: how likely the pick is, and whether the payout covers the risk. The second one is called the break-even point.
           </p>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-secondary">
-            <span className="text-ink">EDGE</span> is our one real test. It is only the three big Portuguese teams (Benfica, Porto, Sporting) when they are the favourite
-            and the payout is 1.45 or less. We put 1% of the bankroll on each. After 60 finished EDGE bets we look at the numbers and decide to keep it, change it or stop.
-            T1 and T2 picks get no stake. They are shown so you can see the chance, the payout and the break-even, and so we can check if the percentages are honest.
+            <span className="text-ink">EDGE</span> is the one real test. It only covers the three big Portuguese teams (Benfica, Porto and Sporting) when they are the favourite
+            and the payout is 1.45 or less, with 1% of the bankroll on each. After 60 finished EDGE bets we read the numbers and decide to keep it, change it or stop.
+            T1 and T2 picks get no stake. They are there so you can see the chance, the payout and the break-even, and so we can check that the percentages are honest.
           </p>
         </Reveal>
 
@@ -164,11 +164,11 @@ function AboutBuild() {
           <p className="text-[11px] uppercase tracking-wide text-ink-muted">What it is made of (technical)</p>
           <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-secondary">
             <li>Fair chance = median across bookmakers of the power de-vig of each complete market (1X2, over/under 2.5, Asian handicap)</li>
-            <li>Rule A: most likely line with chance of 70% or more and chance times average odds above 1. One pick per match</li>
+            <li>Rule A: the most likely line with a chance of 70% or more that pays at least 1.20. One pick per match. Whether the price covers the risk is shown on each card</li>
             <li>Claude writes the short read and the case against. Gemini and Tavily collect the news flags. No model ever writes a probability</li>
             <li>The engine runs on GitHub Actions, on a schedule or on demand. Supabase Postgres with row-level security on every table</li>
             <li>Next.js 16 on Vercel. Results arrive by email through Resend</li>
-            <li>Chosen with a two-part backtest: rules locked before the data was opened, then a locked final season</li>
+            <li>Picked with two backtests. The first (2022 to 2026) ended with one locked final season. The second (2016 to 2025) had its rules locked before the data was opened</li>
           </ul>
           <div className="mt-6 flex gap-5 text-[13px]">
             <a
@@ -222,7 +222,11 @@ function HomeFooter() {
           </div>
         </div>
         <p className="mt-8 text-[11px] text-ink-muted">
-          APEX is a personal project by Rydny, built in Riga in 2026. It publishes model estimates, not guarantees, and it is not financial advice.
+          APEX v6. A personal project by Rydny, built in Riga in 2026. The numbers are estimates, not guarantees, and nothing here is financial advice.
+        </p>
+        <p className="mt-2 text-[11px] text-ink-muted">
+          &copy; 2026 Rydny. Fixtures from football-data.org, odds from The Odds API, news pages found with Tavily. Fonts: Inter, Fraunces and JetBrains Mono (SIL Open Font
+          License). Icons: Tabler (MIT).
         </p>
       </div>
     </footer>

@@ -15,10 +15,10 @@ const STEPS = [
 ];
 
 const STAGES = [
-  { n: 'S1', name: 'Scan', text: 'Fixtures for ten leagues from football-data.org, for the next days or for today only.' },
+  { n: 'S1', name: 'Scan', text: 'Fixtures for nine leagues from football-data.org, for the next days or for today only.' },
   { n: 'S2', name: 'Odds', text: 'One call per league to the-odds-api. Team names are matched by alias and by similarity score. A fixture that fails to match is logged, never guessed.' },
   { n: 'S3', name: 'Consensus', text: 'Each bookmaker is used only when it prices a complete market (1X2, over/under 2.5, handicap). The power method removes its margin. The fair chance is the median across books. The price is the average odds across books. The best odds and the book that offers them are stored too.' },
-  { n: 'S4', name: 'Tiers and picks', text: 'T1 is 80% or more. T2 is 70 to 80%. Rule A picks the most likely line that is at least 70% and has chance times average odds above 1. Draws, quarter-line handicaps and totals other than 2.5 are excluded.' },
+  { n: 'S4', name: 'Tiers and picks', text: 'T1 is 80% or more. T2 is 70 to 80%. Rule A picks the most likely line that is at least 70% and pays at least 1.20. Draws, quarter-line handicaps and totals other than 2.5 are excluded.' },
   { n: 'S5', name: 'News flags', text: 'For matches that have a pick, Tavily finds pages and Gemini reads them into flags (injury, rotation, off-pitch trouble), each with a source link. A flag without a link is dropped.' },
   { n: 'S6', name: 'Read', text: 'Claude writes three short reasons and the strongest case against for the top picks. If it fails, a code-made note is used and labelled. The read never vetoes an EDGE stake.' },
   { n: 'S7', name: 'Save and email', text: 'Everything is saved, then emailed. A partial run still sends the email, with a line saying exactly what was missing.' },
@@ -119,23 +119,23 @@ export default function AboutPage() {
         <Reveal delay={0.05}>
           <section className="mt-10">
             <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">What it will not do</p>
-            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">The limits, said plainly</h2>
+            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">What APEX can&apos;t do</h2>
             <ul className="mt-4 space-y-3 text-[16px] leading-relaxed text-ink-secondary">
               <li className="flex gap-3">
                 <span className="text-accent" aria-hidden="true">+</span>
-                <span>It does not promise wins. A pick at 80% still loses 1 time in 5. This is not financial advice.</span>
+                <span>A pick at 80% still loses about 1 time in 5, so APEX can&apos;t promise wins. This is not financial advice.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-accent" aria-hidden="true">+</span>
-                <span>It does not beat the shops by being clever. Our own backtest found the shops&apos; prices are already very good. APEX does not claim a better guess than they have.</span>
+                <span>APEX isn&apos;t smarter than the shops. Both of our backtests found that their prices are already very good, so APEX doesn&apos;t claim a better guess than they have.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-accent" aria-hidden="true">+</span>
-                <span>It does not hide gaps. When data is missing, the pick carries a label and the email says what was missing.</span>
+                <span>When data is missing, the pick gets a label and the email says what was missing.</span>
               </li>
               <li className="flex gap-3">
                 <span className="text-accent" aria-hidden="true">+</span>
-                <span>It does not flatter itself. Every pick is settled against the final score. A lost pick stays lost.</span>
+                <span>Every pick is checked against the final score, and a lost pick stays lost.</span>
               </li>
             </ul>
           </section>
@@ -144,10 +144,10 @@ export default function AboutPage() {
         <Reveal delay={0.05}>
           <section className="mt-12 border-t border-hair pt-10">
             <p className="text-[11px] font-medium uppercase tracking-wide text-ink-muted">Under the hood (technical)</p>
-            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">Code does the maths. AI does the reading.</h2>
+            <h2 className="mt-3 font-serif text-[28px] leading-snug text-ink">Who does what</h2>
             <p className="mt-4 text-[16px] leading-relaxed text-ink-secondary">
-              No language model produces a probability. Tested TypeScript computes every number. Models read the news and write the reasons, and every reply is validated
-              against a schema before use. Seven stages:
+              Plain code works out every number, and it is tested. AI only reads the news and writes the short reasons. No AI model ever writes a probability, and every
+              AI reply is checked against a schema before APEX uses it. There are seven stages:
             </p>
             <ol className="mt-6 space-y-3">
               {STAGES.map((s) => (
@@ -161,8 +161,9 @@ export default function AboutPage() {
               ))}
             </ol>
             <p className="mt-6 text-[16px] leading-relaxed text-ink-secondary">
-              Break-even is 1 divided by the average odds. At 1.50 it is 66.7%. The rules were fixed before the data was opened (backtest 1 on 2016 to 2025, backtest 2 with a
-              locked pre-registration), then run once on a locked final season. The EDGE rule came from that work and is still unproven live, which is why it is a test and
+              Break-even is 1 divided by the average odds, so at 1.50 it is 66.7%. We ran two backtests. The first used 2022 to 2026 and ended with one locked final season
+              that was opened once; the as-built v5 model failed it and added nothing over the shops&apos; prices (docs/BACKTEST_REPORT.md). The second used 2016 to 2025 with its
+              rules locked before the data was opened (docs/BACKTEST_2_REPORT.md). The EDGE rule came out of that work. It is still unproven live, which is why it is a test and
               why the cut-off is 60 settled bets.
             </p>
           </section>

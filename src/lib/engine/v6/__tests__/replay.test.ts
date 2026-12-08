@@ -23,12 +23,12 @@ describe.skipIf(!have)('v6 run on replayed fixtures', async () => {
       else expect(m.pick.stakePct).toBe(1);
     }
   });
-  it('every real pick is 70%+ and beats break-even', () => {
+  it('every real pick is 70%+ and pays at least 1.20', () => {
     for (const m of report.matches) {
       if (!m.pick || m.info) continue;
       if (m.pick.kind === 'EDGE') continue;
       expect(m.pick.line.p).toBeGreaterThanOrEqual(0.7);
-      expect(m.pick.line.p * m.pick.line.avgOdds).toBeGreaterThan(1);
+      expect(m.pick.line.avgOdds).toBeGreaterThanOrEqual(1.2);
     }
   });
   it('renders an email and a table without throwing', () => {

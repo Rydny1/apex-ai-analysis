@@ -10,7 +10,7 @@ import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const HEADLINE_LINE_1 = ['How', 'likely', 'is', 'it?'];
-const HEADLINE_LINE_2 = 'APEX tells you, in plain numbers.';
+const HEADLINE_LINE_2 = 'APEX gives you a plain number.';
 
 export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signedIn: boolean }) {
   const reducedMotion = useReducedMotion();
@@ -96,9 +96,9 @@ export function Hero({ picksThisWeek, signedIn }: { picksThisWeek: number; signe
           transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="mt-6 max-w-[520px] text-[17px] font-light leading-relaxed text-ink-secondary"
         >
-          Before a football game, betting shops say how much they would pay if a team wins. Those payouts hide a guess about who will win.
-          APEX reads them and turns them into one simple number: the chance. 80% means 8 times out of 10. Then it checks if the payout is
-          worth the risk. If nothing is, it says so.
+          Before a game, betting shops say what they would pay if a team wins. Those payouts quietly hold a guess about who will win. APEX
+          reads the payouts from lots of shops and turns them into one number, the chance. 80% means the pick should win about 8 times out of 10.
+          Then it checks whether the payout is big enough for the risk, and if it isn&apos;t, it tells you to skip.
         </motion.p>
 
         <motion.div

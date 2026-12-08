@@ -4,7 +4,7 @@
 
 **How likely is it? APEX tells you, in plain numbers.**
 
-Twice a week, APEX asks many bookmakers what they would pay for each outcome of each football match in ten leagues, removes their margin, takes the median, and shows the one most likely line per match with its odds and its break-even point. One small rule is staked (EDGE). Everything else is tracked, not staked.
+Twice a week, APEX asks many bookmakers what they would pay for each outcome of each football match in nine leagues, removes their margin, takes the median, and shows the one most likely line per match with its odds and its break-even point. One small rule is staked (EDGE). Everything else is tracked, not staked.
 
 [Live site](https://apex-ai-analysis.vercel.app) | [v6 spec](docs/APEX_V6_SPEC.md) | [Backtest 2 report](docs/BACKTEST_2_REPORT.md) | [Architecture](ARCHITECTURE.md)
 
@@ -22,10 +22,10 @@ Backtest 1 showed that the v5 model (APEX's own Poisson and soft-factor probabil
 
 | Stage | Module | What it does | If it fails |
 |---|---|---|---|
-| S1 Scan | `engine/v6/run.ts`, `data/football-data.ts` | Fixtures for ten leagues for the window (Tuesday run: to Friday, Friday run: to Monday), or `--today` for matches kicking off before the end of today in Riga | A league with no fixtures is skipped |
+| S1 Scan | `engine/v6/run.ts`, `data/football-data.ts` | Fixtures for nine leagues for the window (Tuesday run: to Friday, Friday run: to Monday), or `--today` for matches kicking off before the end of today in Riga | A league with no fixtures is skipped |
 | S2 Odds | `data/odds-api.ts` | One call per league (h2h, totals, spreads), all bookmakers in the `eu` region. Team names matched by alias then similarity (0.85, kickoff within 3 h) | An unmatched fixture is logged, never guessed |
 | S3 Consensus | `engine/v6/consensus.ts`, `devig.ts` | Per book, only complete markets (1X2, over/under 2.5, Asian handicap). Power de-vig of each. **Fair chance = median across books.** Price = average odds across books. Best odds and the book are stored | Fewer than 5 books: label `few bookmakers` |
-| S4 Tiers and pick | `engine/v6/picks.ts` | T1 = chance 80% or more, T2 = 70 to 80%. **Rule A**: the most likely line with chance at least 70% and chance times average odds above 1. No draws, quarter-line handicaps or other totals. One pick per match | No qualifying line: no pick. If fewer than 5 picks in a run, the top lines are shown as `information only` |
+| S4 Tiers and pick | `engine/v6/picks.ts` | T1 = chance 80% or more, T2 = 70 to 80%. **Rule A**: the most likely line with chance at least 70% that pays at least 1.20 (the old "price must beat break-even" test was dropped on 2026-12-08: it almost never held, so runs gave 0 picks). No draws, quarter-line handicaps or other totals. One pick per match | No qualifying line: no pick. If fewer than 5 picks in a run, the top lines are shown as `information only` |
 | S5 EDGE | `engine/v6/picks.ts` | Primeira Liga, a big 3 side (Benfica, Porto, Sporting CP) as the 1X2 favourite at average odds 1.45 or lower. Staked at 1% of bankroll | Not staked unless all conditions hold |
 | S6 News flags | `engine/v6/news.ts` | For matches with a pick (EDGE first), Tavily finds pages and Gemini reads them into flags: injury, rotation, off-pitch trouble, each with a source link. Flags without a link are dropped. Saved for the January Lab. **A flag never changes a number** | No flags, label `no news check` |
 | S7 Read | `engine/v6/read.ts` | Claude writes three reasons and the strongest case against for the top 10 picks. Zod-validated, one retry, then a code-made note. **It never vetoes an EDGE stake** (keeps the 60-bet test clean) | Fallback note, labelled |

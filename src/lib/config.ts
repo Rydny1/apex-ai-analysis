@@ -124,6 +124,7 @@ export const config = {
     tierT2: 0.7, // T2 = 70% to 80%
     edgeStakePct: 1, // EDGE picks only: 1% of the bankroll per bet, until 60 settled EDGE bets
     edgeMaxOdds: 1.45, // Portugal big 3 as 1X2 favourite at average odds of 1.45 or less
+    pickMinOdds: 1.2, // a pick must pay at least this (average odds), so a 95% line at 1.04 is not a pick
     infoPicksMin: 5, // if fewer picks than this clear the bar, the run still shows the top ones as information
     newsTopMatches: 15, // news check (Tavily + Gemini) only for matches that carry a pick
     readTopMatches: 10, // Claude read only for the top picks

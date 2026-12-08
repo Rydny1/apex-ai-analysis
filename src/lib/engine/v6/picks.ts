@@ -1,8 +1,12 @@
 // S6 (v6): tiers, the one pick per match, EDGE, stakes. Pure code, unit tested.
-//   T1 = fair chance 80% or more, T2 = 70% to 80%. A pick (rule A of backtest 2) is the most
-//   likely line whose chance is 70%+ AND beats break-even (chance x average price above 1).
-//   Backtest 2 found no proven edge in T1/T2 (hit rate about 80%, ROI about 0%), so they carry
-//   NO stake. The one EDGE: Portugal big 3 as 1X2 favourites at average odds of 1.45 or less.
+//   T1 = fair chance 80% or more, T2 = 70% to 80%. A pick is the most likely line of the match
+//   whose chance is 70%+ and that pays at least 1.20 on average.
+//   CHANGED 2026-12-08: rule A also demanded chance x average price above 1. That asks the average
+//   bookmaker price to beat the fair price, but the fair price is built from the same prices and every
+//   bookmaker keeps a 5 to 7% margin, so it almost never held: runs of 37 matches gave 0 picks. The value
+//   test is gone from the pick rule. Whether the price covers the risk stays visible on every card as
+//   the gap between the chance and the break-even, and the pick is labelled "no edge, no stake".
+//   T1/T2 carry NO stake. The one EDGE: Portugal big 3 as 1X2 favourites at average odds of 1.45 or less.
 import { config } from '../../config';
 import type { V6Line } from './consensus';
 
@@ -30,11 +34,11 @@ export function decorate(lines: V6Line[], home: string, away: string): PricedLin
   return lines.map((l) => ({ ...l, label: labelOf(l, home, away), breakEven: 1 / l.avgOdds, tier: tierOf(l.p), gap: l.p - 1 / l.avgOdds }));
 }
 
-// Rule A. Quarter-line handicaps are out (a half-win is not a hit), and totals only count at 2.5,
-// the line the backtest was run on.
+// Rule A: the most likely line with chance 70%+ that pays at least pickMinOdds. Quarter-line handicaps
+// are out (a half-win is not a hit), and totals only count at 2.5, the line the backtests were run on.
 export function ruleAPick(lines: PricedLine[]): PricedLine | null {
   const ok = lines
-    .filter((l) => l.p >= config.v6.tierT2 && l.p * l.avgOdds > 1)
+    .filter((l) => l.p >= config.v6.tierT2 && l.avgOdds >= config.v6.pickMinOdds)
     .filter((l) => !(l.market === 'AH' && isQuarterLine(l.line)))
     .filter((l) => !(l.market === 'OU' && l.line !== 2.5))
     .filter((l) => !(l.market === '1X2' && l.side === 'draw'));
