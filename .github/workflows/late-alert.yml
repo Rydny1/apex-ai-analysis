@@ -1,0 +1,32 @@
+name: Late run alert
+
+# On Tuesday and Friday, if no APEX run has finished by midday UTC, send the owner a short email so a missing
+# pick email never goes unnoticed. The catch-up job in manual-queue.yml should already have started the run.
+
+on:
+  schedule:
+    - cron: '23 12 * * 2,5'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Email me if today's run has not finished
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          APEX_EMAIL_TO: ${{ secrets.APEX_EMAIL_TO }}
+        run: |
+          today=$(date -u +%F)
+          done_today=$(gh run list --repo "${{ github.repository }}" --workflow apex-run.yml --created ">=$today" --limit 20 --json conclusion --jq '[.[] | select(.conclusion == "success")] | length')
+          if [ "$done_today" = "0" ]; then
+            curl -s -X POST https://api.resend.com/emails               -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json"               -d "{\"from\":\"APEX <onboarding@resend.dev>\",\"to\":[\"$APEX_EMAIL_TO\"],\"subject\":\"APEX run is late today\",\"text\":\"No APEX run has finished yet today ($today). GitHub's schedule may be delayed. The catch-up job will start it if it has not started; check the Actions tab if this email repeats.\"}"
+          else
+            echo "A run finished today, nothing to send."
+          fi

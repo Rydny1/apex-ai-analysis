@@ -49,3 +49,24 @@ jobs:
           curl -s -X PATCH "$NEXT_PUBLIC_SUPABASE_URL/rest/v1/manual_runs?id=eq.$REQUEST_ID" \
             -H "apikey: $SUPABASE_SERVICE_KEY" -H "Authorization: Bearer $SUPABASE_SERVICE_KEY" \
             -H "Content-Type: application/json" -d '{"status":"queued","claimed_at":null}'
+
+  # Catch up the Tuesday and Friday run if GitHub's own schedule has not started it by 07:00 UTC.
+  # This workflow runs every 5 minutes, so it is a much steadier clock than a once-a-week cron.
+  catch-up:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start today's run if there is none
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          dow=$(date -u +%u)   # 2 = Tuesday, 5 = Friday
+          hour=$(date -u +%H)
+          if { [ "$dow" = "2" ] || [ "$dow" = "5" ]; } && [ "$((10#$hour))" -ge 7 ] && [ "$((10#$hour))" -lt 20 ]; then
+            today=$(date -u +%F)
+            n=$(gh run list --repo "${{ github.repository }}" --workflow apex-run.yml --created ">=$today" --limit 20 --json status,conclusion --jq '[.[] | select(.status != "completed" or .conclusion == "success")] | length')
+            if [ "$n" = "0" ]; then
+              echo "No run today yet, starting the scheduled run."
+              gh workflow run apex-run.yml --repo "${{ github.repository }}" -f trigger=cron
+            fi
+          fi

@@ -2,8 +2,11 @@ name: APEX run
 
 on:
   schedule:
-    - cron: '0 6 * * 2' # Tuesday 06:00 UTC (08:00 Riga in winter)
-    - cron: '0 6 * * 5' # Friday 06:00 UTC
+    # GitHub delays or drops jobs scheduled exactly on the hour (the 1 Dec and 4 Dec runs were 20h and 8h late),
+    # so these sit at :12. manual-queue.yml catches up a run that still has not started, and late-alert.yml emails
+    # if nothing has finished by midday.
+    - cron: '12 6 * * 2' # Tuesday 06:12 UTC (08:12 Riga in winter)
+    - cron: '12 6 * * 5' # Friday 06:12 UTC
   workflow_dispatch:
     inputs:
       trigger:
@@ -23,18 +26,39 @@ concurrency:
   group: apex-run
   cancel-in-progress: false
 
+permissions:
+  actions: read
+  contents: read
+
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # A late scheduled trigger must not start a second paid run on a day that already has one.
+      - name: Skip a duplicate scheduled run
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          skip=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            today=$(date -u +%F)
+            n=$(gh run list --repo "${{ github.repository }}" --workflow apex-run.yml --created ">=$today" --limit 20 --json databaseId,status,conclusion --jq "[.[] | select(.databaseId != ${{ github.run_id }}) | select(.status != \"completed\" or .conclusion == \"success\")] | length")
+            if [ "$n" != "0" ]; then skip=true; echo "A run already exists today, skipping this scheduled one."; fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+      - if: steps.guard.outputs.skip != 'true'
+        uses: actions/checkout@v4
+      - if: steps.guard.outputs.skip != 'true'
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - if: steps.guard.outputs.skip != 'true'
+        run: npm ci
       - name: Run APEX
+        if: steps.guard.outputs.skip != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_MODEL: ${{ secrets.ANTHROPIC_MODEL }}
@@ -52,7 +76,7 @@ jobs:
         run: npx tsx scripts/run-apex.ts --trigger=${{ github.event_name == 'schedule' && 'cron' || (github.event.inputs.trigger || 'manual') }} ${{ github.event.inputs.today == 'true' && '--today' || '' }}
 
       - name: Close the run and tell the owner if the job died
-        if: failure() || cancelled()
+        if: (failure() || cancelled()) && steps.guard.outputs.skip != 'true'
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
