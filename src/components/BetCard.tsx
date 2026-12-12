@@ -37,10 +37,10 @@ export function BetCard({ match, line, href, open }: { match: MatchView; line: L
       <div className="neon-rule absolute inset-x-0 top-0" aria-hidden="true" />
       <summary className="flex min-h-[64px] cursor-pointer list-none items-center gap-3 px-4 py-2.5 [&::-webkit-details-marker]:hidden">
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[12px] text-ink-muted">
+          <div className="text-[12px] text-ink-muted">
             {match.home} v {match.away} - {rigaTime(match.kickoff)}
           </div>
-          <div className="mt-0.5 truncate font-serif text-[18px] leading-tight text-ink">{line.label}</div>
+          <div className="mt-0.5 font-serif text-[18px] leading-tight text-ink">{line.label}</div>
           <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-ink-muted">
             <span className="tabular font-mono">@ {price(line.odds)}</span>
             <span className="tabular font-mono text-accent">BET {unitLabel(line.stake)}</span>
