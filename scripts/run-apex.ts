@@ -6,11 +6,10 @@
 // --dry        real data and real AI calls (PAID), prints the table, saves to Supabase, sends no email
 // --trigger=cron|manual   (default manual) picks the window rule
 // --days=N     override the window length
-// --today      only matches that kick off before the end of today (Riga time)
 // --limit=N    only the first N fixtures by kickoff (cheap test run)
 // --league=PL,PD   only these competition codes
 // --no-save    do not write to Supabase
-// --no-news / --no-ai   skip a paid stage
+// --no-research / --no-ai / --no-extra   skip a paid stage
 import fs from 'node:fs';
 import path from 'node:path';
 import Module from 'node:module';
@@ -49,12 +48,12 @@ function value(name: string): string | undefined {
 let lastStage = 'start';
 
 async function main() {
-  const { runApex } = await import('../src/lib/engine/v6/run');
+  const { runApex } = await import('../src/lib/engine/run');
   const { enableReplay } = await import('../src/lib/engine/replay');
   // --fixtures: replay saved responses, spend nothing (CLAUDE.md rule 8). Saves nothing, emails nothing.
   const replay = flag('fixtures') ? enableReplay() : null;
-  const { formatReport } = await import('../src/lib/engine/v6/report');
-  const { renderRunEmail, sendEmail } = await import('../src/lib/engine/v6/email');
+  const { formatReport } = await import('../src/lib/engine/report');
+  const { renderRunEmail, sendEmail } = await import('../src/lib/engine/email');
   const { parseStage } = await import('../src/lib/engine/stage');
 
   const trigger = value('trigger') === 'cron' ? 'cron' : 'manual';
@@ -70,9 +69,9 @@ async function main() {
     leagues,
     save: replay ? flag('save') : !flag('no-save'),
     now: replay ? new Date(replay.capturedAt) : undefined,
-    today: flag('today'),
-    news: !flag('no-news'),
+    research: !flag('no-research'),
     ai: !flag('no-ai'),
+    extraMarkets: !flag('no-extra'),
     log: (m) => {
       const stage = parseStage(m);
       if (stage) lastStage = stage;
@@ -91,8 +90,7 @@ async function main() {
   if (replay || flag('dry') || flag('no-email')) {
     console.log('Email skipped (--dry / --no-email).');
   } else {
-    const { getBankroll } = await import('../src/lib/settings');
-    const sent = await sendEmail(renderRunEmail(report, { appUrl: process.env.APP_URL, bankroll: await getBankroll() }));
+    const sent = await sendEmail(renderRunEmail(report, { appUrl: process.env.APP_URL }));
     console.log(sent.ok ? `Email sent (${sent.id}).` : `Email NOT sent: ${sent.error}`);
     // the run itself is saved, but a run whose email never arrived must not look green in GitHub
     if (!sent.ok) process.exitCode = 1;
@@ -104,7 +102,7 @@ main().catch(async (error) => {
   console.error('APEX run failed:', message);
   if (!flag('dry') && !flag('no-email')) {
     try {
-      const { renderFailureEmail, sendEmail } = await import('../src/lib/engine/v6/email');
+      const { renderFailureEmail, sendEmail } = await import('../src/lib/engine/email');
       const sent = await sendEmail(renderFailureEmail(lastStage, message));
       console.error(sent.ok ? 'Failure email sent.' : `Failure email NOT sent: ${sent.error}`);
     } catch (e) {

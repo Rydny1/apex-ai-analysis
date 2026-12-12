@@ -31,7 +31,7 @@ loadEnvFile(path.resolve(process.cwd(), '.env.local'));
 
 async function main() {
   const { createAdminClient } = await import('../src/lib/supabase/admin');
-  const { renderFailureEmail, sendEmail } = await import('../src/lib/engine/v6/email');
+  const { renderFailureEmail, sendEmail } = await import('../src/lib/engine/email');
   const db = createAdminClient();
   const reason = process.env.CLOSE_REASON || 'The GitHub job ended before the run finished (failed, cancelled or timed out).';
   const { data } = await db
