@@ -46,6 +46,14 @@ describe('ladder: goals markets come from one score grid', () => {
     expect(p).toBeGreaterThan(0);
     expect(p).toBeLessThan(find('1X2', null, 'home').pApex);
   });
+  it('AH 0 pushes on a draw exactly like DNB, and is labelled "<team> draw no bet"', () => {
+    const home0 = find('AH', 0, 'home');
+    const away0 = find('AH', 0, 'away');
+    expect(home0.pApex).toBeCloseTo(find('DNB', null, 'home').pApex, 9);
+    expect(away0.pApex).toBeCloseTo(find('DNB', null, 'away').pApex, 9);
+    expect(home0.label).toBe('Arsenal draw no bet');
+    expect(away0.label).toBe('Chelsea draw no bet');
+  });
   it('Over 2.5 = 0.3233, BTTS yes = (1 - e^-1)^2 = 0.3996, over + under = 1', () => {
     expect(find('OU', 2.5, 'over').pApex).toBeCloseTo(1 - Math.exp(-2) * 5, 5);
     expect(find('BTTS', null, 'yes').pApex).toBeCloseTo((1 - Math.exp(-1)) ** 2, 6);

@@ -59,13 +59,16 @@ export function generateLadder(model: MatchModel, homeName: string, awayName: st
 
   // Asian handicap. Whole-number lines can push (stake back), so the probability
   // is win / (win + loss), i.e. the win rate on the bets that actually settle.
-  for (const h of [-1.5, -1, -0.5, 0.5, 1, 1.5]) {
+  // Handicap 0 pushes on a draw exactly like draw no bet, so it is labelled that way.
+  for (const h of [-1.5, -1, -0.5, 0, 0.5, 1, 1.5]) {
     for (const side of ['home', 'away'] as const) {
       const handicap = side === 'home' ? h : -h;
       const win = P((hg, ag) => (side === 'home' ? hg + handicap > ag : ag + handicap > hg));
       const push = P((hg, ag) => (side === 'home' ? hg + handicap === ag : ag + handicap === hg));
       const p = push > 0 ? win / Math.max(1e-9, 1 - push) : win;
-      add('AH', handicap, side, `${side === 'home' ? homeName : awayName} ${fmtLine(handicap)}${push > 0 ? ' (push refunds)' : ''}`, p);
+      const team = side === 'home' ? homeName : awayName;
+      const label = handicap === 0 ? `${team} draw no bet` : `${team} ${fmtLine(handicap)}${push > 0 ? ' (push refunds)' : ''}`;
+      add('AH', handicap, side, label, p);
     }
   }
 

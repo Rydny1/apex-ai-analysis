@@ -130,6 +130,22 @@ export const config = {
     readTopMatches: 10, // Claude read only for the top picks
     caps: { geminiCalls: 40, claudeCalls: 12, tavilyCredits: 60, hardStopUsd: 1.0 },
   },
+  // --- v7 "CONFLUENCE" engine (owner brief, 2026-12-12). Restores the v5 pipeline (research,
+  // stat model, Claude verdict) and adds a market-chance gate + a 20-match shortlist + votes. ---
+  v7: {
+    gate: {
+      minMarketChance: 0.65, // de-vigged market consensus chance, draws excluded
+      minOdds: 1.25,
+      maxOdds: 1.6,
+    },
+    shortlistSize: 20, // gated matches ranked by market chance; only the top N get research + a Claude verdict
+    unitPct: 1, // 1 stake unit = 1% of the bankroll
+    edgeOddsMin: 1.2, // EDGE vote: Portugal big 3 as 1X2 favourite, average odds in this range
+    edgeOddsMax: 1.45,
+    sixPointerBottomN: 6, // relegation six-pointer: both teams in the bottom N of the table
+    congestionDays: 3, // favourite plays a cup or European game within this many days
+    caps: { geminiCalls: 44, claudeCalls: 22, tavilyCredits: 90, hardStopUsd: 1.0 },
+  },
   // Legacy v4 knobs: still read by /api/run and /run until phases 2-3 rewrite them.
   limits: {
     maxRunsPerDay: 2,
