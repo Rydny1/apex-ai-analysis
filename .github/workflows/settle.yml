@@ -2,7 +2,7 @@ name: Settle results
 
 on:
   schedule:
-    - cron: '30 4 * * *' # daily 04:30 UTC, after the late kickoffs of the day before
+    - cron: '0 */2 * * *' # every 2 hours, so a BET settles within hours of full time
   workflow_dispatch:
 
 concurrency:
