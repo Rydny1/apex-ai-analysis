@@ -6,15 +6,13 @@ import { requireAdmin } from '@/lib/require-admin';
 import { getMatchLadder, type LineView } from '@/lib/run-data';
 import { pct, price, rigaTime } from '@/lib/format';
 import { groupOf } from '@/lib/line-stats';
-import { getBankroll } from '@/lib/settings';
-import { stakeLabel } from '@/lib/bankroll';
 
 export const dynamic = 'force-dynamic';
 
 export default async function LadderPage({ params }: { params: Promise<{ runId: string; matchId: string }> }) {
   await requireAdmin();
   const { runId, matchId } = await params;
-  const [data, bankroll] = await Promise.all([getMatchLadder(runId, matchId), getBankroll()]);
+  const data = await getMatchLadder(runId, matchId);
   if (!data) notFound();
   const { match, lines } = data;
 
@@ -54,7 +52,13 @@ export default async function LadderPage({ params }: { params: Promise<{ runId: 
                   <tr key={l.id} className={`border-t border-hair ${l.isPick ? 'bg-accent/5' : ''}`}>
                     <td className="px-3 py-1.5 font-sans text-ink">
                       {l.label}
-                      {l.isEdge ? <span className="ml-2 text-accent">EDGE {stakeLabel(l.stake ?? 1, bankroll)}</span> : l.isPick ? <span className="ml-2 text-accent">pick - no stake</span> : null}
+                      {l.verdict === 'BET' ? (
+                        <span className="ml-2 text-accent">
+                          BET {l.stake ?? 1} unit{(l.stake ?? 1) === 1 ? '' : 's'} - {l.votes ?? 0} votes{l.isEdge ? ' - EDGE' : ''}
+                        </span>
+                      ) : l.isPick ? (
+                        <span className="ml-2 text-ink-muted">SKIP</span>
+                      ) : null}
                     </td>
                     <td className="text-ink">{pct(l.pFinal)}</td>
                     <td>{price(l.odds)}</td>

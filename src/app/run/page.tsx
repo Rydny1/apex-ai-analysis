@@ -6,7 +6,7 @@ import { StatTile } from '@/components/StatTile';
 import { PicksTable, type PickRow } from '@/components/PicksTable';
 import { NoPickLog, type NoPickRow } from '@/components/NoPickLog';
 import { PickSections } from '@/components/PickSections';
-import { KindTiles } from '@/components/KindTiles';
+import { VoteTiles } from '@/components/VoteTiles';
 import { createClient } from '@/lib/supabase/server';
 import { getCurrentRole } from '@/lib/auth-user';
 import { loadRunState } from '@/lib/run-state';
@@ -63,12 +63,11 @@ async function AdminRunView() {
           A newer run ({rigaDateTime(newerEmpty[0].started_at as string)} Riga, {newerEmpty[0].trigger === 'manual' ? 'run by hand' : 'scheduled'}) found no picks, so the last run with picks is shown below.
         </p>
       ) : null}
-      {run ? <PickSections run={run} bankroll={bankroll} limit={6} /> : <p className="rounded-lg border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">Press Run now, or wait for the next scheduled run.</p>}
+      {run ? <PickSections run={run} limit={6} /> : <p className="rounded-lg border border-hair bg-elevated px-5 py-4 text-[13px] text-ink-muted">Press Run now, or wait for the next scheduled run.</p>}
 
       <div className="mt-8">
-        <KindTiles s={record} />
-        {record.insights.length > 0 ? <p className="mt-3 text-[12px] text-ink-muted">{record.insights.join(' ')}</p> : null}
-        <Link href="/tracking" className="mt-1 inline-flex min-h-[44px] items-center text-[13px] text-accent hover:underline">
+        <VoteTiles s={record} />
+        <Link href="/tracking" className="mt-3 inline-flex min-h-[44px] items-center text-[13px] text-accent hover:underline">
           Full track record
         </Link>
       </div>

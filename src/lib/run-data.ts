@@ -27,6 +27,8 @@ export interface LineView {
   result: string | null;
   isPick: boolean;
   isEdge: boolean;
+  votes: number | null;
+  trapTags: string[];
 }
 
 export interface MatchView {
@@ -83,9 +85,11 @@ const toLine = (r: Row): LineView => ({
   result: (r.result as string) ?? null,
   isPick: Boolean(r.is_pick),
   isEdge: Boolean(r.is_edge),
+  votes: r.votes === null || r.votes === undefined ? null : Number(r.votes),
+  trapTags: (r.trap_tags as string[]) ?? [],
 });
 
-const LINE_COLUMNS = 'id, match_id, market, line, side, label, p_apex, p_bookie, p_final, odds, book, breakeven, is_best, rank_in_match, tier, verdict, stake, reasons, labels, result, is_pick, is_edge';
+const LINE_COLUMNS = 'id, match_id, market, line, side, label, p_apex, p_bookie, p_final, odds, book, breakeven, is_best, rank_in_match, tier, verdict, stake, reasons, labels, result, is_pick, is_edge, votes, trap_tags';
 
 // Top 12 lines of every match (by final probability) plus any chosen line: enough for the
 // results page without shipping all ~10,000 lines of a run. The full ladder has its own page.
@@ -147,16 +151,17 @@ export async function getMatchLadder(runId: string, matchId: string): Promise<{ 
   return { match: match as Row, lines: ((lines ?? []) as Row[]).map(toLine) };
 }
 
-// Every shown line of every run, for the track record. Paged because the API returns 1000 rows at most.
+// Every logged gated line of every run, for the track record. Paged because the API returns
+// 1000 rows at most.
 export async function getSettledLines(): Promise<SettledLine[]> {
   const db = createAdminClient();
-  const { data: runs } = await db.from('runs').select('id, started_at').eq('status', 'completed').eq('is_test', false).eq('engine', 'v6');
+  const { data: runs } = await db.from('runs').select('id, started_at').eq('status', 'completed').eq('is_test', false).eq('engine', 'v7');
   const startedAt = new Map((runs ?? []).map((r) => [r.id as string, r.started_at as string]));
   const out: SettledLine[] = [];
   for (let from = 0; ; from += 1000) {
     const { data } = await db
       .from('lines')
-      .select('run_id, market, line, side, tier, verdict, stake, odds, p_final, result, is_pick, is_edge, label, matches!inner(external_fixture_id, home_team, away_team, kickoff)')
+      .select('run_id, market, line, side, tier, verdict, stake, odds, p_final, result, is_pick, is_edge, votes, trap_tags, label, matches!inner(external_fixture_id, home_team, away_team, kickoff)')
       .eq('is_pick', true)
       .not('result', 'is', null)
       .order('id')
@@ -175,6 +180,8 @@ export async function getSettledLines(): Promise<SettledLine[]> {
         pFinal: Number(r.p_final),
         result: r.result as SettledLine['result'],
         isEdge: Boolean(r.is_edge),
+        votes: r.votes === null || r.votes === undefined ? null : Number(r.votes),
+        trapTags: (r.trap_tags as string[]) ?? [],
         label: r.label as string,
         match: `${r.matches.home_team} v ${r.matches.away_team}`,
         kickoff: r.matches.kickoff,
@@ -191,11 +198,9 @@ export async function getRunList(limit = 50) {
   return data ?? [];
 }
 
-// v6 pick order: EDGE (staked) first, then the most likely pick first.
-export const kindOf = (l: LineView | null): 'EDGE' | 'T1' | 'T2' | 'INFO' | null => (l ? (l.isEdge ? 'EDGE' : (l.reasons?.kind as 'T1' | 'T2' | 'INFO' | undefined) ?? (l.labels.includes('information only') ? 'INFO' : undefined) ?? (l.tier === 'T1' ? 'T1' : l.tier === 'T2' ? 'T2' : 'INFO')) : null);
-export function sortPicks(matches: MatchView[]): MatchView[] {
+// v7: BET picks only, most votes first, then the shortest price (highest market chance) first.
+export function sortBets(matches: MatchView[]): MatchView[] {
   return [...matches]
-    .filter((m) => m.chosen?.isPick)
-    .sort((a, b) => Number(b.chosen!.isEdge) - Number(a.chosen!.isEdge) || b.chosen!.pFinal - a.chosen!.pFinal);
+    .filter((m) => m.chosen?.verdict === 'BET')
+    .sort((a, b) => (b.chosen!.votes ?? 0) - (a.chosen!.votes ?? 0) || b.chosen!.pFinal - a.chosen!.pFinal);
 }
-export const sortBets = sortPicks;

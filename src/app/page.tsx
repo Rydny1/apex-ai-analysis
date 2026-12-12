@@ -9,19 +9,19 @@ import { TrackRecordChart } from '@/components/TrackRecordChart';
 import { Reveal } from '@/components/Reveal';
 
 // The public homepage. Signed-in visitors are sent straight to the dashboard by the proxy (the
-// "Home" link in the app adds ?site=1 to see this page). Numbers come from the cached v6 record.
+// "Home" link in the app adds ?site=1 to see this page). Numbers come from the cached v7 record.
 export default async function HomePage() {
   const [user, { summary: s, picksThisWeek }] = await Promise.all([getAuthUser(), getPublicStats()]);
   const signedIn = Boolean(user);
-  const [edge, t1, t2] = s.kinds;
 
   const metrics: Metric[] = [
-    { label: 'T1 hit rate', value: t1.hitPct, decimals: 0, suffix: '%', note: t1.decided ? `${t1.wins} of ${t1.decided}` : 'none settled yet' },
-    { label: 'T2 hit rate', value: t2.hitPct, decimals: 0, suffix: '%', note: t2.decided ? `${t2.wins} of ${t2.decided}` : 'none settled yet' },
-    { label: 'EDGE test bets', value: edge.decided, decimals: 0, suffix: ' / 60', note: 'settled so far' },
-    { label: 'EDGE profit, % of bankroll', value: edge.decided ? s.edgeProfitPct : null, decimals: 1, suffix: '%', signed: true, note: '1% a bet' },
+    { label: 'BET hit rate', value: s.overall.hitPct, decimals: 0, suffix: '%', note: s.overall.decided ? `${s.overall.wins} of ${s.overall.decided}` : 'none settled yet' },
+    { label: 'BET ROI', value: s.overall.roiPct, decimals: 1, suffix: '%', signed: true, note: 'stake in units' },
+    { label: '60-pick check', value: s.gate.settled, decimals: 0, suffix: ' / 60', note: 'settled BET picks' },
+    { label: 'BET units', value: s.overall.decided ? s.overall.units : null, decimals: 1, suffix: ' units', signed: true, note: `${s.overall.staked.toFixed(1)} units staked` },
   ];
-  const tickerItems: TickerItem[] = s.recent.map((r) => ({
+  const settledBets = s.recent.filter((r) => r.verdict === 'BET');
+  const tickerItems: TickerItem[] = settledBets.map((r) => ({
     id: r.key + r.runStartedAt,
     matchLabel: r.match ?? '',
     market: r.label ?? r.market,
@@ -29,7 +29,13 @@ export default async function HomePage() {
     unitsPl: r.result === 'win' ? (r.odds ?? 1) - 1 : -1,
     date: r.kickoff ?? '',
   }));
-  const series = s.curve.map((c) => ({ date: c.at, cumulativeUnits: Math.round(c.value * 100) / 100 }));
+  let runningUnits = 0;
+  const series = [...settledBets]
+    .sort((a, b) => (a.kickoff ?? '').localeCompare(b.kickoff ?? ''))
+    .map((r) => {
+      runningUnits += r.result === 'win' ? (r.odds ?? 1) - 1 : -1;
+      return { date: r.kickoff ?? '', cumulativeUnits: Math.round(runningUnits * 100) / 100 };
+    });
   const last5 = tickerItems.slice(0, 5);
 
   return (
@@ -56,15 +62,15 @@ export default async function HomePage() {
 
           <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
             <Reveal delay={0.05}>
-              <p className="mb-2 text-[11px] uppercase tracking-wide text-ink-muted">EDGE test: profit in % of bankroll</p>
+              <p className="mb-2 text-[11px] uppercase tracking-wide text-ink-muted">BET picks: profit in units</p>
               <TrackRecordChart points={series} height={260} />
             </Reveal>
             <Reveal delay={0.1}>
               <div className="grid grid-cols-2 gap-3">
-                <StatBlock label="Picks tracked" value={String(s.kinds.reduce((n, k) => n + k.picks, 0))} />
-                <StatBlock label="Still open" value={String(s.kinds.reduce((n, k) => n + k.open, 0))} />
-                <StatBlock label="T1 said" value={t1.saidPct === null ? '-' : `${t1.saidPct.toFixed(0)}%`} />
-                <StatBlock label="T1 hit" value={t1.hitPct === null ? '-' : `${t1.hitPct.toFixed(0)}%`} />
+                <StatBlock label="BET picks" value={String(s.overall.picks)} />
+                <StatBlock label="Still open" value={String(s.overall.open)} />
+                <StatBlock label="BET hit rate" value={s.overall.hitPct === null ? '-' : `${s.overall.hitPct.toFixed(0)}%`} />
+                <StatBlock label="60-pick check" value={`${s.gate.settled}/60`} />
               </div>
               <Link href={signedIn ? '/tracking' : '/login'} className="mt-4 inline-flex min-h-[44px] items-center text-[13px] text-accent hover:text-neon">
                 {signedIn ? 'Open the full track record' : 'Sign in for the full track record'}
@@ -106,12 +112,12 @@ function HowItWorks() {
     {
       number: '02',
       title: 'Turn payouts into chances',
-      body: 'Shops add a little extra for themselves. APEX takes that extra out, then takes the middle answer of all the shops. That gives one number, the chance. 80% means about 8 times out of 10. A pick at 80% or more is called T1, and one at 70 to 80% is called T2.',
+      body: 'Shops add a little extra for themselves. APEX takes that extra out, then takes the middle answer of all the shops. That gives one number, the market chance. Only a match at 65% or more, paying between 1.25 and 1.60, clears the gate and goes forward.',
     },
     {
       number: '03',
-      title: 'Check the news, then tell you',
-      body: 'A quick news check looks for hurt players, tired teams and trouble off the pitch. It never changes the number. It only adds a note with a link, so you can judge for yourself. Then the list comes to your email. Only one small test is staked (see EDGE below). Everything else is shown with no stake.',
+      title: 'Research the shortlist, then ask Claude',
+      body: 'Only the 20 matches with the highest market chance get researched and a Claude verdict. Claude reads the odds, the model and the news, then says BET or SKIP. A pick needs a Claude BET, full stop. The stake (1, 1.5 or 2 units) is set by a rule, not by Claude.',
     },
   ];
 
@@ -154,9 +160,9 @@ function AboutBuild() {
             So APEX checks two things: how likely the pick is, and whether the payout covers the risk. The second one is called the break-even point.
           </p>
           <p className="mt-4 text-[16px] leading-relaxed text-ink-secondary">
-            <span className="text-ink">EDGE</span> is the one real test. It only covers the three big Portuguese teams (Benfica, Porto and Sporting) when they are the favourite
-            and the payout is 1.45 or less, with 1% of the bankroll on each. After 60 finished EDGE bets we read the numbers and decide to keep it, change it or stop.
-            T1 and T2 picks get no stake. They are there so you can see the chance, the payout and the break-even, and so we can check that the percentages are honest.
+            Every BET gets a vote out of 3: does the model agree with the market, is the match free of a trap (a derby, a six-pointer, a promoted favourite, a team
+            juggling two competitions), and does it fit the one named edge (a big Portuguese side as favourite at 1.20 to 1.45). More votes, more stake: 1 unit with none,
+            1.5 with one, 2 with two or more. After 60 settled BET picks we check the numbers and decide to keep the gate, change it or stop.
           </p>
         </Reveal>
 
@@ -164,8 +170,8 @@ function AboutBuild() {
           <p className="text-[11px] uppercase tracking-wide text-ink-muted">What it is made of (technical)</p>
           <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-ink-secondary">
             <li>Fair chance = median across bookmakers of the power de-vig of each complete market (1X2, over/under 2.5, Asian handicap)</li>
-            <li>Rule A: the most likely line with a chance of 70% or more that pays at least 1.20. One pick per match. Whether the price covers the risk is shown on each card</li>
-            <li>Claude writes the short read and the case against. Gemini and Tavily collect the news flags. No model ever writes a probability</li>
+            <li>Gate: market chance 65% or more, odds 1.25 to 1.60, draws excluded. The 20 gated matches with the highest market chance are researched</li>
+            <li>Claude reads the odds, the stats model and the news, then says BET or SKIP. No model ever writes a probability or sets a stake</li>
             <li>The engine runs on GitHub Actions, on a schedule or on demand. Supabase Postgres with row-level security on every table</li>
             <li>Next.js 16 on Vercel. Results arrive by email through Resend</li>
             <li>Picked with two backtests. The first (2022 to 2026) ended with one locked final season. The second (2016 to 2025) had its rules locked before the data was opened</li>
@@ -222,7 +228,7 @@ function HomeFooter() {
           </div>
         </div>
         <p className="mt-8 text-[11px] text-ink-muted">
-          APEX v6. A personal project by Rydny, built in Riga in 2026. The numbers are estimates, not guarantees, and nothing here is financial advice.
+          APEX v7. A personal project by Rydny, built in Riga in 2026. The numbers are estimates, not guarantees, and nothing here is financial advice.
         </p>
         <p className="mt-2 text-[11px] text-ink-muted">
           &copy; 2026 Rydny. Fixtures from football-data.org, odds from The Odds API, news pages found with Tavily. Fonts: Inter, Fraunces and JetBrains Mono (SIL Open Font

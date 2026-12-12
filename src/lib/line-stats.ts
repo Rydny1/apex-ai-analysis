@@ -21,6 +21,9 @@ export interface SettledLine {
   match?: string;
   kickoff?: string;
   label?: string;
+  /** v7 extras: the vote count (0-3) and the trap tags found on this line */
+  votes?: number | null;
+  trapTags?: string[];
 }
 
 export const MARKET_GROUPS: Record<string, string> = {

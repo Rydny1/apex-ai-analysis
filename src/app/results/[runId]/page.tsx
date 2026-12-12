@@ -3,10 +3,8 @@ import Link from 'next/link';
 import { AppShell } from '@/components/AppShell';
 import { StatTile } from '@/components/StatTile';
 import { PickSections } from '@/components/PickSections';
-import { TierBadge } from '@/components/TierBadge';
 import { requireAdmin } from '@/lib/require-admin';
-import { getBankroll } from '@/lib/settings';
-import { getRunView, kindOf, sortPicks, type MatchView } from '@/lib/run-data';
+import { getRunView, type MatchView } from '@/lib/run-data';
 import { pct, price, rigaDateTime, rigaTime } from '@/lib/format';
 
 export const dynamic = 'force-dynamic';
@@ -14,11 +12,11 @@ export const dynamic = 'force-dynamic';
 export default async function ResultsPage({ params }: { params: Promise<{ runId: string }> }) {
   await requireAdmin();
   const { runId } = await params;
-  const [run, bankroll] = await Promise.all([getRunView(runId), getBankroll()]);
+  const run = await getRunView(runId);
   if (!run) notFound();
 
-  const picks = sortPicks(run.matches);
-  const count = (k: string) => picks.filter((m) => kindOf(m.chosen) === k).length;
+  const gated = run.matches.filter((m) => m.chosen);
+  const bets = gated.filter((m) => m.chosen?.verdict === 'BET').length;
   const notes = run.summary?.notes ?? [];
   const href = (m: MatchView) => `/results/${run.id}/match/${m.id}`;
 
@@ -34,16 +32,15 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
       </div>
       {run.error ? <p className="mt-3 border border-loss/30 bg-loss/10 px-4 py-2 text-[13px] text-loss">{run.error}</p> : null}
 
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
         <StatTile label="Matches" value={String(run.matches.length)} />
-        <StatTile label="EDGE" value={String(count('EDGE'))} tone="accent" subtitle="staked" />
-        <StatTile label="T1 + T2" value={String(count('T1') + count('T2'))} subtitle="no stake" />
-        <StatTile label="Info only" value={String(count('INFO'))} />
+        <StatTile label="Gated" value={String(gated.length)} subtitle="market chance 65%+, odds 1.25-1.60" />
+        <StatTile label="BET" value={String(bets)} tone="accent" subtitle="Claude sign-off" />
         <StatTile label="AI cost" value={`$${run.costUsd.toFixed(2)}`} subtitle="estimate" />
       </div>
 
       <div className="mt-8">
-        <PickSections run={run} bankroll={bankroll} />
+        <PickSections run={run} />
       </div>
 
       <section className="mt-10" aria-labelledby="all">
@@ -59,12 +56,16 @@ export default async function ResultsPage({ params }: { params: Promise<{ runId:
               <span className="tabular flex items-center gap-3 font-mono text-ink-secondary">
                 {m.chosen ? (
                   <span>
-                    {m.chosen.label} {pct(m.chosen.pFinal)} @ {price(m.chosen.odds)}
+                    {m.chosen.label} {pct(m.chosen.pBookie)} @ {price(m.chosen.odds)}
                   </span>
                 ) : (
-                  <span className="text-ink-muted">no pick</span>
+                  <span className="text-ink-muted">not gated</span>
                 )}
-                {m.chosen?.isPick ? <TierBadge tier={kindOf(m.chosen) === 'EDGE' ? 'EDGE' : (m.chosen.tier ?? 'INFO')} /> : null}
+                {m.chosen?.verdict ? (
+                  <span className={`rounded px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide ${m.chosen.verdict === 'BET' ? 'bg-accent/10 text-accent' : 'text-ink-muted border border-hair'}`}>
+                    {m.chosen.verdict}
+                  </span>
+                ) : null}
               </span>
             </Link>
           ))}
